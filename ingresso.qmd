@@ -1,0 +1,111 @@
+---
+title: "Ingresso"
+subtitle: "Ingressantes por ano, modalidade de cota, centro setorial, unidade e curso"
+---
+
+```{r}
+#| include: false
+source("R/dados.R")
+source("R/graficos.R")
+
+trajetoria <- carregar_trajetoria()
+ano_max    <- max(trajetoria$ano)
+
+ing_grupo <- trajetoria |>
+  group_by(ano, grupo) |>
+  summarise(n = sum(ingressantes), .groups = "drop")
+
+ing_total <- ing_grupo |>
+  group_by(ano) |>
+  summarise(total = sum(n), cotas = sum(n[grupo == "Cotas"]), .groups = "drop") |>
+  mutate(prop_cotas = cotas / total)
+```
+
+## Ingressantes por ano
+
+```{r}
+barras_grupo(ing_grupo, rotulo = "Ingressantes")
+```
+
+::: {.fonte}
+`r fonte_sag("EA00122")`
+:::
+
+## Participação de cotistas
+
+```{r}
+plot_ly(ing_total, x = ~ano, y = ~prop_cotas, type = "scatter", mode = "lines+markers",
+        line = list(color = cor_cotas, width = 2.5),
+        marker = list(color = cor_cotas, size = 7),
+        name = "Cotistas", customdata = ~cotas,
+        hovertemplate = "Cotistas: %{y:.1%} (%{customdata:,.0f} estudantes)<extra></extra>") |>
+  estilo(y_titulo = "% dos ingressantes", y_formato = ".0%", legenda = FALSE) |>
+  layout(yaxis = list(range = c(0, max(ing_total$prop_cotas) * 1.15)))
+```
+
+::: {.fonte}
+`r fonte_sag("EA00122")`
+:::
+
+## Cotistas por modalidade
+
+```{r}
+ing_modalidade <- trajetoria |>
+  filter(grupo == "Cotas") |>
+  group_by(ano, modalidade) |>
+  summarise(n = sum(ingressantes), .groups = "drop") |>
+  mutate(modalidade = factor(modalidade, levels = ordem_cotas)) |>
+  group_by(modalidade) |>
+  filter(sum(n) > 0) |>
+  ungroup()
+
+plot_ly(ing_modalidade, x = ~ano, y = ~n, color = ~modalidade,
+        colors = cores_cotas[levels(droplevels(ing_modalidade$modalidade))],
+        type = "bar", marker = list(line = list(color = "white", width = 1)),
+        hovertemplate = "%{fullData.name}: %{y:,.0f}<extra></extra>") |>
+  layout(barmode = "stack", bargap = 0.25) |>
+  estilo(y_titulo = "Ingressantes cotistas")
+```
+
+::: {.fonte}
+"Outras cotas" reúne as categorias "Deficiente ou indígena" e "Outras" do SAG. `r fonte_sag("EA00122")`
+:::
+
+## Explorar por centro, unidade e curso
+
+Escolha uma opção no filtro para ver a série de ingressantes.
+
+::: {.panel-tabset}
+
+### Centro setorial
+
+```{r}
+trajetoria |>
+  group_by(ano, centro, grupo) |>
+  summarise(n = sum(ingressantes), .groups = "drop") |>
+  explorador_contagem(~centro, "ing_centro", "Centro setorial", "CCS")
+```
+
+### Unidade acadêmica
+
+```{r}
+trajetoria |>
+  group_by(ano, unidade, grupo) |>
+  summarise(n = sum(ingressantes), .groups = "drop") |>
+  explorador_contagem(~unidade, "ing_unidade", "Unidade acadêmica", "DIR")
+```
+
+### Curso
+
+```{r}
+trajetoria |>
+  group_by(ano, curso_unidade, grupo) |>
+  summarise(n = sum(ingressantes), .groups = "drop") |>
+  explorador_contagem(~curso_unidade, "ing_curso", "Curso (unidade)", "Direito (DIR)")
+```
+
+:::
+
+::: {.fonte}
+`r fonte_sag("EA00122")`
+:::

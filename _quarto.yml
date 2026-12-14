@@ -1,26 +1,57 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - assets/painel.js
+
+lang: pt-BR
 
 website:
-  title: "cotas-uerj"
+  title: "Cotas na UERJ"
+  description: "Painel de acompanhamento de ingresso, conclusão e evasão de estudantes cotistas da UERJ."
+  page-navigation: false
   navbar:
+    background: "#0e3d7e"
     left:
       - href: index.qmd
+        text: Visão geral
+      - href: ingresso.qmd
         text: Ingresso
-      - conc.qmd
-      - evas.qmd
-      - cr.qmd
-      - inte.qmd
-      - geo.qmd
-      - ipa.qmd
-      - perfil.qmd
-      
+      - href: conc.qmd
+        text: Conclusão
+      - href: evas.qmd
+        text: Evasão
+      - href: perfil.qmd
+        text: Perfil
+      - href: geo.qmd
+        text: Localização
+      - text: Em construção
+        menu:
+          - href: cr.qmd
+            text: Coeficiente de Rendimento (CR)
+          - href: inte.qmd
+            text: Integralização
+          - href: ipa.qmd
+            text: Índice de Participação Acadêmica (IPA)
+      - href: metodologia.qmd
+        text: Metodologia
+  page-footer:
+    left: "Dados: Sistema Acadêmico de Graduação (SAG/UERJ)."
+    right: "Feito com [Quarto](https://quarto.org) e R."
 
 format:
   html:
     theme: cosmo
     css: styles.css
     toc: true
+    toc-title: "Nesta página"
+    page-layout: full
+    include-after-body:
+      text: '<script src="assets/painel.js"></script>'
+
+execute:
+  echo: false
+  message: false
+  warning: false
 
 editor: visual

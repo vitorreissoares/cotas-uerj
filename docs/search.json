@@ -1,12 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Ingresso",
-    "section": "",
-    "text": "Proporção\n\n\n\n\n\n\n\npor centro setorial\n\n\n\n\n\n\n\nCentro Setorial\n\n\n\n\n\n\n\n\n\npor unidade\n\n\n\n\n\n\n\nUnidade Acadêmica\n\n\n\n\n\n\n\n\n\npor curso\n\n\n\n\n\n\n\nCurso"
-  },
-  {
     "objectID": "perfil.html",
     "href": "perfil.html",
     "title": "Perfil",
@@ -14,32 +7,137 @@
     "text": "Autodeclaração racial\n\n\n\n\n\n\n\n\nGênero\n\n\n\n\n\n\n\n\nFaixa etária\n\n\n\n\n\n\n\n\nPCD\n“pcd”, “pcd_especificacao”,\n\n\nCurso\n“curso”, “ano_ingresso”,\n\n\nBolsas\n\n\n\n\n\n\n\n\nAtividades Acadêmicas\n\n\n\n\n\n\n\n\nTrabalho\n“emprego_formal”, “emprego_informal”, “estagio_nao_obrigatorio”,\n\n\n\n\n\n\n\n\nParticipação social e política\n\n\n\n\n\n\n\n\nEsporte\n“esporte”,\n\n\n\n\n\n\n\n\nCultura\n“atividade_cultural”,\n\n\n\n\n\n\n\n\nReligião\n“religiao_matriz_africana”,\n\n\n\n\n\n\n\n\nPré-Vestibular\n“pre_vestibular”, “tempo_pre_vestibular”,\n\n\nComposição familiar\n“filhos_dependentes”, “mora_com”,\n\n\nMoradia\n“cep”,\n\n\nMobilidade\n“transporte_pe_bicicleta”, “transporte_veiculo”, “transporte_carona”, “transporte_taxi_app”, “transporte_publico”, “tp_trem”, “tp_metro”, “tp_brt”, “tp_onibus”, “tp_onibus_universitario”, “usa_integracao”, “qtd_integracoes”,\n\n\nPermanência no Campus\n“tempo_semana_campus”, “turno_manha”, “turno_tarde”, “turno_noite”,\n\n\nAlimentação\n“ru_cafe”, “ru_almoco”, “ru_jantar”, “auxilio_alimentacao”, “traz_alimento”, “alimentacao_outros”,\nO formulário de coleta de dados foi aplicado e as respostas encontram-se disponíveis.\nPróxima etapa: Desenvolver uma apresentação automatizada dos resultados."
   },
   {
-    "objectID": "inte.html",
-    "href": "inte.html",
-    "title": "Integralização",
-    "section": "",
-    "text": "Há sinalização do DEP de que será concedido acesso às informações do SAG relativas à integralização curricular, possibilitando o cruzamento com os dados dos estudantes cotistas e dos participantes do Proiniciar.\nPotencial de utilização: Identificar e acompanhar estudantes próximos ao prazo máximo de integralização do curso; Subsidiar ações preventivas de acompanhamento acadêmico."
-  },
-  {
-    "objectID": "evas.html",
-    "href": "evas.html",
-    "title": "Evasão",
-    "section": "",
-    "text": "por centro setorial\n\n\n\n\n\n\n\nCentro Setorial\n\n\n\n\n\n\n\n\n\npor unidade\n\n\n\n\n\n\n\nUnidade Acadêmica\n\n\n\n\n\n\n\n\n\npor curso\n\n\n\n\n\n\n\nCurso"
-  },
-  {
     "objectID": "conc.html",
     "href": "conc.html",
     "title": "Conclusão",
     "section": "",
-    "text": "por centro setorial\n\n\n\n\n\n\n\nCentro Setorial\n\n\n\n\n\n\n\n\n\npor unidade\n\n\n\n\n\n\n\nUnidade Acadêmica\n\n\n\n\n\n\n\n\n\npor curso\n\n\n\n\n\n\n\nCurso"
+    "text": "Taxa de conclusão — cotistas\n60,3%\n12.183 de 20.210 ingressantes (2003–2014)\n\n\nTaxa de conclusão — ampla concorrência\n46,0%\n20.576 de 44.717 ingressantes (2003–2014)\n\n\nDiferença (cotas − ampla)\n14,3 p.p.\npontos percentuais, mesmas turmas"
   },
   {
-    "objectID": "cr.html",
-    "href": "cr.html",
-    "title": "CR",
+    "objectID": "conc.html#taxa-de-conclusão-por-ano-de-ingresso",
+    "href": "conc.html#taxa-de-conclusão-por-ano-de-ingresso",
+    "title": "Conclusão",
+    "section": "Taxa de conclusão por ano de ingresso",
+    "text": "Taxa de conclusão por ano de ingresso\n\n\n\n\n\n\n\nTaxa de conclusão = concluintes ÷ ingressantes da mesma turma. As turmas na área cinza ainda têm estudantes sem desfecho. Fonte: SAG/UERJ, relatório EA00122 e EA00125 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "conc.html#concluintes-por-ano-de-ingresso",
+    "href": "conc.html#concluintes-por-ano-de-ingresso",
+    "title": "Conclusão",
+    "section": "Concluintes por ano de ingresso",
+    "text": "Concluintes por ano de ingresso\n\n\n\n\n\n\n\nOs números estão organizados pelo ano de ingresso do estudante, não pelo ano em que concluiu. Fonte: SAG/UERJ, relatório EA00125 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "conc.html#taxa-de-conclusão-por-modalidade-de-ingresso",
+    "href": "conc.html#taxa-de-conclusão-por-modalidade-de-ingresso",
+    "title": "Conclusão",
+    "section": "Taxa de conclusão por modalidade de ingresso",
+    "text": "Taxa de conclusão por modalidade de ingresso\n\n\n\n\n\n\n\nTurmas de 2003 a 2014; modalidades com pelo menos 50 ingressantes. Fonte: SAG/UERJ, relatório EA00122 e EA00125 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "conc.html#explorar-por-centro-unidade-e-curso",
+    "href": "conc.html#explorar-por-centro-unidade-e-curso",
+    "title": "Conclusão",
+    "section": "Explorar por centro, unidade e curso",
+    "text": "Explorar por centro, unidade e curso\n\nCentro setorialUnidade acadêmicaCurso\n\n\n\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso (unidade)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEm cursos pequenos, poucas pessoas mudam muito a taxa: passe o mouse para ver o número de ingressantes. Fonte: SAG/UERJ, relatório EA00122 e EA00125 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "conc.html#comparação-entre-cursos",
+    "href": "conc.html#comparação-entre-cursos",
+    "title": "Conclusão",
+    "section": "Comparação entre cursos",
+    "text": "Comparação entre cursos\nTurmas de 2003 a 2014, cursos com pelo menos 30 ingressantes em cada grupo. Clique no cabeçalho para ordenar."
+  },
+  {
+    "objectID": "metodologia.html",
+    "href": "metodologia.html",
+    "title": "Metodologia",
     "section": "",
-    "text": "Ainda é necessário obter acesso às informações do SAG referentes ao Coeficiente de Rendimento (CR), que permitam o cruzamento com as demais bases de dados e a construção de indicadores acadêmicos."
+    "text": "Tema\nRelatório do SAG\nPasta\n\n\n\n\nIngressantes\nEA00122\ndados/ingressante/\n\n\nEvadidos\nEA00124\ndados/evasao/\n\n\nConcluintes\nEA00125\ndados/conclusao/\n\n\n\nTodos os relatórios foram extraídos em 09/07/2026 e trazem, por curso, o número de estudantes em cada modalidade de ingresso (ampla concorrência e cada tipo de cota)."
+  },
+  {
+    "objectID": "metodologia.html#fontes",
+    "href": "metodologia.html#fontes",
+    "title": "Metodologia",
+    "section": "",
+    "text": "Tema\nRelatório do SAG\nPasta\n\n\n\n\nIngressantes\nEA00122\ndados/ingressante/\n\n\nEvadidos\nEA00124\ndados/evasao/\n\n\nConcluintes\nEA00125\ndados/conclusao/\n\n\n\nTodos os relatórios foram extraídos em 09/07/2026 e trazem, por curso, o número de estudantes em cada modalidade de ingresso (ampla concorrência e cada tipo de cota)."
+  },
+  {
+    "objectID": "metodologia.html#as-planilhas-do-sag-são-cumulativas",
+    "href": "metodologia.html#as-planilhas-do-sag-são-cumulativas",
+    "title": "Metodologia",
+    "section": "As planilhas do SAG são cumulativas",
+    "text": "As planilhas do SAG são cumulativas\nCada planilha anual não contém apenas os estudantes daquele ano: a planilha “2003” traz todos os estudantes com ano de ingresso a partir de 2003, a de “2004” todos a partir de 2004, e assim por diante. Por isso o total da planilha de ingressantes cai cerca de 5 mil a cada ano (de 127.976 em 2003 para 5.156 em 2026).\nNa versão anterior do painel as planilhas eram somadas diretamente, o que inflava todos os números: o estudante que ingressou em 2010 era contado em 8 planilhas (2003 a 2010). Agora o valor de cada ano é a diferença entre planilhas consecutivas:\n\\[\n\\text{valor}(t) = \\text{acumulado}(t) - \\text{acumulado}(t + 1)\n\\]\nEssa leitura é confirmada pelos próprios dados: nenhuma diferença é negativa em nenhum curso e, nas turmas antigas, ingressantes = concluintes + evadidos com diferença de no máximo 5 estudantes."
+  },
+  {
+    "objectID": "metodologia.html#ano-de-ingresso-coorte",
+    "href": "metodologia.html#ano-de-ingresso-coorte",
+    "title": "Metodologia",
+    "section": "Ano de ingresso (coorte)",
+    "text": "Ano de ingresso (coorte)\nNos relatórios de conclusão e evasão, o ano indica quando o estudante ingressou, não quando concluiu ou evadiu. Isso permite calcular, para cada turma de ingresso:\n\nTaxa de conclusão = concluintes ÷ ingressantes da turma\nTaxa de evasão = evadidos ÷ ingressantes da turma\nSem desfecho = ingressantes − concluintes − evadidos (estudantes ainda matriculados ou trancados)\n\nAs turmas recentes ainda estão em curso, então suas taxas de conclusão são baixas por definição. As comparações resumidas do painel usam apenas as turmas consolidadas, aquelas em que no máximo 5% dos ingressantes ainda não têm desfecho. Com os dados atuais, são as turmas de 2003 a 2014."
+  },
+  {
+    "objectID": "metodologia.html#outras-correções",
+    "href": "metodologia.html#outras-correções",
+    "title": "Metodologia",
+    "section": "Outras correções",
+    "text": "Outras correções\n\nColuna ano corrompida na planilha de evasão de 2013. A coluna foi preenchida em série no Excel (2013, 2913, 3813, …). O filtro ano &lt;= 2026 usado antes descartava essas linhas. Agora o ano é lido do nome do arquivo.\nNomes de curso com ponto final (“Medicina.”, “Pedagogia.” etc.) são unificados ao nome sem ponto, dentro da mesma unidade.\nModalidades. “Deficiente ou indígena” e “Outras” aparecem juntas como “Outras cotas”. “Filhos de agentes de segurança” corresponde à cota para filhos de policiais civis e militares, bombeiros e inspetores de segurança e administração penitenciária mortos ou incapacitados em razão do serviço."
+  },
+  {
+    "objectID": "metodologia.html#diferença-em-relação-ao-arquivo-ingressantes_uerj.csv",
+    "href": "metodologia.html#diferença-em-relação-ao-arquivo-ingressantes_uerj.csv",
+    "title": "Metodologia",
+    "section": "Diferença em relação ao arquivo ingressantes_uerj.csv",
+    "text": "Diferença em relação ao arquivo ingressantes_uerj.csv\nOs totais de ingressantes calculados a partir do EA00122 ficam cerca de 5% acima dos números do arquivo dados/ingressantes_uerj.csv (por exemplo, 5.440 contra 5.149 em 2024). A diferença provavelmente vem de formas de ingresso que não passam pelo vestibular (transferências, reingressos etc.), que o relatório do SAG inclui. Vale confirmar com o DEP."
+  },
+  {
+    "objectID": "metodologia.html#código",
+    "href": "metodologia.html#código",
+    "title": "Metodologia",
+    "section": "Código",
+    "text": "Código\nO tratamento dos dados está em R/dados.R e os gráficos em R/graficos.R."
+  },
+  {
+    "objectID": "ipa.html",
+    "href": "ipa.html",
+    "title": "Índice de Participação Acadêmica (IPA)",
+    "section": "",
+    "text": "Ver código\nlibrary(tidyverse)\n\n\n\nIndicador de Participação dos cotistas da UERJ em projetos acadêmicos\n\n\n\n\n\n\n\nAvisoExemplo com dados fictícios\n\n\n\nOs números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cotistas) são hipotéticos e servem só para demonstrar o método. O indicador será calculado com dados reais quando a base de bolsistas estiver disponível.\n\n\n\n\nVer código\n# =========================================================\n# ETAPA 1 — DADOS DA UNIVERSIDADE (valores fictícios por enquanto)\n# =========================================================\n\n# número total de estudantes\ntotal_estudantes &lt;- 1000\n\n# número total de estudantes cotistas\ntotal_cotistas &lt;- 450\n\n# número total de bolsas acadêmicas\ntotal_bolsas &lt;- 100\n\n# número de cotistas entre os bolsistas\ncotistas_bolsistas &lt;- 30\n\n\n# =========================================================\n# ETAPA 2 — CÁLCULO DAS PROPORÇÕES OBSERVADAS\n# =========================================================\n\n# proporção de cotistas na universidade\nprop_cotistas_universidade &lt;- total_cotistas / total_estudantes\n\n# proporção de cotistas entre bolsistas\nprop_cotistas_bolsistas &lt;- cotistas_bolsistas / total_bolsas\n\n\n# =========================================================\n# ETAPA 3 — CÁLCULO DO IPA\n# =========================================================\n\n# IPA = participação relativa dos cotistas\n# valor esperado = 1\n\nIPA &lt;- prop_cotistas_bolsistas / prop_cotistas_universidade\n\n# interpretação:\n#\n# IPA = 1  -&gt; participação proporcional\n# IPA &lt; 1  -&gt; sub-representação\n# IPA &gt; 1  -&gt; sobre-representação\n\n\n# =========================================================\n# ETAPA 4 — CONSTRUÇÃO DA POPULAÇÃO HIPOTÉTICA\n# =========================================================\n\n# 1 = cotista\n# 0 = ampla concorrência\n\nuniversidade &lt;- c(\n  rep(1, total_cotistas),\n  rep(0, total_estudantes - total_cotistas)\n)\n\n\n# =========================================================\n# ETAPA 5 — SIMULAÇÃO MONTE CARLO\n# =========================================================\n\n# cria espaço vazio para armazenar resultados\n\nresultado &lt;- numeric(2000)\n\n# repetimos o sorteio 2000 vezes\n\nfor(i in 1:2000){\n\n  # sorteia bolsistas aleatoriamente\n  bolsistas &lt;- sample(\n    universidade,\n    total_bolsas,\n    replace = FALSE\n  )\n\n  # calcula proporção de cotistas sorteados\n  resultado[i] &lt;- mean(bolsistas)\n\n}\n\n\n# =========================================================\n# ETAPA 6 — INTERVALO DE CONFIANÇA SIMULADO\n# =========================================================\n\n# intervalo de confiança empírico de 95%\n# baseado na distribuição simulada\n\nIC &lt;- quantile(resultado, probs = c(0.025, 0.975))\n\n\n# =========================================================\n# ETAPA 7 — p-VALOR EMPÍRICO\n# =========================================================\n\n# calcula quantas simulações produziram\n# proporções iguais ou menores que a observada\n\np_valor &lt;- mean(resultado &lt;= prop_cotistas_bolsistas)\n\np_valor\n\n\n[1] 5e-04\n\n\nVer código\n# interpretação:\n#\n# p pequeno -&gt; resultado observado é improvável\n# sob hipótese de distribuição aleatória das bolsas\n\n\n# =========================================================\n# ETAPA 8 — VISUALIZAÇÃO\n# =========================================================\n\nggplot() +\n\n  # histograma da distribuição simulada\n  geom_histogram(\n    aes(x = resultado),\n    binwidth = 0.02,\n    fill = \"skyblue\",\n    color = \"white\"\n  ) +\n\n  # linha da proporção observada real\n  geom_vline(\n    xintercept = prop_cotistas_bolsistas,\n    linetype = \"dashed\",\n    color = \"red\",\n    linewidth = 1\n  ) +\n\n  # linhas do intervalo de confiança\n  geom_vline(\n    xintercept = IC,\n    linetype = \"dotted\",\n    color = \"black\"\n  ) +\n\n  labs(\n    title = \"Distribuição simulada da participação de cotistas\",\n    subtitle = paste(\n      \"IPA =\", round(IPA, 2),\n      \"| p-valor =\", format(round(p_valor, 6), scientific = FALSE)\n    ),\n    x = \"Proporção de cotistas entre bolsistas\",\n    y = \"Frequência\"\n  ) +\n\n  theme_minimal()"
+  },
+  {
+    "objectID": "ingresso.html",
+    "href": "ingresso.html",
+    "title": "Ingresso",
+    "section": "",
+    "text": "Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#ingressantes-por-ano",
+    "href": "ingresso.html#ingressantes-por-ano",
+    "title": "Ingresso",
+    "section": "",
+    "text": "Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#participação-de-cotistas",
+    "href": "ingresso.html#participação-de-cotistas",
+    "title": "Ingresso",
+    "section": "Participação de cotistas",
+    "text": "Participação de cotistas\n\n\n\n\n\n\n\nFonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#cotistas-por-modalidade",
+    "href": "ingresso.html#cotistas-por-modalidade",
+    "title": "Ingresso",
+    "section": "Cotistas por modalidade",
+    "text": "Cotistas por modalidade\n\n\n\n\n\n\n\n“Outras cotas” reúne as categorias “Deficiente ou indígena” e “Outras” do SAG. Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#explorar-por-centro-unidade-e-curso",
+    "href": "ingresso.html#explorar-por-centro-unidade-e-curso",
+    "title": "Ingresso",
+    "section": "Explorar por centro, unidade e curso",
+    "text": "Explorar por centro, unidade e curso\nEscolha uma opção no filtro para ver a série de ingressantes.\n\nCentro setorialUnidade acadêmicaCurso\n\n\n\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso (unidade)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
   },
   {
     "objectID": "geo.html",
@@ -49,10 +147,87 @@
     "text": "O código de georreferenciamento foi desenvolvido, produzimos o georreferenciamento dos estudantes inscritos no Proiniciar. Para ampliar a análise será necessário obter a base de CEPs dos estudantes, informação que ainda não está disponível."
   },
   {
-    "objectID": "ipa.html",
-    "href": "ipa.html",
-    "title": "IPA",
+    "objectID": "evas.html",
+    "href": "evas.html",
+    "title": "Evasão",
     "section": "",
-    "text": "library(tidyverse)\n\n\nIndicador de Participação dos cotistas da UERJ em projetos acadêmicos\n\n\n# =========================================================\n# ETAPA 1 — DADOS REAIS DA UNIVERSIDADE\n# =========================================================\n\n# número total de estudantes\ntotal_estudantes &lt;- 1000\n\n# número total de estudantes cotistas\ntotal_cotistas &lt;- 450\n\n# número total de bolsas acadêmicas\ntotal_bolsas &lt;- 100\n\n# número de cotistas entre os bolsistas\ncotistas_bolsistas &lt;- 30\n\n\n# =========================================================\n# ETAPA 2 — CÁLCULO DAS PROPORÇÕES OBSERVADAS\n# =========================================================\n\n# proporção de cotistas na universidade\nprop_cotistas_universidade &lt;- total_cotistas / total_estudantes\n\n# proporção de cotistas entre bolsistas\nprop_cotistas_bolsistas &lt;- cotistas_bolsistas / total_bolsas\n\n\n# =========================================================\n# ETAPA 3 — CÁLCULO DO IPA\n# =========================================================\n\n# IPA = participação relativa dos cotistas\n# valor esperado = 1\n\nIPA &lt;- prop_cotistas_bolsistas / prop_cotistas_universidade\n\n# interpretação:\n#\n# IPA = 1  -&gt; participação proporcional\n# IPA &lt; 1  -&gt; sub-representação\n# IPA &gt; 1  -&gt; sobre-representação\n\n\n# =========================================================\n# ETAPA 4 — CONSTRUÇÃO DA POPULAÇÃO HIPOTÉTICA\n# =========================================================\n\n# 1 = cotista\n# 0 = ampla concorrência\n\nuniversidade &lt;- c(\n  rep(1, total_cotistas),\n  rep(0, total_estudantes - total_cotistas)\n)\n\n\n# =========================================================\n# ETAPA 5 — SIMULAÇÃO MONTE CARLO\n# =========================================================\n\n# cria espaço vazio para armazenar resultados\n\nresultado &lt;- numeric(2000)\n\n# repetimos o sorteio 2000 vezes\n\nfor(i in 1:2000){\n\n  # sorteia bolsistas aleatoriamente\n  bolsistas &lt;- sample(\n    universidade,\n    total_bolsas,\n    replace = FALSE\n  )\n\n  # calcula proporção de cotistas sorteados\n  resultado[i] &lt;- mean(bolsistas)\n\n}\n\n\n# =========================================================\n# ETAPA 6 — INTERVALO DE CONFIANÇA SIMULADO\n# =========================================================\n\n# intervalo de confiança empírico de 95%\n# baseado na distribuição simulada\n\nIC &lt;- quantile(resultado, probs = c(0.025, 0.975))\n\n\n# =========================================================\n# ETAPA 7 — p-VALOR EMPÍRICO\n# =========================================================\n\n# calcula quantas simulações produziram\n# proporções iguais ou menores que a observada\n\np_valor &lt;- mean(resultado &lt;= prop_cotistas_bolsistas)\n\np_valor\n\n[1] 0.002\n\n# interpretação:\n#\n# p pequeno -&gt; resultado observado é improvável\n# sob hipótese de distribuição aleatória das bolsas\n\n\n# =========================================================\n# ETAPA 8 — VISUALIZAÇÃO\n# =========================================================\n\nggplot() +\n\n  # histograma da distribuição simulada\n  geom_histogram(\n    aes(x = resultado),\n    binwidth = 0.02,\n    fill = \"skyblue\",\n    color = \"white\"\n  ) +\n\n  # linha da proporção observada real\n  geom_vline(\n    xintercept = prop_cotistas_bolsistas,\n    linetype = \"dashed\",\n    color = \"red\",\n    linewidth = 1\n  ) +\n\n  # linhas do intervalo de confiança\n  geom_vline(\n    xintercept = IC,\n    linetype = \"dotted\",\n    color = \"black\"\n  ) +\n\n  labs(\n    title = \"Distribuição simulada da participação de cotistas\",\n    subtitle = paste(\n      \"IPA =\", round(IPA, 2),\n      \"| p-valor =\", format(round(p_valor, 6), scientific = FALSE)\n    ),\n    x = \"Proporção de cotistas entre bolsistas\",\n    y = \"Frequência\"\n  ) +\n\n  theme_minimal()"
+    "text": "Taxa de evasão — cotistas\n38,3%\n7.746 de 20.210 ingressantes (2003–2014)\n\n\nTaxa de evasão — ampla concorrência\n53,5%\n23.910 de 44.717 ingressantes (2003–2014)\n\n\nDiferença (cotas − ampla)\n-15,1 p.p.\npontos percentuais, mesmas turmas"
+  },
+  {
+    "objectID": "evas.html#taxa-de-evasão-por-ano-de-ingresso",
+    "href": "evas.html#taxa-de-evasão-por-ano-de-ingresso",
+    "title": "Evasão",
+    "section": "Taxa de evasão por ano de ingresso",
+    "text": "Taxa de evasão por ano de ingresso\n\n\n\n\n\n\n\nTaxa de evasão = evadidos ÷ ingressantes da mesma turma. As turmas na área cinza ainda têm estudantes sem desfecho. Fonte: SAG/UERJ, relatório EA00122 e EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#evadidos-por-ano-de-ingresso",
+    "href": "evas.html#evadidos-por-ano-de-ingresso",
+    "title": "Evasão",
+    "section": "Evadidos por ano de ingresso",
+    "text": "Evadidos por ano de ingresso\n\n\n\n\n\n\n\nOs números estão organizados pelo ano de ingresso do estudante, não pelo ano em que evadiu. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#taxa-de-evasão-por-modalidade-de-ingresso",
+    "href": "evas.html#taxa-de-evasão-por-modalidade-de-ingresso",
+    "title": "Evasão",
+    "section": "Taxa de evasão por modalidade de ingresso",
+    "text": "Taxa de evasão por modalidade de ingresso\n\n\n\n\n\n\n\nTurmas de 2003 a 2014; modalidades com pelo menos 50 ingressantes. Fonte: SAG/UERJ, relatório EA00122 e EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#explorar-por-centro-unidade-e-curso",
+    "href": "evas.html#explorar-por-centro-unidade-e-curso",
+    "title": "Evasão",
+    "section": "Explorar por centro, unidade e curso",
+    "text": "Explorar por centro, unidade e curso\n\nCentro setorialUnidade acadêmicaCurso\n\n\n\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso (unidade)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEm cursos pequenos, poucas pessoas mudam muito a taxa: passe o mouse para ver o número de ingressantes. Fonte: SAG/UERJ, relatório EA00122 e EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#comparação-entre-cursos",
+    "href": "evas.html#comparação-entre-cursos",
+    "title": "Evasão",
+    "section": "Comparação entre cursos",
+    "text": "Comparação entre cursos\nTurmas de 2003 a 2014, cursos com pelo menos 30 ingressantes em cada grupo. Clique no cabeçalho para ordenar."
+  },
+  {
+    "objectID": "inte.html",
+    "href": "inte.html",
+    "title": "Integralização",
+    "section": "",
+    "text": "Há sinalização do DEP de que será concedido acesso às informações do SAG relativas à integralização curricular, possibilitando o cruzamento com os dados dos estudantes cotistas e dos participantes do Proiniciar.\nPotencial de utilização: Identificar e acompanhar estudantes próximos ao prazo máximo de integralização do curso; Subsidiar ações preventivas de acompanhamento acadêmico."
+  },
+  {
+    "objectID": "cr.html",
+    "href": "cr.html",
+    "title": "CR",
+    "section": "",
+    "text": "Ainda é necessário obter acesso às informações do SAG referentes ao Coeficiente de Rendimento (CR), que permitam o cruzamento com as demais bases de dados e a construção de indicadores acadêmicos."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Cotas na UERJ",
+    "section": "",
+    "text": "Ingressantes por ano\n5.330\nmédia de 2003 a 2026\n\n\nCotistas entre ingressantes de 2026\n25%\n1.311 de 5.156 estudantes\n\n\nConclusão — cotistas\n60,3%\ningressantes de 2003 a 2014evasão: 38,3%\n\n\nConclusão — ampla concorrência\n46,0%\ningressantes de 2003 a 2014evasão: 53,5%"
+  },
+  {
+    "objectID": "index.html#o-que-aconteceu-com-cada-turma-de-ingresso",
+    "href": "index.html#o-que-aconteceu-com-cada-turma-de-ingresso",
+    "title": "Cotas na UERJ",
+    "section": "O que aconteceu com cada turma de ingresso",
+    "text": "O que aconteceu com cada turma de ingresso\nCada barra é uma turma (coorte) de ingressantes: quantos já concluíram, quantos evadiram e quantos ainda não têm desfecho (seguem matriculados ou trancados). As turmas a partir de 2015 ainda estão em andamento, por isso a parcela cinza cresce nos anos mais recentes.\n\nCotistasAmpla concorrência\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: SAG/UERJ, relatório EA00122, EA00124 e EA00125 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "index.html#taxa-de-conclusão-por-ano-de-ingresso",
+    "href": "index.html#taxa-de-conclusão-por-ano-de-ingresso",
+    "title": "Cotas na UERJ",
+    "section": "Taxa de conclusão por ano de ingresso",
+    "text": "Taxa de conclusão por ano de ingresso\n\n\n\n\n\n\n\nTaxa de conclusão = concluintes ÷ ingressantes da mesma turma. Nas turmas em andamento (área cinza) a taxa ainda vai subir. Fonte: SAG/UERJ, relatório EA00122 e EA00125 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "index.html#taxa-de-evasão-por-ano-de-ingresso",
+    "href": "index.html#taxa-de-evasão-por-ano-de-ingresso",
+    "title": "Cotas na UERJ",
+    "section": "Taxa de evasão por ano de ingresso",
+    "text": "Taxa de evasão por ano de ingresso\n\n\n\n\n\n\n\nTaxa de evasão = evadidos ÷ ingressantes da mesma turma. Fonte: SAG/UERJ, relatório EA00122 e EA00124 (extração em 09/07/2026).\n\n\n\n\n\n\n\nNotaComo ler estes números\n\n\n\nOs indicadores acompanham turmas de ingresso: a taxa de conclusão de 2010 é a parcela dos ingressantes de 2010 que concluiu o curso, em qualquer ano. Para comparar cotistas e ampla concorrência de forma justa, os cartões no topo usam apenas as turmas de 2003 a 2014, nas quais menos de 5% dos estudantes ainda estão sem desfecho. Detalhes em Metodologia."
   }
 ]

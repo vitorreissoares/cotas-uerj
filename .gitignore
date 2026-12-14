@@ -9,3 +9,4 @@
 /_freeze/
 
 # ATENÇÃO: NÃO coloque a pasta docs/ aqui!
+**/*.quarto_ipynb

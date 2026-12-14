@@ -9,6 +9,15 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 O código de georreferenciamento foi desenvolvido, produzimos o georreferenciamento dos estudantes inscritos no Proiniciar. Para ampliar a análise será necessário obter a base de CEPs dos estudantes, informação que ainda não está disponível.
 
 ```{r}
+# Os mapas dependem de geobr/geocodebr e de acesso à internet. Se esses
+# pacotes não estiverem disponíveis, a página mostra as últimas imagens
+# geradas (pasta img/).
+tem_geo <- requireNamespace("geobr", quietly = TRUE) &&
+  requireNamespace("geocodebr", quietly = TRUE)
+knitr::opts_chunk$set(eval = tem_geo)
+```
+
+```{r}
 library(ggplot2)
 library(sf)
 library(geobr)
@@ -180,4 +189,9 @@ ggplot() +
       color = NA
     )
   )
+```
+
+```{r}
+#| eval: !expr '!tem_geo'
+knitr::include_graphics(c("img/geo_estado_rj.png", "img/geo_municipio_rio.png"))
 ```

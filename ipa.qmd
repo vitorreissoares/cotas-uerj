@@ -1,5 +1,7 @@
 ---
-title: "IPA"
+title: "Índice de Participação Acadêmica (IPA)"
+code-fold: true
+code-summary: "Ver código"
 ---
 
 ```{r setup, include=FALSE}
@@ -12,11 +14,16 @@ library(tidyverse)
 
 -   Indicador de Participação dos cotistas da UERJ em projetos acadêmicos
 
+::: {.callout-warning}
+## Exemplo com dados fictícios
+Os números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cotistas) são **hipotéticos** e servem só para demonstrar o método. O indicador será calculado com dados reais quando a base de bolsistas estiver disponível.
+:::
+
 ```{r}
 
 
 # =========================================================
-# ETAPA 1 — DADOS REAIS DA UNIVERSIDADE
+# ETAPA 1 — DADOS DA UNIVERSIDADE (valores fictícios por enquanto)
 # =========================================================
 
 # número total de estudantes

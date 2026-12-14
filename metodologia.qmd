@@ -1,0 +1,74 @@
+---
+title: "Metodologia"
+subtitle: "De onde vêm os dados e como os indicadores são calculados"
+---
+
+```{r}
+#| include: false
+source("R/dados.R")
+source("R/graficos.R")
+library(DT)
+
+trajetoria  <- carregar_trajetoria()
+consolidada <- ultima_coorte_consolidada(trajetoria)
+por_ano     <- resumir_taxas(trajetoria, ano)
+```
+
+## Fontes
+
+| Tema | Relatório do SAG | Pasta |
+|---|---|---|
+| Ingressantes | EA00122 | `dados/ingressante/` |
+| Evadidos | EA00124 | `dados/evasao/` |
+| Concluintes | EA00125 | `dados/conclusao/` |
+
+Todos os relatórios foram extraídos em 09/07/2026 e trazem, por curso, o número de estudantes em cada modalidade de ingresso (ampla concorrência e cada tipo de cota).
+
+## As planilhas do SAG são cumulativas
+
+Cada planilha anual não contém apenas os estudantes daquele ano: a planilha "2003" traz **todos os estudantes com ano de ingresso a partir de 2003**, a de "2004" todos a partir de 2004, e assim por diante. Por isso o total da planilha de ingressantes cai cerca de 5 mil a cada ano (de 127.976 em 2003 para 5.156 em 2026).
+
+Na versão anterior do painel as planilhas eram somadas diretamente, o que **inflava todos os números**: o estudante que ingressou em 2010 era contado em 8 planilhas (2003 a 2010). Agora o valor de cada ano é a diferença entre planilhas consecutivas:
+
+$$
+\text{valor}(t) = \text{acumulado}(t) - \text{acumulado}(t + 1)
+$$
+
+Essa leitura é confirmada pelos próprios dados: nenhuma diferença é negativa em nenhum curso e, nas turmas antigas, **ingressantes = concluintes + evadidos** com diferença de no máximo 5 estudantes.
+
+```{r}
+por_ano |>
+  transmute(
+    `Ano de ingresso` = ano,
+    Ingressantes = ingressantes,
+    Concluintes = concluintes,
+    Evadidos = evadidos,
+    `Sem desfecho` = sem_desfecho
+  ) |>
+  datatable(rownames = FALSE, options = list(dom = "t", pageLength = 30, ordering = FALSE)) |>
+  formatRound(2:5, 0, mark = ".")
+```
+
+## Ano de ingresso (coorte)
+
+Nos relatórios de conclusão e evasão, o ano indica **quando o estudante ingressou**, não quando concluiu ou evadiu. Isso permite calcular, para cada turma de ingresso:
+
+- **Taxa de conclusão** = concluintes ÷ ingressantes da turma
+- **Taxa de evasão** = evadidos ÷ ingressantes da turma
+- **Sem desfecho** = ingressantes − concluintes − evadidos (estudantes ainda matriculados ou trancados)
+
+As turmas recentes ainda estão em curso, então suas taxas de conclusão são baixas por definição. As comparações resumidas do painel usam apenas as **turmas consolidadas**, aquelas em que no máximo 5% dos ingressantes ainda não têm desfecho. Com os dados atuais, são as turmas de `r min(trajetoria$ano)` a `r consolidada`.
+
+## Outras correções
+
+- **Coluna `ano` corrompida na planilha de evasão de 2013.** A coluna foi preenchida em série no Excel (2013, 2913, 3813, …). O filtro `ano <= 2026` usado antes descartava essas linhas. Agora o ano é lido do nome do arquivo.
+- **Nomes de curso com ponto final** ("Medicina.", "Pedagogia." etc.) são unificados ao nome sem ponto, dentro da mesma unidade.
+- **Modalidades.** "Deficiente ou indígena" e "Outras" aparecem juntas como "Outras cotas". "Filhos de agentes de segurança" corresponde à cota para filhos de policiais civis e militares, bombeiros e inspetores de segurança e administração penitenciária mortos ou incapacitados em razão do serviço.
+
+## Diferença em relação ao arquivo `ingressantes_uerj.csv`
+
+Os totais de ingressantes calculados a partir do EA00122 ficam cerca de 5% acima dos números do arquivo `dados/ingressantes_uerj.csv` (por exemplo, 5.440 contra 5.149 em 2024). A diferença provavelmente vem de formas de ingresso que não passam pelo vestibular (transferências, reingressos etc.), que o relatório do SAG inclui. Vale confirmar com o DEP.
+
+## Código
+
+O tratamento dos dados está em `R/dados.R` e os gráficos em `R/graficos.R`.

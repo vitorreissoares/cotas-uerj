@@ -1,743 +1,114 @@
 ---
-title: "Ingresso"
+title: "Cotas na UERJ"
+subtitle: "Ingresso, conclusão e evasão de estudantes cotistas e da ampla concorrência, por ano de ingresso (2003–2026)"
+toc: false
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```{r}
+#| include: false
+source("R/dados.R")
+source("R/graficos.R")
+
+trajetoria  <- carregar_trajetoria()
+consolidada <- ultima_coorte_consolidada(trajetoria)
+ano_min     <- min(trajetoria$ano)
+ano_max     <- max(trajetoria$ano)
+
+por_ano       <- resumir_taxas(trajetoria, ano)
+por_ano_grupo <- resumir_taxas(trajetoria, ano, grupo)
+consol_grupo  <- resumir_taxas(filter(trajetoria, ano <= consolidada), grupo)
+
+taxa <- function(g, col) consol_grupo[[col]][consol_grupo$grupo == g]
+
+ultimo <- filter(por_ano_grupo, ano == ano_max)
+pct_cotas_ultimo <- sum(ultimo$ingressantes[ultimo$grupo == "Cotas"]) / sum(ultimo$ingressantes)
 ```
 
 ```{r}
-library(tidyverse)
-library(readxl)
-library(plotly)
-
-library(ggplot2)
-library(sf)
-library(geobr)
-library(geocodebr)
-
-
-library(crosstalk)
-library(htmltools)
-
-```
-
-```{r}
-# ------------------------------------------------------------------
-# 1. Ler todos os arquivos Excel da pasta
-# ------------------------------------------------------------------
-
-path <- "dados/ingressante"
-
-arquivos_ingressante <- list.files(
-  path = path,
-  pattern = "\\.xlsx$",
-  full.names = TRUE
+linha_cartoes(
+  cartao("Ingressantes por ano",
+         num(round(mean(por_ano$ingressantes), -1)),
+         paste0("média de ", ano_min, " a ", ano_max), "neutro"),
+  cartao(paste("Cotistas entre ingressantes de", ano_max),
+         pct(pct_cotas_ultimo, 0),
+         paste(num(sum(ultimo$ingressantes[ultimo$grupo == "Cotas"])), "de",
+               num(sum(ultimo$ingressantes)), "estudantes"), "cotas"),
+  cartao("Conclusão — cotistas",
+         pct(taxa("Cotas", "taxa_conclusao")),
+         paste0("ingressantes de ", ano_min, " a ", consolidada,
+                "<br>evasão: ", pct(taxa("Cotas", "taxa_evasao"))), "cotas"),
+  cartao("Conclusão — ampla concorrência",
+         pct(taxa("Ampla concorrência", "taxa_conclusao")),
+         paste0("ingressantes de ", ano_min, " a ", consolidada,
+                "<br>evasão: ", pct(taxa("Ampla concorrência", "taxa_evasao"))), "ampla")
 )
-
-# ------------------------------------------------------------------
-# 2. Criar uma base com todos os ingressantes
-# ------------------------------------------------------------------
-
-base_ingressante <- arquivos_ingressante |>
-  map(read_excel) |>
-  list_rbind()
 ```
 
-```{r}
-# ------------------------------------------------------------------
-# 3. Limpar nomes dos cursos e renomear colunas
-# ------------------------------------------------------------------
+## O que aconteceu com cada turma de ingresso
 
-base_ingressante <- base_ingressante |>
-  mutate(
-    curso = trimws(curso),
-    curso = str_remove(curso, "\\.$")
-  )
+Cada barra é uma turma (coorte) de ingressantes: quantos já **concluíram**, quantos **evadiram** e quantos ainda **não têm desfecho** (seguem matriculados ou trancados). As turmas a partir de `r consolidada + 1` ainda estão em andamento, por isso a parcela cinza cresce nos anos mais recentes.
 
-# ------------------------------------------------------------------
-# 4. Transformar modalidades de ingresso em formato longo
-# ------------------------------------------------------------------
+::: {.panel-tabset}
 
-base_ingressante_long <- base_ingressante |>
-  pivot_longer(
-    cols = c(
-      não_cota,
-      cota_negro,
-      cota_rede_pública,
-      cota_deficiente,
-      cota_filho,
-      cota_indio,
-      cota_deficiente_ou_indigena,
-      cota_hipossuficencia,
-      cota_outras
-    ),
-    names_to = "modalidade",
-    values_to = "quantidade"
-  )
-
-
-```
+### Cotistas
 
 ```{r}
+desfecho_barras <- function(g) {
+  d <- por_ano_grupo |>
+    filter(grupo == g) |>
+    select(ano, Concluiu = taxa_conclusao, Evadiu = taxa_evasao,
+           `Sem desfecho (ativo)` = taxa_ativos, ingressantes) |>
+    pivot_longer(c(Concluiu, Evadiu, `Sem desfecho (ativo)`),
+                 names_to = "desfecho", values_to = "taxa") |>
+    mutate(desfecho = factor(desfecho, levels = names(cores_desfecho)))
 
-# ------------------------------------------------------------------
-# Agregar em duas categorias: Não cota x Cotas (Total Geral)
-# ------------------------------------------------------------------
-
-base_ingressante_cota_ncota <- base_ingressante |>
-  mutate(
-    cotas = cota_negro +
-      cota_rede_pública +
-      cota_deficiente +
-      cota_filho +
-      cota_indio +
-      cota_deficiente_ou_indigena +
-      cota_hipossuficencia +
-      cota_outras
-  ) |>
-  select(
-    ano,
-    não_cota,
-    cotas
-  ) |>
-  pivot_longer(
-    cols = c(não_cota, cotas),
-    names_to = "modalidade",
-    values_to = "quantidade"
-  ) |>
-  group_by(ano, modalidade) |>
-  summarise(
-    quantidade = sum(quantidade, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-```
-
-```{r}
-# ------------------------------------------------------------------
-# Gráfico cotistas x não cotistas
-# ------------------------------------------------------------------
-
-fig_ingressante <- plot_ly(
-  base_ingressante_cota_ncota,
-  x = ~factor(ano),
-  y = ~quantidade,
-  color = ~modalidade,
-  colors = c("#4E79A7", "#E15759"),
-  type = "bar",
-  hovertemplate = paste(
-  "<b>%{fullData.name}</b><br>",
-  "Ano: %{x}<br>",
-  "Ingressantes: %{y:,.0f}<extra></extra>"
-)
-) |>
-  layout(
-    title = list(
-      text = "<b> </b>",
-      x = 0.5
-    ),
-    barmode = "group",
-    template = "plotly_white",
-    hovermode = "x unified",
-    xaxis = list(
-      title = " "
-    ),
-    yaxis = list(
-      title = " ",
-      tickformat = ",d",
-      separatethousands = TRUE
-    ),
-    legend = list(
-      title = list(text = ""),
-      orientation = "h",
-      x = 0.3,
-      y = -0.2
-    )
-  )
-
-# colocar fonte
-
-fig_ingressante <- fig_ingressante |>
-  layout(
-    annotations = list(
-      list(
-        text = "Fonte: SAG EA00122 em 09 de Julho de 2026",
-        x = 1, # ajuste horizontal (1 = a direita 0.30)
-        y = -0.28, # ajuste vertical
-        xref = "paper",
-        yref = "paper",
-        xanchor = "right",
-        yanchor = "top",
-        showarrow = FALSE,
-        font = list(size = 11, color = "gray40")
-      )
-    ),
-    margin = list(b = 80)  # aumenta a margem inferior
-  )
-
-fig_ingressante
-
-```
-
-Proporção
-
-```{r}
-# proporções
-
-base_ingressante_cota_ncota <- base_ingressante |>
-  mutate(
-    cotas = cota_negro +
-      cota_rede_pública +
-      cota_deficiente +
-      cota_filho +
-      cota_indio +
-      cota_deficiente_ou_indigena +
-      cota_hipossuficencia +
-      cota_outras
-  ) |>
-  select(
-    ano,
-    não_cota,
-    cotas
-  ) |>
-  pivot_longer(
-    cols = c(não_cota, cotas),
-    names_to = "modalidade",
-    values_to = "quantidade"
-  ) |>
-  group_by(ano, modalidade) |>
-  summarise(
-    quantidade = sum(quantidade, na.rm = TRUE),
-    .groups = "drop"
-  ) |>
-  group_by(ano) |>
-  mutate(
-    proporcao = quantidade / sum(quantidade)
-  ) |>
-  ungroup()
-```
-
-```{r}
-# ------------------------------------------------------------------
-# Gráfico cotistas x não cotistas
-# ------------------------------------------------------------------
-
-fig_ingressante <- plot_ly(
-  base_ingressante_cota_ncota,
-  x = ~factor(ano),
-  y = ~proporcao,
-  color = ~modalidade,
-  colors = c("#4E79A7", "#E15759"),
-  type = "bar",
-  hovertemplate = paste(
-  "<b>%{fullData.name}</b><br>",
-  "Ano: %{x}<br>",
-  "Proporção: %{y:.1%}<extra></extra>"
-)
-) |>
-  layout(
-    title = list(
-      text = "<b> </b>",
-      x = 0.5
-    ),
-    barmode = "group",
-    template = "plotly_white",
-    hovermode = "x unified",
-    xaxis = list(
-      title = " "
-    ),
-    yaxis = list(
-      title = " ",
-      tickformat = ",.0%",
-      separatethousands = TRUE
-    ),
-    legend = list(
-      title = list(text = ""),
-      orientation = "h",
-      x = 0.3,
-      y = -0.2
-    )
-  )
-
-# colocar fonte
-
-fig_ingressante <- fig_ingressante |>
-  layout(
-    annotations = list(
-      list(
-        text = "Fonte: SAG EA00122 em 09 de Julho de 2026",
-        x = 1, # ajuste horizontal (1 = a direita 0.30)
-        y = -0.28, # ajuste vertical
-        xref = "paper",
-        yref = "paper",
-        xanchor = "right",
-        yanchor = "top",
-        showarrow = FALSE,
-        font = list(size = 11, color = "gray40")
-      )
-    ),
-    margin = list(b = 80)  # aumenta a margem inferior
-  )
-
-fig_ingressante
-```
-
-
-
-### por centro setorial
-
-```{r}
-# ------------------------------------------------------------------
-# 1. Agregar por ano, centro, modalidade e quantidade
-# ------------------------------------------------------------------
-
-ano_centro_ingressante <- base_ingressante_long |>
-  group_by(ano, centro, modalidade) |>
-  summarise(
-    quantidade = sum(quantidade, na.rm = TRUE),
-    .groups = "drop"
-  ) |>
-  arrange(centro, modalidade, ano)
-
-# Alterar nomes das legendas
-
-ano_centro_ingressante <- ano_centro_ingressante |>
-  mutate(
-    modalidade = recode(
-      modalidade,
-      "cota_negro" = "Racial",
-      "cota_rede_pública" = "Rede pública",
-      "cota_deficiente" = "PCD",
-      "cota_filho" = "Filho",
-      "cota_indio" = "Indígena",
-      "cota_deficiente_ou_indigena" = "PCD ou Indígena",
-      "cota_hipossuficencia" = "Hipossuficiência",
-      "cota_outras" = "Outras",
-      "não_cota" = "Ampla"
-    )
-  )
-
-# ------------------------------------------------------------------
-# 2. Dados compartilhados
-# ------------------------------------------------------------------
-
-shared_centro_ingressante <- SharedData$new(
-  ano_centro_ingressante,
-  group = "centro_ingressante"
-)
-
-# ------------------------------------------------------------------
-# 3. Filtros
-# ------------------------------------------------------------------
-
-filtro_centro_ingressante <-
-  filter_select(
-    id = "centro",
-    label = "Centro Setorial",
-    sharedData = shared_centro_ingressante,
-    group = ~centro,
-    multiple = FALSE
-  )
-
-
-```
-
-```{r}
-
-# ------------------------------------------------------------------
-# 4. Gráfico
-# ------------------------------------------------------------------
-
-fig_centro_ingressante <-
-  plot_ly(
-    shared_centro_ingressante,
-    x = ~ano,
-    y = ~quantidade,
-    color = ~modalidade,
-    colors = "Dark2",
-
-    type = "scatter",
-    mode = "lines+markers",
-
-    hovertemplate =
-      paste(
-        "<b>%{customdata}</b><br>",
-        "Ano: %{x}<br>",
-        "Quantidade: %{y}<extra></extra>"
-      ),
-
-    customdata = ~centro
-  ) |>
-
-  layout(
-
-    title = list(
-      text = "<b> </b>",
-      x = 0.5
-    ),
-
-    template = "plotly_white",
-
-    hovermode = "x unified",
-
-    xaxis = list(
-      title = "",
-      tickmode = "linear"
-    ),
-# não mostrar k para 1000
-    yaxis = list(
-      title = " ",
-      tickformat = ",d",
-      separatethousands = TRUE
-    ),
-
-    legend = list(
-      orientation = "h",
-      x = 0,
-      y = -0.25,
-      title = list(text = "")
-    )
-  )
-
-# ------------------------------------------------------------------
-# 5. Iniciar sem mostrar todas as variáveis
-# ------------------------------------------------------------------
-
-# Faz todas as séries iniciarem ocultas
-fig_centro_ingressante <- plotly_build(fig_centro_ingressante)
-
-for(i in seq_along(fig_centro_ingressante$x$data)) {
-  fig_centro_ingressante$x$data[[i]]$visible <- "legendonly"
+  plot_ly(d, x = ~ano, y = ~taxa, color = ~desfecho, colors = cores_desfecho,
+          type = "bar", marker = list(line = list(color = "white", width = 1)),
+          customdata = ~ingressantes,
+          hovertemplate = "%{fullData.name}: %{y:.1%}<extra></extra>") |>
+    layout(barmode = "stack", bargap = 0.2) |>
+    estilo(y_titulo = "% da turma de ingresso", y_formato = ".0%") |>
+    layout(yaxis = list(range = c(0, 1)))
 }
-
-
-# colocar fonte
-
-fig_centro_ingressante <- fig_centro_ingressante |>
-  layout(
-    annotations = list(
-      list(
-        text = "Fonte: SAG EA00122 em 09 de Julho de 2026",
-        x = 1, # 0.33
-        y = -0.46,
-        xref = "paper",
-        yref = "paper",
-        xanchor = "right",
-        yanchor = "top",
-        showarrow = FALSE,
-        font = list(size = 11, color = "gray40")
-      )
-    ),
-    margin = list(b = 80)  # aumenta a margem inferior
-  )
-
-fig_centro_ingressante
-filtro_centro_ingressante
-
+desfecho_barras("Cotas")
 ```
 
-### por unidade
+### Ampla concorrência
 
 ```{r}
-# ------------------------------------------------------------------
-# 1. Agregar por ano, unidade, modalidade e quantidade ***
-# ------------------------------------------------------------------
-
-ano_unidade_ingressante <- base_ingressante_long |>
-  group_by(ano, unidade, modalidade) |>
-  summarise(
-    quantidade = sum(quantidade, na.rm = TRUE),
-    .groups = "drop"
-  ) |>
-  arrange(unidade, modalidade, ano)
-
-# Alterar nomes das legendas
-
-ano_unidade_ingressante <- ano_unidade_ingressante |>
-  mutate(
-    modalidade = recode(
-      modalidade,
-      "cota_negro" = "Racial",
-      "cota_rede_pública" = "Rede pública",
-      "cota_deficiente" = "PCD",
-      "cota_filho" = "Filho",
-      "cota_indio" = "Indígena",
-      "cota_deficiente_ou_indigena" = "PCD ou Indígena",
-      "cota_hipossuficencia" = "Hipossuficiência",
-      "cota_outras" = "Outras",
-      "não_cota" = "Ampla"
-    )
-  )
-
-# ------------------------------------------------------------------
-# 2. Dados compartilhados
-# ------------------------------------------------------------------
-
-shared_unidade_ingressante <- SharedData$new(
-  ano_unidade_ingressante,
-  group = "unidade_ingressante"
-)
-
-# ------------------------------------------------------------------
-# 3. Filtros
-# ------------------------------------------------------------------
-
-filtro_unidade_ingressante <-
-  filter_select(
-    id = "unidade",
-    label = "Unidade Acadêmica",
-    sharedData = shared_unidade_ingressante,
-    group = ~unidade,
-    multiple = FALSE
-  )
+desfecho_barras("Ampla concorrência")
 ```
+
+:::
+
+::: {.fonte}
+`r fonte_sag("EA00122, EA00124 e EA00125")`
+:::
+
+## Taxa de conclusão por ano de ingresso
 
 ```{r}
-# ------------------------------------------------------------------
-# 4. Gráfico
-# ------------------------------------------------------------------
-
-fig_unidade_ingressante <-
-  plot_ly(
-    shared_unidade_ingressante,
-    x = ~ano,
-    y = ~quantidade,
-    color = ~modalidade,
-    colors = "Dark2",
-
-    type = "scatter",
-    mode = "lines+markers",
-
-    hovertemplate =
-      paste(
-        "<b>%{customdata}</b><br>",
-        "Ano: %{x}<br>",
-        "Quantidade: %{y}<extra></extra>"
-      ),
-
-    customdata = ~unidade
-  ) |>
-
-  layout(
-
-    title = list(
-      text = "<b> </b>",
-      x = 0.5
-    ),
-
-    template = "plotly_white",
-
-    hovermode = "x unified",
-
-    xaxis = list(
-      title = "",
-      tickmode = "linear"
-    ),
-
-    # não mostrar k para 1000
-    yaxis = list(
-      title = " ",
-      tickformat = ",d",
-      separatethousands = TRUE
-    ),
-
-    legend = list(
-      orientation = "h",
-      x = 0,
-      y = -0.25,
-      title = list(text = "")
-    )
-  )
-
-# ------------------------------------------------------------------
-# 5. Iniciar sem mostrar todas as variáveis
-# ------------------------------------------------------------------
-
-# Faz todas as séries iniciarem ocultas
-fig_unidade_ingressante <- plotly_build(fig_unidade_ingressante)
-
-for(i in seq_along(fig_unidade_ingressante$x$data)) {
-  fig_unidade_ingressante$x$data[[i]]$visible <- "legendonly"
-}
-
-
-# colocar fonte
-
-fig_unidade_ingressante <- fig_unidade_ingressante |>
-  layout(
-    annotations = list(
-      list(
-        text = "Fonte: SAG EA00122 em 09 de Julho de 2026",
-        x = 1, # 0.33
-        y = -0.46,
-        xref = "paper",
-        yref = "paper",
-        xanchor = "right",
-        yanchor = "top",
-        showarrow = FALSE,
-        font = list(size = 11, color = "gray40")
-      )
-    ),
-    margin = list(b = 80)  # aumenta a margem inferior
-  )
-
-fig_unidade_ingressante
-
-filtro_unidade_ingressante
-
-
+linhas_taxa(por_ano_grupo, ~taxa_conclusao, consolidada, ano_max,
+            "% da turma que concluiu")
 ```
 
-### por curso
+::: {.fonte}
+Taxa de conclusão = concluintes ÷ ingressantes da mesma turma. Nas turmas em andamento (área cinza) a taxa ainda vai subir. `r fonte_sag("EA00122 e EA00125")`
+:::
+
+## Taxa de evasão por ano de ingresso
 
 ```{r}
-
-# ------------------------------------------------------------------
-# 1. Agregar por ano, curso e modalidade
-# ------------------------------------------------------------------
-
-ano_curso_ingressante <- base_ingressante_long |>
-  group_by(ano, curso, modalidade) |>
-  summarise(
-    quantidade = sum(quantidade, na.rm = TRUE),
-    .groups = "drop"
-  ) |>
-  arrange(curso, modalidade, ano)
-
-# Alterar nomes das legendas
-
-ano_curso_ingressante <- ano_curso_ingressante |>
-  mutate(
-    modalidade = recode(
-      modalidade,
-      "cota_negro" = "Racial",
-      "cota_rede_pública" = "Rede pública",
-      "cota_deficiente" = "PCD",
-      "cota_filho" = "Filho",
-      "cota_indio" = "Indígena",
-      "cota_deficiente_ou_indigena" = "PCD ou Indígena",
-      "cota_hipossuficencia" = "Hipossuficiência",
-      "cota_outras" = "Outras",
-      "não_cota" = "Ampla"
-    )
-  )
-
-# ------------------------------------------------------------------
-# 2. Dados compartilhados
-# ------------------------------------------------------------------
-
-shared_curso_ingressante <- SharedData$new(
-  ano_curso_ingressante,
-  group = "curso_ingressante"
-)
-
-# ------------------------------------------------------------------
-# 3. Filtros
-# ------------------------------------------------------------------
-
-filtro_curso_ingressante <-
-  filter_select(
-    id = "curso",
-    label = "Curso",
-    sharedData = shared_curso_ingressante,
-    group = ~curso,
-    multiple = FALSE
-  )
-
+linhas_taxa(por_ano_grupo, ~taxa_evasao, consolidada, ano_max,
+            "% da turma que evadiu")
 ```
 
-```{r}
-# ------------------------------------------------------------------
-# 4. Gráfico
-# ------------------------------------------------------------------
+::: {.fonte}
+Taxa de evasão = evadidos ÷ ingressantes da mesma turma. `r fonte_sag("EA00122 e EA00124")`
+:::
 
-fig_curso_ingressante <-
-  plot_ly(
-    shared_curso_ingressante,
-    x = ~ano,
-    y = ~quantidade,
-    color = ~modalidade,
-    colors = "Dark2",
+::: {.callout-note}
+## Como ler estes números
 
-    type = "scatter",
-    mode = "lines+markers",
-
-    hovertemplate =
-      paste(
-        "<b>%{customdata}</b><br>",
-        "Ano: %{x}<br>",
-        "Quantidade: %{y}<extra></extra>"
-      ),
-
-    customdata = ~curso
-  ) |>
-
-  layout(
-
-    title = list(
-      text = "<b> </b>",
-      x = 0.5
-    ),
-
-    template = "plotly_white",
-
-    hovermode = "x unified",
-
-    xaxis = list(
-      title = "",
-      tickmode = "linear"
-    ),
-
-    # não mostrar k para 1000
-    yaxis = list(
-      title = " ",
-      tickformat = ",d",
-      separatethousands = TRUE
-    ),
-
-    legend = list(
-      orientation = "h",
-      x = 0,
-      y = -0.25,
-      title = list(text = "")
-    )
-  )
-
-# ------------------------------------------------------------------
-# 5. Iniciar sem mostrar todas as variáveis
-# ------------------------------------------------------------------
-
-# Faz todas as séries iniciarem ocultas
-fig_curso_ingressante <- plotly_build(fig_curso_ingressante)
-
-for(i in seq_along(fig_curso_ingressante$x$data)) {
-  fig_curso_ingressante$x$data[[i]]$visible <- "legendonly"
-}
-
-
-# colocar fonte
-
-fig_curso_ingressante <- fig_curso_ingressante |>
-  layout(
-    annotations = list(
-      list(
-        text = "Fonte: SAG EA00122 em 09 de Julho de 2026",
-        x = 1, # 0.33
-        y = -0.46,
-        xref = "paper",
-        yref = "paper",
-        xanchor = "right",
-        yanchor = "top",
-        showarrow = FALSE,
-        font = list(size = 11, color = "gray40")
-      )
-    ),
-    margin = list(b = 80)  # aumenta a margem inferior
-  )
-
-fig_curso_ingressante
-
-filtro_curso_ingressante
-
-```
+Os indicadores acompanham **turmas de ingresso**: a taxa de conclusão de 2010 é a parcela dos ingressantes de 2010 que concluiu o curso, em qualquer ano. Para comparar cotistas e ampla concorrência de forma justa, os cartões no topo usam apenas as turmas de `r ano_min` a `r consolidada`, nas quais menos de 5% dos estudantes ainda estão sem desfecho. Detalhes em [Metodologia](metodologia.qmd).
+:::

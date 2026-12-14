@@ -12,9 +12,6 @@ library(readxl)
 library(plotly)
 
 library(ggplot2)
-library(sf)
-library(geobr)
-library(geocodebr)
 
 
 library(crosstalk)

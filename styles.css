@@ -25,6 +25,8 @@ h3 { margin-top: 1.6rem; font-weight: 600; }
 .exp-campo { display: flex; flex-direction: column; min-width: 200px; }
 .exp-campo-largo { flex: 1; max-width: 480px; }
 .exp-campo label { font-size: .85rem; color: var(--texto-2); font-weight: 600; margin-bottom: .25rem; }
+.exp-aviso { font-size: .85rem; color: var(--texto-2); margin: -.25rem 0 .5rem; }
+.exp-aviso:empty { display: none; }
 .exp-resumo-titulo { font-size: .95rem; margin: 1rem 0 .6rem; }
 .exp-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .75rem; }
 .resumo-quadro { border: 1px solid var(--borda); border-radius: 8px; padding: .7rem .85rem; border-top: 4px solid #c9c9c9; }

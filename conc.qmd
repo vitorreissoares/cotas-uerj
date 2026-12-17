@@ -42,7 +42,7 @@ Taxa de conclusão = concluintes ÷ ingressantes da mesma turma. Nas turmas em a
 
 ## Explorar por centro, unidade e curso
 
-Em cada bloco abaixo, escolha um centro setorial, uma unidade acadêmica ou um curso para ver os concluintes de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a **média anual** dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de **cotistas concluintes**.
+Escolha um centro setorial, depois uma unidade acadêmica e um curso. A escolha do centro limita as unidades e os cursos mostrados nos blocos seguintes, e a escolha da unidade limita os cursos. Cada bloco mostra os concluintes de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a **média anual** dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de **cotistas concluintes**.
 
 ### Centro setorial
 

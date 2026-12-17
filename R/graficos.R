@@ -144,6 +144,22 @@ explorador <- function(trajetoria, coluna, id, ano_ref, texto_ref,
                    unidade = setNames(as.list(sort(unique(trajetoria$unidade))), sort(unique(trajetoria$unidade))),
                    curso = setNames(as.list(cursos), cursos))[nivel],
     inicial = inicial,
+    # Grupo da página (liga os blocos de centro, unidade e curso) e o
+    # centro/unidade a que cada item pertence, para filtrar em cascata
+    grupo = sub("-(centro|unidade|curso)$", "", id),
+    pais = switch(
+      nivel,
+      centro = NULL,
+      unidade = {
+        u <- distinct(trajetoria, centro, unidade)
+        setNames(lapply(u$centro, function(c) list(centro = c)), u$unidade)
+      },
+      curso = {
+        u <- distinct(trajetoria, centro, unidade, curso_unidade)
+        setNames(Map(function(c, un) list(centro = c, unidade = un), u$centro, u$unidade),
+                 u$curso_unidade)
+      }
+    ),
     dados = setNames(list(serie_nivel(c(centro = "centro", unidade = "unidade",
                                         curso = "curso_unidade")[[nivel]])), nivel)
   )
@@ -157,6 +173,7 @@ explorador <- function(trajetoria, coluna, id, ano_ref, texto_ref,
         div(class = "exp-campo exp-campo-largo",
             tags$label(class = "exp-entidade-rotulo", `for` = paste0(id, "-entidade"), "Centro setorial"),
             tags$select(class = "form-select exp-entidade", id = paste0(id, "-entidade")))),
+    div(class = "exp-aviso"),
     div(class = "exp-grafico", style = "height: 460px;"),
     div(class = "exp-resumo-titulo"),
     div(class = "exp-resumo"),

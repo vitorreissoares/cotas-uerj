@@ -129,34 +129,72 @@
       cfg.texto_ref;
   }
 
-  function preencherEntidades(box, cfg, inicial) {
+  function preencherEntidades(box, cfg, inicial, filtro) {
     var nivel = box.querySelector(".exp-nivel").value;
     var sel = box.querySelector(".exp-entidade");
+    var atual = inicial || sel.value;
     sel.innerHTML = "";
     var nomes = cfg.rotulos[nivel];
-    Object.keys(cfg.dados[nivel]).sort(function (a, b) {
+    var chaves = Object.keys(cfg.dados[nivel]).filter(function (k) { return !filtro || filtro(k); });
+    chaves.sort(function (a, b) {
       return (nomes[a] || a).localeCompare(nomes[b] || b, "pt-BR");
     }).forEach(function (k) { sel.appendChild(opcao(k, nomes[k] || k)); });
-    if (inicial && cfg.dados[nivel][inicial]) sel.value = inicial;
+    if (atual && chaves.indexOf(atual) >= 0) sel.value = atual;
     box.querySelector(".exp-entidade-rotulo").textContent = cfg.niveis[nivel];
+  }
+
+  // ---- Filtro em cascata: centro -> unidade -> curso -------------
+  var grupos = {};
+
+  function propagar(box) {
+    var cfg = box._cfg, g = grupos[cfg.grupo];
+    var nivel = cfg.inicial.nivel;
+    var valor = box.querySelector(".exp-entidade").value;
+    var texto = box.querySelector(".exp-entidade").selectedOptions[0].textContent;
+    var filho = nivel === "centro" ? g.unidade : nivel === "unidade" ? g.curso : null;
+    if (!filho) return;
+    var fcfg = filho._cfg;
+    preencherEntidades(filho, fcfg, null, function (k) {
+      return fcfg.pais[k] && fcfg.pais[k][nivel] === valor;
+    });
+    var aviso = nivel === "centro"
+      ? "Mostrando apenas as unidades do centro <strong>" + valor + "</strong>. Para ver outras, mude o centro setorial no bloco acima."
+      : "Mostrando apenas os cursos da unidade <strong>" + valor + "</strong> (centro " +
+        g.unidade._cfg.pais[valor].centro + "). Para ver outros, mude a unidade ou o centro setorial nos blocos acima.";
+    filho.querySelector(".exp-aviso").innerHTML = aviso;
+    desenhar(filho, fcfg);
+    propagar(filho);
   }
 
   function iniciar(box) {
     var cfg = JSON.parse(box.querySelector("script[type='application/json']").textContent);
+    box._cfg = cfg;
+    (grupos[cfg.grupo] = grupos[cfg.grupo] || {})[cfg.inicial.nivel] = box;
     var selNivel = box.querySelector(".exp-nivel");
     Object.keys(cfg.niveis).forEach(function (k) { selNivel.appendChild(opcao(k, cfg.niveis[k])); });
     selNivel.value = cfg.inicial.nivel;
     // Com um único nível, o campo "Ver por" é desnecessário
     if (Object.keys(cfg.niveis).length === 1) selNivel.closest(".exp-campo").style.display = "none";
     preencherEntidades(box, cfg, cfg.inicial.entidade);
-    selNivel.addEventListener("change", function () { preencherEntidades(box, cfg); desenhar(box, cfg); });
-    box.querySelector(".exp-entidade").addEventListener("change", function () { desenhar(box, cfg); });
+    box.querySelector(".exp-entidade").addEventListener("change", function () {
+      desenhar(box, cfg);
+      propagar(box);
+    });
     desenhar(box, cfg);
+  }
+
+  function iniciarTodos() {
+    document.querySelectorAll(".explorador").forEach(iniciar);
+    Object.keys(grupos).forEach(function (k) {
+      var g = grupos[k];
+      if (g.centro) propagar(g.centro);
+      else if (g.unidade) propagar(g.unidade);
+    });
   }
 
   function tentar(n) {
     if (window.Plotly) {
-      document.querySelectorAll(".explorador").forEach(iniciar);
+      iniciarTodos();
     } else if (n > 0) {
       setTimeout(function () { tentar(n - 1); }, 100);
     }

@@ -44,9 +44,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Cotas na UERJ",
+    "title": "Área de indicadores",
     "section": "",
-    "text": "Dimensão 1\nSérie histórica\nIngresso, conclusão e evasão de cotistas e da ampla concorrência, 2003–2026.\nDADOS OFICIAIS\n\n\nDimensão 2\nFormulário de perfil e impacto do Proiniciar\nPerfil dos inscritos e comparação entre participantes do Proiniciar e estudantes elegíveis que não participaram.\nDADOS SIMULADOS\n\n\nDimensão 3\nIPA\nÍndice de Participação em Projetos Acadêmicos: cotistas ocupam as bolsas na mesma proporção em que estão na UERJ?\nDADOS SIMULADOS\n\n\nDimensão 4\nIntegralização\nTempo médio para conclusão, curvas de integralização e previsões do modelo do DEP.\nDADOS SIMULADOS\n\n\nDimensão 5\nCoeficiente de Rendimento\nCR médio de cotistas, impactados pelo Proiniciar e ampla concorrência, por semestre.\nDADOS SIMULADOS\n\n\nDimensão 6\nGeorreferenciamento\nMapas dos inscritos e tempo médio de deslocamento nas regiões mais ocupadas por cotistas e impactados.\nDADOS SIMULADOS\n\n\nDimensão 7\nAcompanhamento CAP\nReprovação de cotistas e vulneráveis no Colégio de Aplicação.\nDADOS SIMULADOS PROPOSTA · SEM FICHA\n\n\nDimensão 8\nAcompanhamento pós-graduação\nIngresso, titulação e bolsas de cotistas na pós-graduação.\nDADOS SIMULADOS PROPOSTA · SEM FICHA\n\n\n\n\n\n\n\n\n\n\nÁrea de indicadores em construção: as metas das fichas ainda serão definidas pela Diretoria, e os dados das dimensões 2 a 8 dependem de acordos com os setores responsáveis (ver Metodologia)."
+    "text": "Dimensão 1\nSérie histórica\nIngresso, conclusão e evasão de cotistas e da ampla concorrência, 2003–2026.\nDADOS OFICIAIS\n\n\nDimensão 2\nPerfil e impacto do Proiniciar\nPerfil dos inscritos e comparação entre participantes do Proiniciar e estudantes elegíveis que não participaram.\nDADOS OFICIAIS · PERFIL DADOS SIMULADOS · IMPACTO\n\n\nDimensão 3\nIPA\nÍndice de Participação em Projetos Acadêmicos: cotistas participam de projetos acadêmicos na mesma proporção em que estão na UERJ?\nDADOS SIMULADOS\n\n\nDimensão 4\nIntegralização\nTempo médio para conclusão, curvas de integralização e previsões do modelo do DEP.\nDADOS SIMULADOS\n\n\nDimensão 5\nCoeficiente de Rendimento\nCR médio de cotistas, impactados pelo Proiniciar e ampla concorrência, por semestre.\nDADOS SIMULADOS\n\n\nDimensão 6\nGeorreferenciamento\nMapas dos inscritos e tempo médio de deslocamento nas regiões mais ocupadas por cotistas e impactados.\nDADOS SIMULADOS\n\n\nDimensão 7\nAcompanhamento CAP\nReprovação de estudantes cotistas e em vulnerabilidade socioeconômica no Colégio de Aplicação.\nDADOS SIMULADOS PROPOSTA · SEM FICHA\n\n\nDimensão 8\nAcompanhamento pós-graduação\nIngresso, titulação e bolsas de cotistas na pós-graduação.\nDADOS SIMULADOS PROPOSTA · SEM FICHA\n\n\n\n\n\n\n\n\n\n\nÁrea de indicadores em construção: as metas das fichas ainda serão definidas pela Diretoria, e os dados das dimensões 2 a 8 dependem de acordos com os setores responsáveis."
   },
   {
     "objectID": "cr.html",
@@ -61,223 +61,6 @@
     "title": "Coeficiente de Rendimento (CR)",
     "section": "CR médio por grupo",
     "text": "CR médio por grupo\n\n\n\n\n\n\n\nCR acumulado médio de cada grupo, por semestre. Os grupos se sobrepõem: um estudante impactado pelo Proiniciar pode ser cotista. Dados simulados."
-  },
-  {
-    "objectID": "cap.html",
-    "href": "cap.html",
-    "title": "Acompanhamento CAP",
-    "section": "",
-    "text": "NotaDimensão sem ficha\n\n\n\nO manual ainda não tem ficha para esta dimensão. Os indicadores abaixo são as propostas da seção 9.1, que dependem de dados de reprovação a solicitar ao setor responsável no CAp. A página já calcula as propostas para que a metodologia possa ser discutida.\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. Estudantes, disciplinas e reprovações foram sorteados. Fonte oficial prevista: Setor responsável no CAp-UERJ. Quando os dados reais chegarem, salve-os em dados/cap/reprovacao.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\nReprovação – cotistas ou vulneráveis – 2026\n30,0%\n397 estudantes\n\n\nReprovação – demais – 2026\n23,7%\n503 estudantes\n\n\nDiferença de reprovação\n-6,3 p.p.\ndemais − cotistas ou vulneráveis"
-  },
-  {
-    "objectID": "cap.html#indicadores-propostos",
-    "href": "cap.html#indicadores-propostos",
-    "title": "Acompanhamento CAP",
-    "section": "Indicadores propostos",
-    "text": "Indicadores propostos\n\n\n\n\n\n\n\n\nIndicador candidato\nMemória de cálculo proposta\nRecortes\n\n\n\n\nTaxa de reprovação de cotistas e vulneráveis\n(Estudantes cotistas ou vulneráveis reprovados no ano / Total de estudantes cotistas ou vulneráveis matriculados) × 100\nAno e disciplina\n\n\nDiferença de reprovação\nTaxa de reprovação dos demais estudantes − Taxa de reprovação de cotistas e vulneráveis, em p.p.\nAno\n\n\nReprovação por disciplina\nPercentual de reprovações de cotistas e vulneráveis por disciplina, para identificar onde se concentram\nAno"
-  },
-  {
-    "objectID": "cap.html#taxa-de-reprovação-por-ano",
-    "href": "cap.html#taxa-de-reprovação-por-ano",
-    "title": "Acompanhamento CAP",
-    "section": "Taxa de reprovação por ano",
-    "text": "Taxa de reprovação por ano\n\n\n\n\n\n\n\nDiferença de reprovação (demais − cotistas ou vulneráveis): 2024: -7,1 p.p.; 2025: -9,1 p.p.; 2026: -6,3 p.p.. Valores negativos indicam reprovação maior entre cotistas e vulneráveis."
-  },
-  {
-    "objectID": "cap.html#reprovação-por-disciplina",
-    "href": "cap.html#reprovação-por-disciplina",
-    "title": "Acompanhamento CAP",
-    "section": "Reprovação por disciplina",
-    "text": "Reprovação por disciplina\nOnde se concentram as reprovações de cotistas e vulneráveis em 2026: percentual das reprovações do grupo que ocorreram em cada disciplina."
-  },
-  {
-    "objectID": "cap.html#por-disciplina-e-segmento",
-    "href": "cap.html#por-disciplina-e-segmento",
-    "title": "Acompanhamento CAP",
-    "section": "Por disciplina e segmento",
-    "text": "Por disciplina e segmento"
-  },
-  {
-    "objectID": "cap.html#como-substituir-pelos-dados-reais",
-    "href": "cap.html#como-substituir-pelos-dados-reais",
-    "title": "Acompanhamento CAP",
-    "section": "Como substituir pelos dados reais",
-    "text": "Como substituir pelos dados reais\nSalve em dados/cap/reprovacao.csv uma linha por estudante, disciplina e ano com: ano, estudante (identificador), grupo (“Cotistas ou vulneráveis” ou “Demais”), segmento, disciplina e reprovado (0/1)."
-  },
-  {
-    "objectID": "inte.html",
-    "href": "inte.html",
-    "title": "Integralização",
-    "section": "",
-    "text": "Há sinalização do DEP de que será concedido acesso às informações do SAG relativas à integralização curricular, possibilitando o cruzamento com os dados dos estudantes cotistas e dos participantes do Proiniciar.\nPotencial de utilização: Identificar e acompanhar estudantes próximos ao prazo máximo de integralização do curso; Subsidiar ações preventivas de acompanhamento acadêmico.\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. O número de concluintes por curso segue a média real do SAG; o número de semestres de cada concluinte foi sorteado. Fonte oficial prevista: DEP (base de concluintes e modelo preditivo) + COOGBA. Quando os dados reais chegarem, salve-os em dados/integralizacao/concluintes.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador\n\n\n\n\nNome do indicador\nTempo Médio para Conclusão de Estudantes Cotistas\n\n\nObjetivo\nMonitorar a eficiência da trajetória\n\n\nTipo\nResultado\n\n\nMeta(s)\nReduzir o tempo médio em [A DEFINIR] por ano\n\n\nO que mede\nNúmero médio de semestres até a conclusão\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2026\n\n\nPolaridade\nMenor é melhor\n\n\nAções vinculadas\nGestão acadêmica\n\n\nAgenda transversal\nEquidade\n\n\nSérie histórica\nAnual\n\n\nMemória de cálculo\nΣ semestres dos concluintes / Nº de concluintes\n\n\nFonte de dados\nDEP + COOGBA\n\n\nUnidade de medida\nSemestres\n\n\nResponsável\nCOOGBA e COOIACA\n\n\nMétodo de coleta\nExtração dos sistemas institucionais\n\n\nObservações\nPermite análise por centro setorial, unidade acadêmica e curso\nCotistas – 2026\n10,4 sem.\n1,5 semestre(s) além da duração regular970 concluintes\n\n\nNão cotistas – 2026\n9,9 sem.\n1,3 semestre(s) além da duração regular1.668 concluintes\n\n\nDiferença (cotistas − não cotistas)\n0,49 sem.\nmenor é melhor\n\n\nImpactados pelo Proiniciar – 2026\n10,0 sem.\n228 concluintes\n\n\nMeta\na definir\nreduzir o tempo médio em [A DEFINIR] por ano"
-  },
-  {
-    "objectID": "inte.html#tempo-médio-para-conclusão-por-ano",
-    "href": "inte.html#tempo-médio-para-conclusão-por-ano",
-    "title": "Integralização",
-    "section": "Tempo médio para conclusão por ano",
-    "text": "Tempo médio para conclusão por ano\nΣ semestres dos concluintes ÷ número de concluintes. Como os cursos têm durações diferentes (de 6 a 12 semestres), a segunda aba mostra o excesso em relação à duração regular, que compara melhor grupos com composições de curso diferentes.\n\nSemestres até a conclusãoSemestres além da duração regular"
-  },
-  {
-    "objectID": "inte.html#por-centro-setorial",
-    "href": "inte.html#por-centro-setorial",
-    "title": "Integralização",
-    "section": "Por centro setorial",
-    "text": "Por centro setorial"
-  },
-  {
-    "objectID": "inte.html#curva-de-integralização",
-    "href": "inte.html#curva-de-integralização",
-    "title": "Integralização",
-    "section": "Curva de integralização",
-    "text": "Curva de integralização\nParcela acumulada de cada grupo que concluiu o curso até cada semestre desde o ingresso, para os concluintes de 2026."
-  },
-  {
-    "objectID": "inte.html#modelo-preditivo-do-dep",
-    "href": "inte.html#modelo-preditivo-do-dep",
-    "title": "Integralização",
-    "section": "Modelo preditivo do DEP",
-    "text": "Modelo preditivo do DEP\nParcela dos estudantes matriculados com probabilidade prevista de concluir no prazo abaixo de 50%, segundo o modelo do DEP. É a lista de acompanhamento preventivo sugerida pela ficha."
-  },
-  {
-    "objectID": "inte.html#como-substituir-pelos-dados-reais",
-    "href": "inte.html#como-substituir-pelos-dados-reais",
-    "title": "Integralização",
-    "section": "Como substituir pelos dados reais",
-    "text": "Como substituir pelos dados reais\n\nConcluintes (dados/integralizacao/concluintes.csv): matricula, ano_conclusao, centro, unidade, curso, curso_unidade, cotista (TRUE/FALSE), impactado (TRUE/FALSE), duracao (semestres regulares do curso), semestres (semestres cursados até concluir).\nPrevisões do modelo do DEP (dados/integralizacao/previsoes_dep.csv): matricula, ano, prob_conclusao_prazo (0 a 1), cruzadas com a base de estudantes."
-  },
-  {
-    "objectID": "evas.html",
-    "href": "evas.html",
-    "title": "Evasão",
-    "section": "",
-    "text": "Os números estão organizados pelo ano de ingresso do estudante, não pelo ano em que evadiu. As turmas na área cinza ainda têm estudantes sem desfecho. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "evas.html#evadidos-por-ano-de-ingresso",
-    "href": "evas.html#evadidos-por-ano-de-ingresso",
-    "title": "Evasão",
-    "section": "",
-    "text": "Os números estão organizados pelo ano de ingresso do estudante, não pelo ano em que evadiu. As turmas na área cinza ainda têm estudantes sem desfecho. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "evas.html#taxa-de-evasão-anual-cotistas-e-ampla-concorrência",
-    "href": "evas.html#taxa-de-evasão-anual-cotistas-e-ampla-concorrência",
-    "title": "Evasão",
-    "section": "Taxa de evasão anual: cotistas e ampla concorrência",
-    "text": "Taxa de evasão anual: cotistas e ampla concorrência\n\n\n\n\n\n\n\nTaxa de evasão = evadidos ÷ ingressantes da mesma turma. Nas turmas em andamento (área cinza) o valor ainda vai mudar. Fonte: SAG/UERJ, relatório EA00122 e EA00124 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "evas.html#explorar-por-centro-unidade-e-curso",
-    "href": "evas.html#explorar-por-centro-unidade-e-curso",
-    "title": "Evasão",
-    "section": "Explorar por centro, unidade e curso",
-    "text": "Explorar por centro, unidade e curso\nEscolha um centro setorial, depois uma unidade acadêmica e um curso. A escolha do centro limita as unidades e os cursos mostrados nos blocos seguintes, e a escolha da unidade limita os cursos. Cada bloco mostra os evadidos de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a média anual dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de cotistas evadidos.\n\nCentro setorial\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\nOs quadrinhos usam como referência a turma de 2014, porque nas turmas seguintes muitos estudantes ainda não tiveram o desfecho registrado, e a comparação ficaria artificialmente baixa. “Total de cotistas” (linha laranja) soma todas as modalidades de cota. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "geo.html",
-    "href": "geo.html",
-    "title": "Localização",
-    "section": "",
-    "text": "O código de georreferenciamento foi desenvolvido, produzimos o georreferenciamento dos estudantes inscritos no Proiniciar. Para ampliar a análise será necessário obter a base de CEPs dos estudantes, informação que ainda não está disponível."
-  },
-  {
-    "objectID": "geo.html#indicador-tempo-médio-estimado-de-deslocamento",
-    "href": "geo.html#indicador-tempo-médio-estimado-de-deslocamento",
-    "title": "Localização",
-    "section": "Indicador: tempo médio estimado de deslocamento",
-    "text": "Indicador: tempo médio estimado de deslocamento\n\n\n\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. A região de moradia de cada estudante e o tempo em transporte público foram sorteados a partir da distância aproximada até o campus. Fonte oficial prevista: SAG (CEP e campus do curso) + registros do Proiniciar + GTFS. Quando os dados reais chegarem, salve-os em dados/geo/deslocamento.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador (proposta)\n\n\n\n\nNome do indicador\nTempo Médio Estimado de Deslocamento por Região mais Ocupada por Cotistas e Impactados pelo Proiniciar\n\n\nObjetivo\nEstimar o tempo de deslocamento entre a residência e o campus nas regiões de maior concentração de cotistas e impactados pelo Proiniciar, para subsidiar ações de permanência\n\n\nTipo\nContexto (diagnóstico)\n\n\nMeta(s)\n[A DEFINIR]. Por ser diagnóstico, pode não ter meta numérica.\n\n\nO que mede\nTempo médio estimado, em transporte público, entre o local de residência e o campus de vínculo do curso, nas regiões que concentram a maior parte dos cotistas e impactados\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2024–2026\n\n\nPolaridade\nMenor é melhor\n\n\nAções vinculadas\nAuxílio transporte, assistência estudantil, alimentação no RU, organização de horários e oferta de atividades do Proiniciar\n\n\nAgenda transversal\nEquidade e Inclusão\n\n\nSérie histórica\n2024–2026\n\n\nMemória de cálculo\nTMDr = soma do tempo estimado de deslocamento dos estudantes da região r / Nº de estudantes da região r\n\n\nFonte de dados\nSAG (endereço/CEP e campus do curso) + registros do Proiniciar + dados abertos de transporte público (GTFS)\n\n\nUnidade de medida\nMinutos\n\n\nResponsável\nCOOIACA\n\n\nMétodo de coleta\nGeocodificação dos endereços e cálculo de rotas em transporte público\n\n\nObservações\nPermite análise por campus, turno, centro setorial, unidade e curso. O mapa de densidade é produto de apoio e não indicador. O tempo é estimado, não observado\n\n\n\n\n\n\n\n\n\n\n\nTempo médio – 2026\n57,2 min\nnas 10 regiões mais ocupadas por cotistas e impactados\n\n\nCotistas − não cotistas\n+2,5 min\n59,0 × 56,5 min\n\n\nImpactados − não impactados\n+3,0 min\n59,9 × 57,0 min\n\n\nMeta\na definir\nindicador de diagnóstico: pode não ter meta numérica\n\n\n\n\n\nRegiões mais ocupadas\nAs regiões (bairros no município do Rio de Janeiro e municípios no restante do estado) foram ordenadas pelo número de cotistas e impactados pelo Proiniciar em 2024; entram as primeiras até somar 50% desses estudantes. A mesma lista é usada em todos os anos da linha de base.\n\n\n\n\n\n\n\nPontos individuais nunca são publicados; regiões com menos de 10 estudantes não têm o tempo publicado. O tempo é estimado, não observado.\n\n\n\nComo substituir pelos dados reais\nSalve em dados/geo/deslocamento.csv uma linha por estudante e ano com: matricula, ano, regiao (bairro ou município), tipo_regiao (Bairro/Município), campus, cotista, impactado, turno, centro, unidade, curso_unidade e tempo_min (tempo estimado em transporte público, calculado a partir do CEP geocodificado e do GTFS)."
-  },
-  {
-    "objectID": "ingresso.html",
-    "href": "ingresso.html",
-    "title": "Ingresso",
-    "section": "",
-    "text": "Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "ingresso.html#ingressantes-por-ano",
-    "href": "ingresso.html#ingressantes-por-ano",
-    "title": "Ingresso",
-    "section": "",
-    "text": "Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "ingresso.html#participação-de-cotistas-e-da-ampla-concorrência",
-    "href": "ingresso.html#participação-de-cotistas-e-da-ampla-concorrência",
-    "title": "Ingresso",
-    "section": "Participação de cotistas e da ampla concorrência",
-    "text": "Participação de cotistas e da ampla concorrência\n\n\n\n\n\n\n\nFonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "ingresso.html#cotistas-por-modalidade",
-    "href": "ingresso.html#cotistas-por-modalidade",
-    "title": "Ingresso",
-    "section": "Cotistas por modalidade",
-    "text": "Cotistas por modalidade\n\n\n\n\n\n\n\n“Outras cotas” reúne as categorias “Deficiente ou indígena” e “Outras” do SAG. Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "ingresso.html#explorar-por-centro-unidade-e-curso",
-    "href": "ingresso.html#explorar-por-centro-unidade-e-curso",
-    "title": "Ingresso",
-    "section": "Explorar por centro, unidade e curso",
-    "text": "Explorar por centro, unidade e curso\nEscolha um centro setorial, depois uma unidade acadêmica e um curso. A escolha do centro limita as unidades e os cursos mostrados nos blocos seguintes, e a escolha da unidade limita os cursos. Cada bloco mostra os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a média anual dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de cotistas ingressantes.\n\nCentro setorial\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n“Total de cotistas” (linha laranja) soma todas as modalidades de cota. Clique nos itens da legenda para mostrar ou esconder linhas. Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
-  },
-  {
-    "objectID": "ipa.html",
-    "href": "ipa.html",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "",
-    "text": "Este exemplo, criado antes das fichas, mostra uma forma de avaliar o IPA: sortear bolsistas ao acaso muitas vezes e verificar se a proporção observada de cotistas é improvável.\n\nIndicador de Participação dos cotistas da UERJ em projetos acadêmicos\n\n\n\n\n\n\n\nAvisoExemplo com dados fictícios\n\n\n\nOs números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cotistas) são hipotéticos e servem só para demonstrar o método. O indicador será calculado com dados reais quando a base de bolsistas estiver disponível.\n\n\n\n\nVer código\n# =========================================================\n# ETAPA 1 — DADOS DA UNIVERSIDADE (valores fictícios por enquanto)\n# =========================================================\n\n# número total de estudantes\ntotal_estudantes &lt;- 1000\n\n# número total de estudantes cotistas\ntotal_cotistas &lt;- 450\n\n# número total de bolsas acadêmicas\ntotal_bolsas &lt;- 100\n\n# número de cotistas entre os bolsistas\ncotistas_bolsistas &lt;- 30\n\n\n# =========================================================\n# ETAPA 2 — CÁLCULO DAS PROPORÇÕES OBSERVADAS\n# =========================================================\n\n# proporção de cotistas na universidade\nprop_cotistas_universidade &lt;- total_cotistas / total_estudantes\n\n# proporção de cotistas entre bolsistas\nprop_cotistas_bolsistas &lt;- cotistas_bolsistas / total_bolsas\n\n\n# =========================================================\n# ETAPA 3 — CÁLCULO DO IPA\n# =========================================================\n\n# IPA = participação relativa dos cotistas\n# valor esperado = 1\n\nIPA &lt;- prop_cotistas_bolsistas / prop_cotistas_universidade\n\n# interpretação:\n#\n# IPA = 1  -&gt; participação proporcional\n# IPA &lt; 1  -&gt; sub-representação\n# IPA &gt; 1  -&gt; sobre-representação\n\n\n# =========================================================\n# ETAPA 4 — CONSTRUÇÃO DA POPULAÇÃO HIPOTÉTICA\n# =========================================================\n\n# 1 = cotista\n# 0 = ampla concorrência\n\nuniversidade &lt;- c(\n  rep(1, total_cotistas),\n  rep(0, total_estudantes - total_cotistas)\n)\n\n\n# =========================================================\n# ETAPA 5 — SIMULAÇÃO MONTE CARLO\n# =========================================================\n\n# cria espaço vazio para armazenar resultados\n\nresultado &lt;- numeric(2000)\n\n# repetimos o sorteio 2000 vezes\n\nfor(i in 1:2000){\n\n  # sorteia bolsistas aleatoriamente\n  bolsistas &lt;- sample(\n    universidade,\n    total_bolsas,\n    replace = FALSE\n  )\n\n  # calcula proporção de cotistas sorteados\n  resultado[i] &lt;- mean(bolsistas)\n\n}\n\n\n# =========================================================\n# ETAPA 6 — INTERVALO DE CONFIANÇA SIMULADO\n# =========================================================\n\n# intervalo de confiança empírico de 95%\n# baseado na distribuição simulada\n\nIC &lt;- quantile(resultado, probs = c(0.025, 0.975))\n\n\n# =========================================================\n# ETAPA 7 — p-VALOR EMPÍRICO\n# =========================================================\n\n# calcula quantas simulações produziram\n# proporções iguais ou menores que a observada\n\np_valor &lt;- mean(resultado &lt;= prop_cotistas_bolsistas)\n\np_valor\n\n\n[1] 0.002\n\n\nVer código\n# interpretação:\n#\n# p pequeno -&gt; resultado observado é improvável\n# sob hipótese de distribuição aleatória das bolsas\n\n\n# =========================================================\n# ETAPA 8 — VISUALIZAÇÃO\n# =========================================================\n\nggplot() +\n\n  # histograma da distribuição simulada\n  geom_histogram(\n    aes(x = resultado),\n    binwidth = 0.02,\n    fill = \"#257de0\",\n    alpha = 0.85,\n    color = \"white\"\n  ) +\n\n  # linha da proporção observada real\n  geom_vline(\n    xintercept = prop_cotistas_bolsistas,\n    color = \"#f47230\",\n    linewidth = 1.2\n  ) +\n\n  # linhas do intervalo de confiança\n  geom_vline(\n    xintercept = IC,\n    linetype = \"dashed\",\n    color = \"#0e3d7e\",\n    linewidth = 0.6\n  ) +\n\n  labs(\n    title = \"Distribuição simulada da participação de cotistas\",\n    subtitle = paste(\n      \"IPA =\", round(IPA, 2),\n      \"| p-valor =\", format(round(p_valor, 6), scientific = FALSE)\n    ),\n    x = \"Proporção de cotistas entre bolsistas\",\n    y = \"Frequência\"\n  ) +\n\n  theme_minimal(base_size = 13) +\n  theme(\n    plot.title = element_text(face = \"bold\", color = \"#0e3d7e\"),\n    plot.subtitle = element_text(color = \"#555555\"),\n    panel.grid.minor = element_blank(),\n    panel.grid.major.x = element_blank(),\n    axis.title = element_text(color = \"#555555\")\n  )\n\n\n\n\n\n\n\n\n\n\nBarras azuis: proporções de cotistas obtidas nos 2.000 sorteios aleatórios. Linha laranja: proporção observada. Linhas tracejadas: intervalo de 95% dos sorteios."
-  },
-  {
-    "objectID": "ipa.html#teste-de-aleatoriedade",
-    "href": "ipa.html#teste-de-aleatoriedade",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "",
-    "text": "Este exemplo, criado antes das fichas, mostra uma forma de avaliar o IPA: sortear bolsistas ao acaso muitas vezes e verificar se a proporção observada de cotistas é improvável.\n\nIndicador de Participação dos cotistas da UERJ em projetos acadêmicos\n\n\n\n\n\n\n\nAvisoExemplo com dados fictícios\n\n\n\nOs números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cotistas) são hipotéticos e servem só para demonstrar o método. O indicador será calculado com dados reais quando a base de bolsistas estiver disponível.\n\n\n\n\nVer código\n# =========================================================\n# ETAPA 1 — DADOS DA UNIVERSIDADE (valores fictícios por enquanto)\n# =========================================================\n\n# número total de estudantes\ntotal_estudantes &lt;- 1000\n\n# número total de estudantes cotistas\ntotal_cotistas &lt;- 450\n\n# número total de bolsas acadêmicas\ntotal_bolsas &lt;- 100\n\n# número de cotistas entre os bolsistas\ncotistas_bolsistas &lt;- 30\n\n\n# =========================================================\n# ETAPA 2 — CÁLCULO DAS PROPORÇÕES OBSERVADAS\n# =========================================================\n\n# proporção de cotistas na universidade\nprop_cotistas_universidade &lt;- total_cotistas / total_estudantes\n\n# proporção de cotistas entre bolsistas\nprop_cotistas_bolsistas &lt;- cotistas_bolsistas / total_bolsas\n\n\n# =========================================================\n# ETAPA 3 — CÁLCULO DO IPA\n# =========================================================\n\n# IPA = participação relativa dos cotistas\n# valor esperado = 1\n\nIPA &lt;- prop_cotistas_bolsistas / prop_cotistas_universidade\n\n# interpretação:\n#\n# IPA = 1  -&gt; participação proporcional\n# IPA &lt; 1  -&gt; sub-representação\n# IPA &gt; 1  -&gt; sobre-representação\n\n\n# =========================================================\n# ETAPA 4 — CONSTRUÇÃO DA POPULAÇÃO HIPOTÉTICA\n# =========================================================\n\n# 1 = cotista\n# 0 = ampla concorrência\n\nuniversidade &lt;- c(\n  rep(1, total_cotistas),\n  rep(0, total_estudantes - total_cotistas)\n)\n\n\n# =========================================================\n# ETAPA 5 — SIMULAÇÃO MONTE CARLO\n# =========================================================\n\n# cria espaço vazio para armazenar resultados\n\nresultado &lt;- numeric(2000)\n\n# repetimos o sorteio 2000 vezes\n\nfor(i in 1:2000){\n\n  # sorteia bolsistas aleatoriamente\n  bolsistas &lt;- sample(\n    universidade,\n    total_bolsas,\n    replace = FALSE\n  )\n\n  # calcula proporção de cotistas sorteados\n  resultado[i] &lt;- mean(bolsistas)\n\n}\n\n\n# =========================================================\n# ETAPA 6 — INTERVALO DE CONFIANÇA SIMULADO\n# =========================================================\n\n# intervalo de confiança empírico de 95%\n# baseado na distribuição simulada\n\nIC &lt;- quantile(resultado, probs = c(0.025, 0.975))\n\n\n# =========================================================\n# ETAPA 7 — p-VALOR EMPÍRICO\n# =========================================================\n\n# calcula quantas simulações produziram\n# proporções iguais ou menores que a observada\n\np_valor &lt;- mean(resultado &lt;= prop_cotistas_bolsistas)\n\np_valor\n\n\n[1] 0.002\n\n\nVer código\n# interpretação:\n#\n# p pequeno -&gt; resultado observado é improvável\n# sob hipótese de distribuição aleatória das bolsas\n\n\n# =========================================================\n# ETAPA 8 — VISUALIZAÇÃO\n# =========================================================\n\nggplot() +\n\n  # histograma da distribuição simulada\n  geom_histogram(\n    aes(x = resultado),\n    binwidth = 0.02,\n    fill = \"#257de0\",\n    alpha = 0.85,\n    color = \"white\"\n  ) +\n\n  # linha da proporção observada real\n  geom_vline(\n    xintercept = prop_cotistas_bolsistas,\n    color = \"#f47230\",\n    linewidth = 1.2\n  ) +\n\n  # linhas do intervalo de confiança\n  geom_vline(\n    xintercept = IC,\n    linetype = \"dashed\",\n    color = \"#0e3d7e\",\n    linewidth = 0.6\n  ) +\n\n  labs(\n    title = \"Distribuição simulada da participação de cotistas\",\n    subtitle = paste(\n      \"IPA =\", round(IPA, 2),\n      \"| p-valor =\", format(round(p_valor, 6), scientific = FALSE)\n    ),\n    x = \"Proporção de cotistas entre bolsistas\",\n    y = \"Frequência\"\n  ) +\n\n  theme_minimal(base_size = 13) +\n  theme(\n    plot.title = element_text(face = \"bold\", color = \"#0e3d7e\"),\n    plot.subtitle = element_text(color = \"#555555\"),\n    panel.grid.minor = element_blank(),\n    panel.grid.major.x = element_blank(),\n    axis.title = element_text(color = \"#555555\")\n  )\n\n\n\n\n\n\n\n\n\n\nBarras azuis: proporções de cotistas obtidas nos 2.000 sorteios aleatórios. Linha laranja: proporção observada. Linhas tracejadas: intervalo de 95% dos sorteios."
-  },
-  {
-    "objectID": "ipa.html#indicador-da-ficha",
-    "href": "ipa.html#indicador-da-ficha",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "Indicador da ficha",
-    "text": "Indicador da ficha\n\n\n\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. A base de estudantes e a lista de bolsistas foram sorteadas a partir do número real de ingressantes por curso e modalidade (SAG). Fonte oficial prevista: Cetreina + DCARH + DEPAFIRMA (lista de bolsistas) e COOGBA (cotistas). Quando os dados reais chegarem, salve-os em dados/ipa/bolsistas.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador\n\n\n\n\nCódigo\nIR-08\n\n\nNome do indicador\nÍndice de Participação em Projetos Acadêmicos (IPA)\n\n\nTipo\nImpacto\n\n\nObjetivo\nInferir a representatividade de estudantes cotistas na participação em projetos acadêmicos\n\n\nO que mede\nTaxa de participação de estudantes cotistas em projetos acadêmicos\n\n\nMemória de cálculo\nIPA = (Bolsistas cotistas ÷ Total de bolsistas) ÷ (Total de cotistas ÷ Total de estudantes)\n\n\nUnidade\nÍndice\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2026\n\n\nMeta\nIPA = 1\n\n\nPolaridade\n1 = participação proporcional; &lt; 1 = sub-representação; &gt; 1 = sobrerrepresentação\n\n\nFonte\nCetreina + DCARH + DEPAFIRMA\n\n\nResponsável\nCOOGBA\n\n\nAções vinculadas\nPesquisa\n\n\nAgenda\nEquidade\n\n\nMétodo\nIntegração\n\n\nObservações\nPara alcançar o resultado é necessário alinhamento com a PR-1\n\n\n\n\n\n\n\n\n\n\n\nIPA dos cotistas – 2026\n0,93\nIC 95%: 0,88 a 0,98dentro da faixa\n\n\nIPA dos impactados pelo Proiniciar\n1,19\nIC 95%: 1,08 a 1,29sobrerrepresentação\n\n\nMeta\nIPA = 1\nfaixa de tolerância proposta: 0,90 a 1,10 (a validar)"
-  },
-  {
-    "objectID": "ipa.html#como-ler",
-    "href": "ipa.html#como-ler",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "Como ler",
-    "text": "Como ler\nO IPA compara a taxa de obtenção de bolsa entre cotistas com a taxa geral:\n\\[\nIPA = \\frac{bc / B}{N_c / N} = \\frac{bc / N_c}{B / N}\n\\]\nonde bc = bolsistas cotistas, B = total de bolsistas, Nc = total de cotistas e N = total de estudantes. IPA = 1 indica participação proporcional; abaixo de 1, sub-representação; acima de 1, sobrerrepresentação. Um estudante com duas bolsas no ano conta uma vez."
-  },
-  {
-    "objectID": "ipa.html#ipa-por-ano",
-    "href": "ipa.html#ipa-por-ano",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "IPA por ano",
-    "text": "IPA por ano\n\n\n\n\n\n\n\nFaixa verde: tolerância proposta (0,90 a 1,10), a validar pela Diretoria. Área sombreada em volta das linhas: intervalo de confiança de 95% (bootstrap). Impactados: mesma fórmula, trocando “cotistas” por “impactados pelo Proiniciar”."
-  },
-  {
-    "objectID": "ipa.html#por-centro-setorial",
-    "href": "ipa.html#por-centro-setorial",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "Por centro setorial",
-    "text": "Por centro setorial"
-  },
-  {
-    "objectID": "ipa.html#por-modalidade-de-bolsa",
-    "href": "ipa.html#por-modalidade-de-bolsa",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "Por modalidade de bolsa",
-    "text": "Por modalidade de bolsa"
-  },
-  {
-    "objectID": "ipa.html#como-substituir-pelos-dados-reais",
-    "href": "ipa.html#como-substituir-pelos-dados-reais",
-    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
-    "section": "Como substituir pelos dados reais",
-    "text": "Como substituir pelos dados reais\nSalve a lista de bolsistas do ano em dados/ipa/bolsistas.csv, com as colunas matricula, ano e modalidade_bolsa (uma linha por bolsa; a contagem única por estudante é feita aqui). A base de estudantes (cotistas, curso, situação de matrícula) vem de dados/estudantes/estudantes.csv, descrita na página Metodologia."
   },
   {
     "objectID": "metodologia.html",
@@ -347,49 +130,224 @@
     "href": "metodologia.html#dados-simulados",
     "title": "Metodologia",
     "section": "Dados simulados",
-    "text": "Dados simulados\nAs dimensões 2 a 8 ainda não têm dados oficiais. Para que a metodologia já funcione, o painel gera dados simulados (R/simulacao.R), sempre sinalizados com o selo vermelho “DADOS SIMULADOS” no topo da seção e com marca d’água nos gráficos.\nA simulação parte da estrutura real do SAG (centros, unidades, cursos e número de ingressantes por modalidade de cota) e sorteia os atributos e resultados de cada estudante com uma semente fixa, para que os números não mudem a cada atualização. Os efeitos e diferenças que aparecem nessas páginas foram fixados artificialmente e não devem ser interpretados.\nCada página lê primeiro o arquivo de dados reais; se ele não existir, usa a simulação:\n\n\n\n\n\n\n\n\nDimensão\nArquivo de dados reais\nFonte prevista\n\n\n\n\nBase comum (D2, D3)\ndados/estudantes/estudantes.csv\nSAG + COOGBA + COOIACA + DEPACESSO + formulário de perfil\n\n\nD2 – Impacto do Proiniciar\ndados/impacto/resultados.csv\nSAG + DEP\n\n\nD3 – IPA\ndados/ipa/bolsistas.csv\nCetreina + DCARH\n\n\nD4 – Integralização\ndados/integralizacao/concluintes.csv e previsoes_dep.csv\nDEP + COOGBA\n\n\nD5 – CR\ndados/cr/cr.csv\nPR-1 + COOGBA\n\n\nD6 – Deslocamento\ndados/geo/deslocamento.csv\nSAG (CEP) + GTFS\n\n\nD7 – CAP\ndados/cap/reprovacao.csv\nCAp-UERJ\n\n\nD8 – Pós-graduação\ndados/pos/discentes.csv\nPR-2 e programas\n\n\n\nBase de estudantes (dados/estudantes/estudantes.csv), uma linha por estudante matriculado e ano: matricula, ano, centro, unidade, curso, curso_unidade, modalidade, cotista, vulneravel, impactado, ano_ingresso, turno (Dia/Noite), genero (Mulher/Homem/Trans ou não binária) e as variáveis lógicas (TRUE/FALSE) negro, indigena, pcd, idade_60, bolsa_institucional, extensao, monitoria, iniciacao_docencia, estagio_obrigatorio, emprego_formal, emprego_informal, estagio_nao_obrigatorio, ru_cafe, ru_almoco, ru_jantar, auxilio_alimentacao. As colunas de cada arquivo específico estão descritas no fim de cada página."
+    "text": "Dados simulados\nAs dimensões 2 a 8 ainda não têm dados oficiais. Para que a metodologia já funcione, o painel gera dados simulados (R/simulacao.R), sempre sinalizados com o selo vermelho “DADOS SIMULADOS” no topo da seção e com marca d’água nos gráficos.\nA simulação parte da estrutura real do SAG (centros, unidades, cursos e número de ingressantes por modalidade de cota) e sorteia os atributos e resultados de cada estudante com uma semente fixa, para que os números não mudem a cada atualização. Os efeitos e diferenças que aparecem nessas páginas foram fixados artificialmente e não devem ser interpretados.\nCada página lê primeiro o arquivo de dados reais; se ele não existir, usa a simulação:\n\n\n\n\n\n\n\n\nDimensão\nArquivo de dados reais\nFonte prevista\n\n\n\n\nBase comum (D2, D3)\ndados/estudantes/estudantes.csv\nSAG + COOGBA + COOIACA + DEPACESSO + formulário de perfil\n\n\nD2 – Perfil dos inscritos (dados oficiais)\ndados/perfil.csv\nFormulário de perfil (COOIACA)\n\n\nD2 – Impacto do Proiniciar\ndados/impacto/resultados.csv\nSAG + DEP\n\n\nD3 – IPA\ndados/ipa/bolsistas.csv\nCetreina + DCARH\n\n\nD4 – Integralização\ndados/integralizacao/concluintes.csv e previsoes_dep.csv\nDEP + COOGBA\n\n\nD5 – CR\ndados/cr/cr.csv\nPR-1 + COOGBA\n\n\nD6 – Deslocamento\ndados/geo/deslocamento.csv\nSAG (CEP) + GTFS\n\n\nD7 – CAP\ndados/cap/reprovacao.csv\nCAp-UERJ\n\n\nD8 – Pós-graduação\ndados/pos/discentes.csv\nPR-2 e programas\n\n\n\nBase de estudantes (dados/estudantes/estudantes.csv), uma linha por estudante matriculado e ano: matricula, ano, centro, unidade, curso, curso_unidade, modalidade, cotista, vulneravel, impactado, ano_ingresso, turno (Dia/Noite), genero (Mulher/Homem/Trans ou não binária) e as variáveis lógicas (TRUE/FALSE) negro, indigena, pcd, idade_60, bolsa_institucional, extensao, monitoria, iniciacao_docencia, estagio_obrigatorio, emprego_formal, emprego_informal, estagio_nao_obrigatorio, ru_cafe, ru_almoco, ru_jantar, auxilio_alimentacao. As colunas de cada arquivo específico estão descritas no fim de cada página."
   },
   {
-    "objectID": "impacto.html",
-    "href": "impacto.html",
-    "title": "Impacto do Proiniciar",
+    "objectID": "ipa.html",
+    "href": "ipa.html",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
     "section": "",
-    "text": "DADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. Participação no Proiniciar, perfil e resultados acadêmicos de cada estudante foram sorteados; o efeito do programa foi fixado artificialmente na simulação. Fonte oficial prevista: SAG + DEP + COOIACA (participantes) + COOGBA (cotistas) + DEPACESSO/PR4 (vulneráveis). Quando os dados reais chegarem, salve-os em dados/impacto/resultados.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador (exemplo do manual)\n\n\n\n\nNome do indicador\nTaxa de Impacto das Atividades do Proiniciar na Integralização dos Estudantes\n\n\nObjetivo\nAvaliar o impacto da participação nas atividades do Proiniciar sobre, por exemplo, a integralização dos estudantes, comparando participantes e não participantes\n\n\nTipo\nImpacto\n\n\nMeta(s)\nMelhorar as taxas médias dos participantes em relação a fatores de observação da política: integralização, evasão, participação em projetos, CR, desempenho acadêmico\n\n\nO que mede\nDiferença entre as médias dos participantes do Proiniciar e as médias de cotistas e não cotistas em situação de vulnerabilidade socioeconômica verificada pelo DEPACESSO/PR4\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2024–2026\n\n\nPolaridade\nA depender do fator de observação (ex.: evasão, menor é melhor; CR, maior é melhor)\n\n\nAções vinculadas\nAtividades de apoio e formativas e acompanhamento da permanência desenvolvidos pelo Proiniciar\n\n\nAgenda transversal\nEquidade e Inclusão\n\n\nSérie histórica\n2024–2026\n\n\nMemória de cálculo\nTaxa média de integralização dos participantes − Taxa média de integralização dos não participantes\n\n\nFonte de dados\nSAG + DEP + COOIACA + COOGBA (demais setores a listar)\n\n\nUnidade de medida\nPontos percentuais\n\n\nResponsável\nCOOIACA\n\n\nMétodo de coleta\nCruzamento dos registros de participação no Proiniciar com os dados acadêmicos de integralização e/ou outros\n\n\nObservações\nAnálise por centro, unidade, curso e demais recortes. Resultado positivo: maior integralização entre participantes; negativo: maior entre não participantes"
+    "text": "Este exemplo, criado antes das fichas, mostra uma forma de avaliar o IPA: sortear bolsistas ao acaso muitas vezes e verificar se a proporção observada de cotistas é improvável.\n\nIndicador de Participação dos cotistas da UERJ em projetos acadêmicos\n\n\n\n\n\n\n\nAvisoExemplo com dados fictícios\n\n\n\nOs números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cotistas) são hipotéticos e servem só para demonstrar o método. O indicador será calculado com dados reais quando a base de bolsistas estiver disponível.\n\n\n\n\nVer código\n# =========================================================\n# ETAPA 1 — DADOS DA UNIVERSIDADE (valores fictícios por enquanto)\n# =========================================================\n\n# número total de estudantes\ntotal_estudantes &lt;- 1000\n\n# número total de estudantes cotistas\ntotal_cotistas &lt;- 450\n\n# número total de bolsas acadêmicas\ntotal_bolsas &lt;- 100\n\n# número de cotistas entre os bolsistas\ncotistas_bolsistas &lt;- 30\n\n\n# =========================================================\n# ETAPA 2 — CÁLCULO DAS PROPORÇÕES OBSERVADAS\n# =========================================================\n\n# proporção de cotistas na universidade\nprop_cotistas_universidade &lt;- total_cotistas / total_estudantes\n\n# proporção de cotistas entre bolsistas\nprop_cotistas_bolsistas &lt;- cotistas_bolsistas / total_bolsas\n\n\n# =========================================================\n# ETAPA 3 — CÁLCULO DO IPA\n# =========================================================\n\n# IPA = participação relativa dos cotistas\n# valor esperado = 1\n\nIPA &lt;- prop_cotistas_bolsistas / prop_cotistas_universidade\n\n# interpretação:\n#\n# IPA = 1  -&gt; participação proporcional\n# IPA &lt; 1  -&gt; sub-representação\n# IPA &gt; 1  -&gt; sobre-representação\n\n\n# =========================================================\n# ETAPA 4 — CONSTRUÇÃO DA POPULAÇÃO HIPOTÉTICA\n# =========================================================\n\n# 1 = cotista\n# 0 = ampla concorrência\n\nuniversidade &lt;- c(\n  rep(1, total_cotistas),\n  rep(0, total_estudantes - total_cotistas)\n)\n\n\n# =========================================================\n# ETAPA 5 — SIMULAÇÃO MONTE CARLO\n# =========================================================\n\n# cria espaço vazio para armazenar resultados\n\nresultado &lt;- numeric(2000)\n\n# repetimos o sorteio 2000 vezes\n\nfor(i in 1:2000){\n\n  # sorteia bolsistas aleatoriamente\n  bolsistas &lt;- sample(\n    universidade,\n    total_bolsas,\n    replace = FALSE\n  )\n\n  # calcula proporção de cotistas sorteados\n  resultado[i] &lt;- mean(bolsistas)\n\n}\n\n\n# =========================================================\n# ETAPA 6 — INTERVALO DE CONFIANÇA SIMULADO\n# =========================================================\n\n# intervalo de confiança empírico de 95%\n# baseado na distribuição simulada\n\nIC &lt;- quantile(resultado, probs = c(0.025, 0.975))\n\n\n# =========================================================\n# ETAPA 7 — p-VALOR EMPÍRICO\n# =========================================================\n\n# calcula quantas simulações produziram\n# proporções iguais ou menores que a observada\n\np_valor &lt;- mean(resultado &lt;= prop_cotistas_bolsistas)\n\np_valor\n\n\n[1] 0.002\n\n\nVer código\n# interpretação:\n#\n# p pequeno -&gt; resultado observado é improvável\n# sob hipótese de distribuição aleatória das bolsas\n\n\n# =========================================================\n# ETAPA 8 — VISUALIZAÇÃO\n# =========================================================\n\nggplot() +\n\n  # histograma da distribuição simulada\n  geom_histogram(\n    aes(x = resultado),\n    binwidth = 0.02,\n    fill = \"#257de0\",\n    alpha = 0.85,\n    color = \"white\"\n  ) +\n\n  # linha da proporção observada real\n  geom_vline(\n    xintercept = prop_cotistas_bolsistas,\n    color = \"#f47230\",\n    linewidth = 1.2\n  ) +\n\n  # linhas do intervalo de confiança\n  geom_vline(\n    xintercept = IC,\n    linetype = \"dashed\",\n    color = \"#0e3d7e\",\n    linewidth = 0.6\n  ) +\n\n  labs(\n    title = \"Distribuição simulada da participação de cotistas\",\n    subtitle = paste(\n      \"IPA =\", round(IPA, 2),\n      \"| p-valor =\", format(round(p_valor, 6), scientific = FALSE)\n    ),\n    x = \"Proporção de cotistas entre bolsistas\",\n    y = \"Frequência\"\n  ) +\n\n  theme_minimal(base_size = 13) +\n  theme(\n    plot.title = element_text(face = \"bold\", color = \"#0e3d7e\"),\n    plot.subtitle = element_text(color = \"#555555\"),\n    panel.grid.minor = element_blank(),\n    panel.grid.major.x = element_blank(),\n    axis.title = element_text(color = \"#555555\")\n  )\n\n\n\n\n\n\n\n\n\n\nBarras azuis: proporções de cotistas obtidas nos 2.000 sorteios aleatórios. Linha laranja: proporção observada. Linhas tracejadas: intervalo de 95% dos sorteios."
   },
   {
-    "objectID": "impacto.html#desenho-do-teste",
-    "href": "impacto.html#desenho-do-teste",
-    "title": "Impacto do Proiniciar",
-    "section": "Desenho do teste",
-    "text": "Desenho do teste\n\n\n\n\n\n\n\nElemento\nDefinição\n\n\n\n\nTratamento\nEstudantes com registro de participação em atividade do Proiniciar no ano de referência\n\n\nControle\nEstudantes elegíveis às ações do Proiniciar (cotistas e vulneráveis verificados pelo DEPACESSO/PR4) que não participaram\n\n\nResultados\nIntegralização, evasão, participação em projetos (IPA) e CR\n\n\nEstimando\nDiferença simples: média (ou taxa) do tratamento − média do controle, com intervalo de confiança de 95% (teste t de Welch)\n\n\n\n\n\n\n\n\n\nComo a participação não é sorteada, a diferença simples mistura o efeito do programa com diferenças de perfil entre os grupos. Ela é o primeiro passo da ficha; a comparação por subgrupos, abaixo, ajuda a ver onde as diferenças se concentram."
+    "objectID": "ipa.html#teste-de-aleatoriedade",
+    "href": "ipa.html#teste-de-aleatoriedade",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
+    "section": "",
+    "text": "Este exemplo, criado antes das fichas, mostra uma forma de avaliar o IPA: sortear bolsistas ao acaso muitas vezes e verificar se a proporção observada de cotistas é improvável.\n\nIndicador de Participação dos cotistas da UERJ em projetos acadêmicos\n\n\n\n\n\n\n\nAvisoExemplo com dados fictícios\n\n\n\nOs números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cotistas) são hipotéticos e servem só para demonstrar o método. O indicador será calculado com dados reais quando a base de bolsistas estiver disponível.\n\n\n\n\nVer código\n# =========================================================\n# ETAPA 1 — DADOS DA UNIVERSIDADE (valores fictícios por enquanto)\n# =========================================================\n\n# número total de estudantes\ntotal_estudantes &lt;- 1000\n\n# número total de estudantes cotistas\ntotal_cotistas &lt;- 450\n\n# número total de bolsas acadêmicas\ntotal_bolsas &lt;- 100\n\n# número de cotistas entre os bolsistas\ncotistas_bolsistas &lt;- 30\n\n\n# =========================================================\n# ETAPA 2 — CÁLCULO DAS PROPORÇÕES OBSERVADAS\n# =========================================================\n\n# proporção de cotistas na universidade\nprop_cotistas_universidade &lt;- total_cotistas / total_estudantes\n\n# proporção de cotistas entre bolsistas\nprop_cotistas_bolsistas &lt;- cotistas_bolsistas / total_bolsas\n\n\n# =========================================================\n# ETAPA 3 — CÁLCULO DO IPA\n# =========================================================\n\n# IPA = participação relativa dos cotistas\n# valor esperado = 1\n\nIPA &lt;- prop_cotistas_bolsistas / prop_cotistas_universidade\n\n# interpretação:\n#\n# IPA = 1  -&gt; participação proporcional\n# IPA &lt; 1  -&gt; sub-representação\n# IPA &gt; 1  -&gt; sobre-representação\n\n\n# =========================================================\n# ETAPA 4 — CONSTRUÇÃO DA POPULAÇÃO HIPOTÉTICA\n# =========================================================\n\n# 1 = cotista\n# 0 = ampla concorrência\n\nuniversidade &lt;- c(\n  rep(1, total_cotistas),\n  rep(0, total_estudantes - total_cotistas)\n)\n\n\n# =========================================================\n# ETAPA 5 — SIMULAÇÃO MONTE CARLO\n# =========================================================\n\n# cria espaço vazio para armazenar resultados\n\nresultado &lt;- numeric(2000)\n\n# repetimos o sorteio 2000 vezes\n\nfor(i in 1:2000){\n\n  # sorteia bolsistas aleatoriamente\n  bolsistas &lt;- sample(\n    universidade,\n    total_bolsas,\n    replace = FALSE\n  )\n\n  # calcula proporção de cotistas sorteados\n  resultado[i] &lt;- mean(bolsistas)\n\n}\n\n\n# =========================================================\n# ETAPA 6 — INTERVALO DE CONFIANÇA SIMULADO\n# =========================================================\n\n# intervalo de confiança empírico de 95%\n# baseado na distribuição simulada\n\nIC &lt;- quantile(resultado, probs = c(0.025, 0.975))\n\n\n# =========================================================\n# ETAPA 7 — p-VALOR EMPÍRICO\n# =========================================================\n\n# calcula quantas simulações produziram\n# proporções iguais ou menores que a observada\n\np_valor &lt;- mean(resultado &lt;= prop_cotistas_bolsistas)\n\np_valor\n\n\n[1] 0.002\n\n\nVer código\n# interpretação:\n#\n# p pequeno -&gt; resultado observado é improvável\n# sob hipótese de distribuição aleatória das bolsas\n\n\n# =========================================================\n# ETAPA 8 — VISUALIZAÇÃO\n# =========================================================\n\nggplot() +\n\n  # histograma da distribuição simulada\n  geom_histogram(\n    aes(x = resultado),\n    binwidth = 0.02,\n    fill = \"#257de0\",\n    alpha = 0.85,\n    color = \"white\"\n  ) +\n\n  # linha da proporção observada real\n  geom_vline(\n    xintercept = prop_cotistas_bolsistas,\n    color = \"#f47230\",\n    linewidth = 1.2\n  ) +\n\n  # linhas do intervalo de confiança\n  geom_vline(\n    xintercept = IC,\n    linetype = \"dashed\",\n    color = \"#0e3d7e\",\n    linewidth = 0.6\n  ) +\n\n  labs(\n    title = \"Distribuição simulada da participação de cotistas\",\n    subtitle = paste(\n      \"IPA =\", round(IPA, 2),\n      \"| p-valor =\", format(round(p_valor, 6), scientific = FALSE)\n    ),\n    x = \"Proporção de cotistas entre bolsistas\",\n    y = \"Frequência\"\n  ) +\n\n  theme_minimal(base_size = 13) +\n  theme(\n    plot.title = element_text(face = \"bold\", color = \"#0e3d7e\"),\n    plot.subtitle = element_text(color = \"#555555\"),\n    panel.grid.minor = element_blank(),\n    panel.grid.major.x = element_blank(),\n    axis.title = element_text(color = \"#555555\")\n  )\n\n\n\n\n\n\n\n\n\n\nBarras azuis: proporções de cotistas obtidas nos 2.000 sorteios aleatórios. Linha laranja: proporção observada. Linhas tracejadas: intervalo de 95% dos sorteios."
   },
   {
-    "objectID": "impacto.html#resultado-em-2026",
-    "href": "impacto.html#resultado-em-2026",
-    "title": "Impacto do Proiniciar",
-    "section": "Resultado em 2026",
-    "text": "Resultado em 2026\n\n\n\n\nIntegralização (%)\n+5,9 p.p.\nparticipantes 79,0 × controle 73,1IC 95%: +5,1 a +6,7favorável aos participantes\n\n\nEvasão (%)\n-3,1 p.p.\nparticipantes 6,4 × controle 9,6IC 95%: -4,4 a -1,8favorável aos participantes\n\n\nParticipação em projetos (%)\n+4,0 p.p.\nparticipantes 17,7 × controle 13,7IC 95%: +2,1 a +5,9favorável aos participantes\n\n\nCR acumulado (0 a 10)\n+0,3 pontos\nparticipantes 6,9 × controle 6,6IC 95%: +0,3 a +0,4favorável aos participantes\n\n\n\n\n\nGrupos em 2026: 1.914 participantes e 7.107 estudantes no controle. Evasão: menor é melhor; demais: maior é melhor."
+    "objectID": "ipa.html#indicador-da-ficha",
+    "href": "ipa.html#indicador-da-ficha",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
+    "section": "Indicador da ficha",
+    "text": "Indicador da ficha\n\n\n\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. A base de estudantes e a lista de bolsistas foram sorteadas a partir do número real de ingressantes por curso e modalidade (SAG). Fonte oficial prevista: Cetreina + DCARH + DEPAFIRMA (lista de bolsistas) e COOGBA (cotistas). Quando os dados reais chegarem, salve-os em dados/ipa/bolsistas.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador\n\n\n\n\nCódigo\nIR-08\n\n\nNome do indicador\nÍndice de Participação em Projetos Acadêmicos (IPA)\n\n\nTipo\nImpacto\n\n\nObjetivo\nInferir a representatividade de estudantes cotistas na participação em projetos acadêmicos\n\n\nO que mede\nTaxa de participação de estudantes cotistas em projetos acadêmicos\n\n\nMemória de cálculo\nIPA = (Bolsistas cotistas ÷ Total de bolsistas) ÷ (Total de cotistas ÷ Total de estudantes)\n\n\nUnidade\nÍndice\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2026\n\n\nMeta\nIPA = 1\n\n\nPolaridade\n1 = participação proporcional; &lt; 1 = sub-representação; &gt; 1 = sobrerrepresentação\n\n\nFonte\nCetreina + DCARH + DEPAFIRMA\n\n\nResponsável\nCOOGBA\n\n\nAções vinculadas\nPesquisa\n\n\nAgenda\nEquidade\n\n\nMétodo\nIntegração\n\n\nObservações\nPara alcançar o resultado é necessário alinhamento com a PR-1\n\n\n\n\n\n\n\n\n\n\n\nIPA dos cotistas – 2026\n0,93\nIC 95%: 0,88 a 0,98dentro da faixa\n\n\nIPA dos impactados pelo Proiniciar\n1,19\nIC 95%: 1,08 a 1,29sobrerrepresentação\n\n\nMeta\nIPA = 1\nfaixa de tolerância proposta: 0,90 a 1,10 (a validar)"
   },
   {
-    "objectID": "impacto.html#evolução-20242026",
-    "href": "impacto.html#evolução-20242026",
-    "title": "Impacto do Proiniciar",
-    "section": "Evolução 2024–2026",
-    "text": "Evolução 2024–2026\n\nIntegralização (%)Evasão (%)Participação em projetos (%)CR acumulado (0 a 10)\n\n\n\n\n\nDiferença (participantes − controle): 2024: +6,14 p.p. (IC 95% +5,35 a +6,92); 2025: +6,20 p.p. (IC 95% +5,39 a +7,00); 2026: +5,90 p.p. (IC 95% +5,08 a +6,73)\n\n\n\n\n\n\nDiferença (participantes − controle): 2024: -3,52 p.p. (IC 95% -4,74 a -2,31); 2025: -3,23 p.p. (IC 95% -4,44 a -2,02); 2026: -3,13 p.p. (IC 95% -4,42 a -1,83)\n\n\n\n\n\n\nDiferença (participantes − controle): 2024: +3,44 p.p. (IC 95% +1,68 a +5,20); 2025: +3,71 p.p. (IC 95% +1,90 a +5,51); 2026: +4,00 p.p. (IC 95% +2,11 a +5,88)\n\n\n\n\n\n\nDiferença (participantes − controle): 2024: +0,38 pontos (IC 95% +0,31 a +0,45); 2025: +0,37 pontos (IC 95% +0,30 a +0,44); 2026: +0,34 pontos (IC 95% +0,27 a +0,41)"
+    "objectID": "ipa.html#como-ler",
+    "href": "ipa.html#como-ler",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
+    "section": "Como ler",
+    "text": "Como ler\nO IPA compara a taxa de obtenção de bolsa entre cotistas com a taxa geral:\n\\[\nIPA = \\frac{bc / B}{N_c / N} = \\frac{bc / N_c}{B / N}\n\\]\nonde bc = bolsistas cotistas, B = total de bolsistas, Nc = total de cotistas e N = total de estudantes. IPA = 1 indica participação proporcional; abaixo de 1, sub-representação; acima de 1, sobrerrepresentação. Um estudante com duas bolsas no ano conta uma vez."
   },
   {
-    "objectID": "impacto.html#subgrupos-dos-impactados-pelo-proiniciar",
-    "href": "impacto.html#subgrupos-dos-impactados-pelo-proiniciar",
-    "title": "Impacto do Proiniciar",
-    "section": "Subgrupos dos impactados pelo Proiniciar",
-    "text": "Subgrupos dos impactados pelo Proiniciar\nPara cada subgrupo do formulário de perfil, a diferença entre participantes e controle dentro do subgrupo, em 2026. Subgrupos em que um dos grupos tem menos de 10 estudantes não aparecem no gráfico.\n\nIntegralização (%)Evasão (%)Participação em projetos (%)CR acumulado (0 a 10)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPequenos números: diferenças não são publicadas quando um dos grupos tem menos de 10 estudantes e são sinalizadas entre 10 e 29. Dados simulados."
+    "objectID": "ipa.html#ipa-por-ano",
+    "href": "ipa.html#ipa-por-ano",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
+    "section": "IPA por ano",
+    "text": "IPA por ano\n\n\n\n\n\n\n\nFaixa verde: tolerância proposta (0,90 a 1,10), a validar pela Diretoria. Área sombreada em volta das linhas: intervalo de confiança de 95% (bootstrap). Impactados: mesma fórmula, trocando “cotistas” por “impactados pelo Proiniciar”."
   },
   {
-    "objectID": "impacto.html#como-substituir-pelos-dados-reais",
-    "href": "impacto.html#como-substituir-pelos-dados-reais",
-    "title": "Impacto do Proiniciar",
+    "objectID": "ipa.html#por-centro-setorial",
+    "href": "ipa.html#por-centro-setorial",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
+    "section": "Por centro setorial",
+    "text": "Por centro setorial"
+  },
+  {
+    "objectID": "ipa.html#por-modalidade-de-bolsa",
+    "href": "ipa.html#por-modalidade-de-bolsa",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
+    "section": "Por modalidade de bolsa",
+    "text": "Por modalidade de bolsa"
+  },
+  {
+    "objectID": "ipa.html#como-substituir-pelos-dados-reais",
+    "href": "ipa.html#como-substituir-pelos-dados-reais",
+    "title": "Índice de Participação em Projetos Acadêmicos (IPA)",
     "section": "Como substituir pelos dados reais",
-    "text": "Como substituir pelos dados reais\n\nBase de estudantes (dados/estudantes/estudantes.csv): uma linha por estudante e ano, com curso, cotista, vulnerável (DEPACESSO/PR4), participação no Proiniciar (COOIACA) e as variáveis do formulário de perfil usadas nos subgrupos. Colunas na página Metodologia.\nResultados acadêmicos (dados/impacto/resultados.csv): matricula, ano, integralizacao (%), evadiu (0/1), cr (0 a 10).\nParticipação em projetos: vem da lista de bolsistas da Dimensão 3 – IPA (dados/ipa/bolsistas.csv)."
+    "text": "Como substituir pelos dados reais\nSalve a lista de bolsistas do ano em dados/ipa/bolsistas.csv, com as colunas matricula, ano e modalidade_bolsa (uma linha por bolsa; a contagem única por estudante é feita aqui). A base de estudantes (cotistas, curso, situação de matrícula) vem de dados/estudantes/estudantes.csv, descrita na página Metodologia."
+  },
+  {
+    "objectID": "ingresso.html",
+    "href": "ingresso.html",
+    "title": "Ingresso",
+    "section": "",
+    "text": "Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#ingressantes-por-ano",
+    "href": "ingresso.html#ingressantes-por-ano",
+    "title": "Ingresso",
+    "section": "",
+    "text": "Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#participação-de-cotistas-e-da-ampla-concorrência",
+    "href": "ingresso.html#participação-de-cotistas-e-da-ampla-concorrência",
+    "title": "Ingresso",
+    "section": "Participação de cotistas e da ampla concorrência",
+    "text": "Participação de cotistas e da ampla concorrência\n\n\n\n\n\n\n\nFonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#cotistas-por-modalidade",
+    "href": "ingresso.html#cotistas-por-modalidade",
+    "title": "Ingresso",
+    "section": "Cotistas por modalidade",
+    "text": "Cotistas por modalidade\n\n\n\n\n\n\n\n“Outras cotas” reúne as categorias “Deficiente ou indígena” e “Outras” do SAG. Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "ingresso.html#explorar-por-centro-unidade-e-curso",
+    "href": "ingresso.html#explorar-por-centro-unidade-e-curso",
+    "title": "Ingresso",
+    "section": "Explorar por centro, unidade e curso",
+    "text": "Explorar por centro, unidade e curso\nEscolha um centro setorial, depois uma unidade acadêmica e um curso. A escolha do centro limita as unidades e os cursos mostrados nos blocos seguintes, e a escolha da unidade limita os cursos. Cada bloco mostra os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a média anual dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de cotistas ingressantes.\n\nCentro setorial\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n“Total de cotistas” (linha laranja) soma todas as modalidades de cota. Clique nos itens da legenda para mostrar ou esconder linhas. Fonte: SAG/UERJ, relatório EA00122 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "geo.html",
+    "href": "geo.html",
+    "title": "Localização",
+    "section": "",
+    "text": "O código de georreferenciamento foi desenvolvido, produzimos o georreferenciamento dos estudantes inscritos no Proiniciar. Para ampliar a análise será necessário obter a base de CEPs dos estudantes, informação que ainda não está disponível."
+  },
+  {
+    "objectID": "geo.html#indicador-tempo-médio-estimado-de-deslocamento",
+    "href": "geo.html#indicador-tempo-médio-estimado-de-deslocamento",
+    "title": "Localização",
+    "section": "Indicador: tempo médio estimado de deslocamento",
+    "text": "Indicador: tempo médio estimado de deslocamento\n\n\n\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. A região de moradia de cada estudante e o tempo em transporte público foram sorteados a partir da distância aproximada até o campus. Fonte oficial prevista: SAG (CEP e campus do curso) + registros do Proiniciar + GTFS. Quando os dados reais chegarem, salve-os em dados/geo/deslocamento.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador (proposta)\n\n\n\n\nNome do indicador\nTempo Médio Estimado de Deslocamento por Região mais Ocupada por Cotistas e Impactados pelo Proiniciar\n\n\nObjetivo\nEstimar o tempo de deslocamento entre a residência e o campus nas regiões de maior concentração de cotistas e impactados pelo Proiniciar, para subsidiar ações de permanência\n\n\nTipo\nContexto (diagnóstico)\n\n\nMeta(s)\n[A DEFINIR]. Por ser diagnóstico, pode não ter meta numérica.\n\n\nO que mede\nTempo médio estimado, em transporte público, entre o local de residência e o campus de vínculo do curso, nas regiões que concentram a maior parte dos cotistas e impactados\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2024–2026\n\n\nPolaridade\nMenor é melhor\n\n\nAções vinculadas\nAuxílio transporte, assistência estudantil, alimentação no RU, organização de horários e oferta de atividades do Proiniciar\n\n\nAgenda transversal\nEquidade e Inclusão\n\n\nSérie histórica\n2024–2026\n\n\nMemória de cálculo\nTMDr = soma do tempo estimado de deslocamento dos estudantes da região r / Nº de estudantes da região r\n\n\nFonte de dados\nSAG (endereço/CEP e campus do curso) + registros do Proiniciar + dados abertos de transporte público (GTFS)\n\n\nUnidade de medida\nMinutos\n\n\nResponsável\nCOOIACA\n\n\nMétodo de coleta\nGeocodificação dos endereços e cálculo de rotas em transporte público\n\n\nObservações\nPermite análise por campus, turno, centro setorial, unidade e curso. O mapa de densidade é produto de apoio e não indicador. O tempo é estimado, não observado\n\n\n\n\n\n\n\n\n\n\n\nTempo médio – 2026\n57,2 min\nnas 10 regiões mais ocupadas por cotistas e impactados\n\n\nCotistas − não cotistas\n+2,5 min\n59,0 × 56,5 min\n\n\nImpactados − não impactados\n+3,0 min\n59,9 × 57,0 min\n\n\nMeta\na definir\nindicador de diagnóstico: pode não ter meta numérica\n\n\n\n\n\nRegiões mais ocupadas\nAs regiões (bairros no município do Rio de Janeiro e municípios no restante do estado) foram ordenadas pelo número de cotistas e impactados pelo Proiniciar em 2024; entram as primeiras até somar 50% desses estudantes. A mesma lista é usada em todos os anos da linha de base.\n\n\n\n\n\n\n\nPontos individuais nunca são publicados; regiões com menos de 10 estudantes não têm o tempo publicado. O tempo é estimado, não observado.\n\n\n\nComo substituir pelos dados reais\nSalve em dados/geo/deslocamento.csv uma linha por estudante e ano com: matricula, ano, regiao (bairro ou município), tipo_regiao (Bairro/Município), campus, cotista, impactado, turno, centro, unidade, curso_unidade e tempo_min (tempo estimado em transporte público, calculado a partir do CEP geocodificado e do GTFS)."
+  },
+  {
+    "objectID": "evas.html",
+    "href": "evas.html",
+    "title": "Evasão",
+    "section": "",
+    "text": "Os números estão organizados pelo ano de ingresso do estudante, não pelo ano em que evadiu. As turmas na área cinza ainda têm estudantes sem desfecho. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#evadidos-por-ano-de-ingresso",
+    "href": "evas.html#evadidos-por-ano-de-ingresso",
+    "title": "Evasão",
+    "section": "",
+    "text": "Os números estão organizados pelo ano de ingresso do estudante, não pelo ano em que evadiu. As turmas na área cinza ainda têm estudantes sem desfecho. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#taxa-de-evasão-anual-cotistas-e-ampla-concorrência",
+    "href": "evas.html#taxa-de-evasão-anual-cotistas-e-ampla-concorrência",
+    "title": "Evasão",
+    "section": "Taxa de evasão anual: cotistas e ampla concorrência",
+    "text": "Taxa de evasão anual: cotistas e ampla concorrência\n\n\n\n\n\n\n\nTaxa de evasão = evadidos ÷ ingressantes da mesma turma. Nas turmas em andamento (área cinza) o valor ainda vai mudar. Fonte: SAG/UERJ, relatório EA00122 e EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "evas.html#explorar-por-centro-unidade-e-curso",
+    "href": "evas.html#explorar-por-centro-unidade-e-curso",
+    "title": "Evasão",
+    "section": "Explorar por centro, unidade e curso",
+    "text": "Explorar por centro, unidade e curso\nEscolha um centro setorial, depois uma unidade acadêmica e um curso. A escolha do centro limita as unidades e os cursos mostrados nos blocos seguintes, e a escolha da unidade limita os cursos. Cada bloco mostra os evadidos de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a média anual dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de cotistas evadidos.\n\nCentro setorial\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnidade acadêmica\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurso\n\n\n\n\n\nVer por\n\n\n\nCentro setorial\n\n\n\n\n\n\n\n\n\n\n\n\nOs quadrinhos usam como referência a turma de 2014, porque nas turmas seguintes muitos estudantes ainda não tiveram o desfecho registrado, e a comparação ficaria artificialmente baixa. “Total de cotistas” (linha laranja) soma todas as modalidades de cota. Fonte: SAG/UERJ, relatório EA00124 (extração em 09/07/2026)."
+  },
+  {
+    "objectID": "inte.html",
+    "href": "inte.html",
+    "title": "Integralização",
+    "section": "",
+    "text": "Há sinalização do DEP de que será concedido acesso às informações do SAG relativas à integralização curricular, possibilitando o cruzamento com os dados dos estudantes cotistas e dos participantes do Proiniciar.\nPotencial de utilização: Identificar e acompanhar estudantes próximos ao prazo máximo de integralização do curso; Subsidiar ações preventivas de acompanhamento acadêmico.\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. O número de concluintes por curso segue a média real do SAG; o número de semestres de cada concluinte foi sorteado. Fonte oficial prevista: DEP (base de concluintes e modelo preditivo) + COOGBA. Quando os dados reais chegarem, salve-os em dados/integralizacao/concluintes.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador\n\n\n\n\nNome do indicador\nTempo Médio para Conclusão de Estudantes Cotistas\n\n\nObjetivo\nMonitorar a eficiência da trajetória\n\n\nTipo\nResultado\n\n\nMeta(s)\nReduzir o tempo médio em [A DEFINIR] por ano\n\n\nO que mede\nNúmero médio de semestres até a conclusão\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2026\n\n\nPolaridade\nMenor é melhor\n\n\nAções vinculadas\nGestão acadêmica\n\n\nAgenda transversal\nEquidade\n\n\nSérie histórica\nAnual\n\n\nMemória de cálculo\nΣ semestres dos concluintes / Nº de concluintes\n\n\nFonte de dados\nDEP + COOGBA\n\n\nUnidade de medida\nSemestres\n\n\nResponsável\nCOOGBA e COOIACA\n\n\nMétodo de coleta\nExtração dos sistemas institucionais\n\n\nObservações\nPermite análise por centro setorial, unidade acadêmica e curso\nCotistas – 2026\n10,4 sem.\n1,5 semestre(s) além da duração regular970 concluintes\n\n\nNão cotistas – 2026\n9,9 sem.\n1,3 semestre(s) além da duração regular1.668 concluintes\n\n\nDiferença (cotistas − não cotistas)\n0,49 sem.\nmenor é melhor\n\n\nImpactados pelo Proiniciar – 2026\n10,0 sem.\n228 concluintes\n\n\nMeta\na definir\nreduzir o tempo médio em [A DEFINIR] por ano"
+  },
+  {
+    "objectID": "inte.html#tempo-médio-para-conclusão-por-ano",
+    "href": "inte.html#tempo-médio-para-conclusão-por-ano",
+    "title": "Integralização",
+    "section": "Tempo médio para conclusão por ano",
+    "text": "Tempo médio para conclusão por ano\nΣ semestres dos concluintes ÷ número de concluintes. Como os cursos têm durações diferentes (de 6 a 12 semestres), a segunda aba mostra o excesso em relação à duração regular, que compara melhor grupos com composições de curso diferentes.\n\nSemestres até a conclusãoSemestres além da duração regular"
+  },
+  {
+    "objectID": "inte.html#por-centro-setorial",
+    "href": "inte.html#por-centro-setorial",
+    "title": "Integralização",
+    "section": "Por centro setorial",
+    "text": "Por centro setorial"
+  },
+  {
+    "objectID": "inte.html#curva-de-integralização",
+    "href": "inte.html#curva-de-integralização",
+    "title": "Integralização",
+    "section": "Curva de integralização",
+    "text": "Curva de integralização\nParcela acumulada de cada grupo que concluiu o curso até cada semestre desde o ingresso, para os concluintes de 2026."
+  },
+  {
+    "objectID": "inte.html#modelo-preditivo-do-dep",
+    "href": "inte.html#modelo-preditivo-do-dep",
+    "title": "Integralização",
+    "section": "Modelo preditivo do DEP",
+    "text": "Modelo preditivo do DEP\nParcela dos estudantes matriculados com probabilidade prevista de concluir no prazo abaixo de 50%, segundo o modelo do DEP. É a lista de acompanhamento preventivo sugerida pela ficha."
+  },
+  {
+    "objectID": "inte.html#como-substituir-pelos-dados-reais",
+    "href": "inte.html#como-substituir-pelos-dados-reais",
+    "title": "Integralização",
+    "section": "Como substituir pelos dados reais",
+    "text": "Como substituir pelos dados reais\n\nConcluintes (dados/integralizacao/concluintes.csv): matricula, ano_conclusao, centro, unidade, curso, curso_unidade, cotista (TRUE/FALSE), impactado (TRUE/FALSE), duracao (semestres regulares do curso), semestres (semestres cursados até concluir).\nPrevisões do modelo do DEP (dados/integralizacao/previsoes_dep.csv): matricula, ano, prob_conclusao_prazo (0 a 1), cruzadas com a base de estudantes."
+  },
+  {
+    "objectID": "cap.html",
+    "href": "cap.html",
+    "title": "Acompanhamento CAP",
+    "section": "",
+    "text": "NotaDimensão sem ficha\n\n\n\nO manual ainda não tem ficha para esta dimensão. Os indicadores abaixo são as propostas da seção 9.1, que dependem de dados de reprovação a solicitar ao setor responsável no CAp. A página já calcula as propostas para que a metodologia possa ser discutida.\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. Estudantes, disciplinas e reprovações foram sorteados. Fonte oficial prevista: Setor responsável no CAp-UERJ. Quando os dados reais chegarem, salve-os em dados/cap/reprovacao.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\nReprovação – cotistas ou vulneráveis – 2026\n30,0%\n397 estudantes\n\n\nReprovação – demais – 2026\n23,7%\n503 estudantes\n\n\nDiferença de reprovação\n-6,3 p.p.\ndemais − cotistas ou vulneráveis"
+  },
+  {
+    "objectID": "cap.html#indicadores-propostos",
+    "href": "cap.html#indicadores-propostos",
+    "title": "Acompanhamento CAP",
+    "section": "Indicadores propostos",
+    "text": "Indicadores propostos\n\n\n\n\n\n\n\n\nIndicador candidato\nMemória de cálculo proposta\nRecortes\n\n\n\n\nTaxa de reprovação de cotistas e vulneráveis\n(Estudantes cotistas ou vulneráveis reprovados no ano / Total de estudantes cotistas ou vulneráveis matriculados) × 100\nAno e disciplina\n\n\nDiferença de reprovação\nTaxa de reprovação dos demais estudantes − Taxa de reprovação de cotistas e vulneráveis, em p.p.\nAno\n\n\nReprovação por disciplina\nPercentual de reprovações de cotistas e vulneráveis por disciplina, para identificar onde se concentram\nAno"
+  },
+  {
+    "objectID": "cap.html#taxa-de-reprovação-por-ano",
+    "href": "cap.html#taxa-de-reprovação-por-ano",
+    "title": "Acompanhamento CAP",
+    "section": "Taxa de reprovação por ano",
+    "text": "Taxa de reprovação por ano\n\n\n\n\n\n\n\nDiferença de reprovação (demais − cotistas ou vulneráveis): 2024: -7,1 p.p.; 2025: -9,1 p.p.; 2026: -6,3 p.p.. Valores negativos indicam reprovação maior entre cotistas e vulneráveis."
+  },
+  {
+    "objectID": "cap.html#reprovação-por-disciplina",
+    "href": "cap.html#reprovação-por-disciplina",
+    "title": "Acompanhamento CAP",
+    "section": "Reprovação por disciplina",
+    "text": "Reprovação por disciplina\nOnde se concentram as reprovações de cotistas e vulneráveis em 2026: percentual das reprovações do grupo que ocorreram em cada disciplina."
+  },
+  {
+    "objectID": "cap.html#por-disciplina-e-segmento",
+    "href": "cap.html#por-disciplina-e-segmento",
+    "title": "Acompanhamento CAP",
+    "section": "Por disciplina e segmento",
+    "text": "Por disciplina e segmento"
+  },
+  {
+    "objectID": "cap.html#como-substituir-pelos-dados-reais",
+    "href": "cap.html#como-substituir-pelos-dados-reais",
+    "title": "Acompanhamento CAP",
+    "section": "Como substituir pelos dados reais",
+    "text": "Como substituir pelos dados reais\nSalve em dados/cap/reprovacao.csv uma linha por estudante, disciplina e ano com: ano, estudante (identificador), grupo (“Cotistas ou vulneráveis” ou “Demais”), segmento, disciplina e reprovado (0/1)."
   },
   {
     "objectID": "conc.html",
@@ -422,8 +380,50 @@
   {
     "objectID": "perfil.html",
     "href": "perfil.html",
-    "title": "Perfil",
+    "title": "Proiniciar",
     "section": "",
-    "text": "Autodeclaração racial\n\n\n\n\n\n\n\n\nGênero\n\n\n\n\n\n\n\n\nFaixa etária\n\n\n\n\n\n\n\n\nPCD\n“pcd”, “pcd_especificacao”,\n\n\nCurso\n“curso”, “ano_ingresso”,\n\n\nBolsas\n\n\n\n\n\n\n\n\nAtividades Acadêmicas\n\n\n\n\n\n\n\n\nTrabalho\n“emprego_formal”, “emprego_informal”, “estagio_nao_obrigatorio”,\n\n\n\n\n\n\n\n\nParticipação social e política\n\n\n\n\n\n\n\n\nEsporte\n“esporte”,\n\n\n\n\n\n\n\n\nCultura\n“atividade_cultural”,\n\n\n\n\n\n\n\n\nReligião\n“religiao_matriz_africana”,\n\n\n\n\n\n\n\n\nPré-Vestibular\n“pre_vestibular”, “tempo_pre_vestibular”,\n\n\nComposição familiar\n“filhos_dependentes”, “mora_com”,\n\n\nMoradia\n“cep”,\n\n\nMobilidade\n“transporte_pe_bicicleta”, “transporte_veiculo”, “transporte_carona”, “transporte_taxi_app”, “transporte_publico”, “tp_trem”, “tp_metro”, “tp_brt”, “tp_onibus”, “tp_onibus_universitario”, “usa_integracao”, “qtd_integracoes”,\n\n\nPermanência no Campus\n“tempo_semana_campus”, “turno_manha”, “turno_tarde”, “turno_noite”,\n\n\nAlimentação\n“ru_cafe”, “ru_almoco”, “ru_jantar”, “auxilio_alimentacao”, “traz_alimento”, “alimentacao_outros”,\nO formulário de coleta de dados foi aplicado e as respostas encontram-se disponíveis.\nPróxima etapa: Desenvolver uma apresentação automatizada dos resultados."
+    "text": "O formulário de perfil é a escuta direta dos estudantes inscritos no Proiniciar. Pelo manual, ele descreve quem são os participantes e identifica os subgrupos usados no teste de impacto: quanto cada subgrupo pesa entre os impactados e como os resultados acadêmicos variam dentro dele.\nDados oficiais. Fonte: formulário de perfil do Proiniciar (COOIACA) (arquivo dados/perfil.csv).\nEstudantes que responderam\n816\nmatrículas únicas, 2024 a 2026\n\n\nRespostas em 2024\n470\numa por estudante\n\n\nRespostas em 2025\n349\numa por estudante\n\n\nRespostas em 2026\n55\nedição em andamento\n\n\n\n\n\n\nNegros\n53,3%\nautodeclaração étnico-racial\n\n\nMulheres\n53,8%\nidentidade de gênero\n\n\nCom Bolsa Permanência\n70,6%\nbolsa mais citada\n\n\nPré-vestibular comunitário\n39,2%\ncursaram antes de entrar na UERJ\nOs botões acima de cada gráfico mostram todas as edições juntas ou um ano específico."
+  },
+  {
+    "objectID": "perfil.html#subgrupos-do-manual",
+    "href": "perfil.html#subgrupos-do-manual",
+    "title": "Proiniciar",
+    "section": "Subgrupos do manual",
+    "text": "Subgrupos do manual\nOs 20 subgrupos de tratamento definidos no manual (seção 4.2), com a parcela dos inscritos em cada um. São esses recortes que o teste de impacto, no fim desta página, usa para ver onde as diferenças se concentram.\n\n\n\n\n\n\n\nBolsa institucional: qualquer uma das bolsas do formulário (PIBIC, PIBID, PIBITI, Cetreina, Monitoria, Permanência ou BAVS). Iniciação à docência: projeto de iniciação à docência ou bolsa PIBID. Noite: permanece no campus à noite. Gênero: classificado a partir da resposta aberta; respostas que informam só “cisgênero” ou a orientação sexual não entram em “Mulheres”."
+  },
+  {
+    "objectID": "perfil.html#quem-são",
+    "href": "perfil.html#quem-são",
+    "title": "Proiniciar",
+    "section": "Quem são",
+    "text": "Quem são\n\nAutodeclaração étnico-racial\n\n\n\n\n\n\n\n\nIdentidade de gênero\n\n\n\n\n\n\n\nA pergunta é aberta. As respostas foram agrupadas em mulher, homem e trans ou não binária; quem respondeu só “cisgênero”, “heterossexual” ou algo semelhante aparece em “Não especificou”.\n\n\n\nFaixa etária\n\n\n\n\n\n\n\n\nPessoa com deficiência\n\n\n\n\n\n\n\n\nFamília e moradia"
+  },
+  {
+    "objectID": "perfil.html#trajetória-na-uerj",
+    "href": "perfil.html#trajetória-na-uerj",
+    "title": "Proiniciar",
+    "section": "Trajetória na UERJ",
+    "text": "Trajetória na UERJ\n\nCurso\n\n\n\n\n\n\n\nOs 20 cursos com mais respostas; os demais estão somados em “Demais cursos”.\n\n\n\nAno de ingresso\n\n\n\n\n\n\n\n\nPré-vestibular comunitário"
+  },
+  {
+    "objectID": "perfil.html#bolsas-atividades-e-trabalho",
+    "href": "perfil.html#bolsas-atividades-e-trabalho",
+    "title": "Proiniciar",
+    "section": "Bolsas, atividades e trabalho",
+    "text": "Bolsas, atividades e trabalho\n\nBolsas\n\n\n\n\n\n\n\nPergunta de múltipla escolha: um estudante pode ter mais de uma bolsa.\n\n\n\nAtividades na universidade\n\n\n\n\n\n\n\n\nTrabalho e outras ocupações\n\n\n\n\n\n\n\n\nEsporte, cultura e religião\n\n\n\n\n\n\n\nTodas as edições, cada estudante uma vez."
+  },
+  {
+    "objectID": "perfil.html#mobilidade-e-permanência-no-campus",
+    "href": "perfil.html#mobilidade-e-permanência-no-campus",
+    "title": "Proiniciar",
+    "section": "Mobilidade e permanência no campus",
+    "text": "Mobilidade e permanência no campus\n\nComo chegam à UERJ\n\n\n\n\n\n\n\n\nTransporte público usado\n\n\n\n\n\n\n\n\nIntegrações no trajeto\n\n\n\n\n\n\n\n\nDias no campus por semana\n\n\n\n\n\n\n\n\nTurnos em que fica no campus\n\n\n\n\n\n\n\n\nAlimentação no campus"
+  },
+  {
+    "objectID": "perfil.html#impacto-do-proiniciar",
+    "href": "perfil.html#impacto-do-proiniciar",
+    "title": "Proiniciar",
+    "section": "Impacto do Proiniciar",
+    "text": "Impacto do Proiniciar\nO teste de impacto compara os estudantes impactados pelo Proiniciar com estudantes elegíveis que não participaram. Ele depende do cruzamento das listas de participantes com os dados acadêmicos do SAG, que ainda não estão disponíveis; por isso esta parte usa dados simulados.\n\n\n\nDADOS SIMULADOS\nOs números desta seção são simulados e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. Participação no Proiniciar, perfil e resultados acadêmicos de cada estudante foram sorteados; o efeito do programa foi fixado artificialmente na simulação. Fonte oficial prevista: SAG + DEP + COOIACA (participantes) + COOGBA (cotistas) + DEPACESSO/PR4 (vulneráveis). Quando os dados reais chegarem, salve-os em dados/impacto/resultados.csv e gere o site de novo: a simulação deixa de ser usada automaticamente.\n\n\n\n\nFicha do indicador (exemplo do manual)\n\n\n\n\nNome do indicador\nTaxa de Impacto das Atividades do Proiniciar na Integralização dos Estudantes\n\n\nObjetivo\nAvaliar o impacto da participação nas atividades do Proiniciar sobre, por exemplo, a integralização dos estudantes, comparando participantes e não participantes\n\n\nTipo\nImpacto\n\n\nMeta(s)\nMelhorar as taxas médias dos participantes em relação a fatores de observação da política: integralização, evasão, participação em projetos, CR, desempenho acadêmico\n\n\nO que mede\nDiferença entre as médias dos participantes do Proiniciar e as médias de cotistas e não cotistas em situação de vulnerabilidade socioeconômica verificada pelo DEPACESSO/PR4\n\n\nPeriodicidade\nAnual\n\n\nLinha de base\n2024–2026\n\n\nPolaridade\nA depender do fator de observação (ex.: evasão, menor é melhor; CR, maior é melhor)\n\n\nAções vinculadas\nAtividades de apoio e formativas e acompanhamento da permanência desenvolvidos pelo Proiniciar\n\n\nAgenda transversal\nEquidade e Inclusão\n\n\nSérie histórica\n2024–2026\n\n\nMemória de cálculo\nTaxa média de integralização dos participantes − Taxa média de integralização dos não participantes\n\n\nFonte de dados\nSAG + DEP + COOIACA + COOGBA (demais setores a listar)\n\n\nUnidade de medida\nPontos percentuais\n\n\nResponsável\nCOOIACA\n\n\nMétodo de coleta\nCruzamento dos registros de participação no Proiniciar com os dados acadêmicos de integralização e/ou outros\n\n\nObservações\nAnálise por centro, unidade, curso e demais recortes. Resultado positivo: maior integralização entre participantes; negativo: maior entre não participantes\n\n\n\n\n\n\n\n\nDesenho do teste\n\n\n\n\n\n\n\nElemento\nDefinição\n\n\n\n\nTratamento\nEstudantes com registro de participação em atividade do Proiniciar no ano de referência\n\n\nControle\nEstudantes elegíveis às ações do Proiniciar (cotistas e vulneráveis verificados pelo DEPACESSO/PR4) que não participaram\n\n\nResultados\nIntegralização, evasão, participação em projetos (IPA) e CR\n\n\nEstimando\nDiferença simples: média (ou taxa) do tratamento − média do controle, com intervalo de confiança de 95% (teste t de Welch)\n\n\n\n\n\n\n\n\n\nComo a participação não é sorteada, a diferença simples mistura o efeito do programa com diferenças de perfil entre os grupos. Ela é o primeiro passo da ficha; a comparação por subgrupos, abaixo, ajuda a ver onde as diferenças se concentram.\n\n\n\n\n\nResultado em 2026\n\n\n\n\nIntegralização (%)\n+5,9 p.p.\nparticipantes 79,0 × controle 73,1IC 95%: +5,1 a +6,7favorável aos participantes\n\n\nEvasão (%)\n-3,1 p.p.\nparticipantes 6,4 × controle 9,6IC 95%: -4,4 a -1,8favorável aos participantes\n\n\nParticipação em projetos (%)\n+4,0 p.p.\nparticipantes 17,7 × controle 13,7IC 95%: +2,1 a +5,9favorável aos participantes\n\n\nCR acumulado (0 a 10)\n+0,3 pontos\nparticipantes 6,9 × controle 6,6IC 95%: +0,3 a +0,4favorável aos participantes\n\n\n\n\n\nGrupos em 2026: 1.914 participantes e 7.107 estudantes no controle. Evasão: menor é melhor; demais: maior é melhor.\n\n\n\nEvolução 2024–2026\n\nIntegralização (%)Evasão (%)Participação em projetos (%)CR acumulado (0 a 10)\n\n\n\n\n\nDiferença (participantes − controle): 2024: +6,14 p.p. (IC 95% +5,35 a +6,92); 2025: +6,20 p.p. (IC 95% +5,39 a +7,00); 2026: +5,90 p.p. (IC 95% +5,08 a +6,73)\n\n\n\n\n\n\nDiferença (participantes − controle): 2024: -3,52 p.p. (IC 95% -4,74 a -2,31); 2025: -3,23 p.p. (IC 95% -4,44 a -2,02); 2026: -3,13 p.p. (IC 95% -4,42 a -1,83)\n\n\n\n\n\n\nDiferença (participantes − controle): 2024: +3,44 p.p. (IC 95% +1,68 a +5,20); 2025: +3,71 p.p. (IC 95% +1,90 a +5,51); 2026: +4,00 p.p. (IC 95% +2,11 a +5,88)\n\n\n\n\n\n\nDiferença (participantes − controle): 2024: +0,38 pontos (IC 95% +0,31 a +0,45); 2025: +0,37 pontos (IC 95% +0,30 a +0,44); 2026: +0,34 pontos (IC 95% +0,27 a +0,41)\n\n\n\n\n\n\nSubgrupos dos impactados pelo Proiniciar\nPara cada subgrupo do formulário de perfil, a diferença entre participantes e controle dentro do subgrupo, em 2026. Subgrupos em que um dos grupos tem menos de 10 estudantes não aparecem no gráfico.\n\nIntegralização (%)Evasão (%)Participação em projetos (%)CR acumulado (0 a 10)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPequenos números: diferenças não são publicadas quando um dos grupos tem menos de 10 estudantes e são sinalizadas entre 10 e 29. Dados simulados.\n\n\n\nComo substituir pelos dados reais do impacto\n\nBase de estudantes (dados/estudantes/estudantes.csv): uma linha por estudante e ano, com curso, cotista, vulnerável (DEPACESSO/PR4), participação no Proiniciar (COOIACA) e as variáveis do formulário de perfil usadas nos subgrupos. Colunas na página Metodologia.\nResultados acadêmicos (dados/impacto/resultados.csv): matricula, ano, integralizacao (%), evadiu (0/1), cr (0 a 10).\nParticipação em projetos: vem da lista de bolsistas da Dimensão 3 – IPA (dados/ipa/bolsistas.csv)."
   }
 ]

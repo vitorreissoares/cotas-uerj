@@ -1,6 +1,5 @@
 ---
-title: "Cotas na UERJ"
-subtitle: "Painel de monitoramento das ações afirmativas e do Proiniciar"
+title: "Área de indicadores"
 toc: false
 ---
 
@@ -19,9 +18,9 @@ dims <- tibble::tribble(
   ~num, ~titulo, ~texto, ~link, ~ok, ~proposta,
   "Dimensão 1", "Série histórica", "Ingresso, conclusão e evasão de cotistas e da ampla concorrência, 2003–2026.",
     "ingresso.qmd", TRUE, FALSE,
-  "Dimensão 2", "Formulário de perfil e impacto do Proiniciar", "Perfil dos inscritos e comparação entre participantes do Proiniciar e estudantes elegíveis que não participaram.",
-    "impacto.qmd", oficial("dados/estudantes/estudantes.csv", "dados/impacto/resultados.csv"), FALSE,
-  "Dimensão 3", "IPA", "Índice de Participação em Projetos Acadêmicos: cotistas ocupam as bolsas na mesma proporção em que estão na UERJ?",
+  "Dimensão 2", "Perfil e impacto do Proiniciar", "Perfil dos inscritos e comparação entre participantes do Proiniciar e estudantes elegíveis que não participaram.",
+    "perfil.qmd", oficial("dados/estudantes/estudantes.csv", "dados/impacto/resultados.csv"), FALSE,
+  "Dimensão 3", "IPA", "Índice de Participação em Projetos Acadêmicos: cotistas participam de projetos acadêmicos na mesma proporção em que estão na UERJ?",
     "ipa.qmd", oficial("dados/estudantes/estudantes.csv", "dados/ipa/bolsistas.csv"), FALSE,
   "Dimensão 4", "Integralização", "Tempo médio para conclusão, curvas de integralização e previsões do modelo do DEP.",
     "inte.qmd", oficial("dados/integralizacao/concluintes.csv"), FALSE,
@@ -29,7 +28,7 @@ dims <- tibble::tribble(
     "cr.qmd", oficial("dados/cr/cr.csv"), FALSE,
   "Dimensão 6", "Georreferenciamento", "Mapas dos inscritos e tempo médio de deslocamento nas regiões mais ocupadas por cotistas e impactados.",
     "geo.qmd", oficial("dados/geo/deslocamento.csv"), FALSE,
-  "Dimensão 7", "Acompanhamento CAP", "Reprovação de cotistas e vulneráveis no Colégio de Aplicação.",
+  "Dimensão 7", "Acompanhamento CAP", "Reprovação de estudantes cotistas e em vulnerabilidade socioeconômica no Colégio de Aplicação.",
     "cap.qmd", oficial("dados/cap/reprovacao.csv"), TRUE,
   "Dimensão 8", "Acompanhamento pós-graduação", "Ingresso, titulação e bolsas de cotistas na pós-graduação.",
     "pos.qmd", oficial("dados/pos/discentes.csv"), TRUE
@@ -44,10 +43,14 @@ htmltools::div(class = "dimensoes", lapply(seq_len(nrow(dims)), function(i) {
     htmltools::div(class = "dimensao-num", d$num),
     htmltools::div(class = "dimensao-titulo", d$titulo),
     htmltools::div(class = "dimensao-texto", d$texto),
-    htmltools::div(class = "dimensao-selos", htmltools::HTML(selo(d$ok, d$proposta))))
+    htmltools::div(class = "dimensao-selos", htmltools::HTML(
+      if (d$num == "Dimensão 2" && file.exists("dados/perfil.csv") && !d$ok)
+        paste('<span class="selo-oficial">DADOS OFICIAIS · PERFIL</span>',
+              '<span class="selo-simulado">DADOS SIMULADOS · IMPACTO</span>')
+      else selo(d$ok, d$proposta))))
 }))
 ```
 
 ::: {.callout-note appearance="simple"}
-Área de indicadores em construção: as metas das fichas ainda serão definidas pela Diretoria, e os dados das dimensões 2 a 8 dependem de acordos com os setores responsáveis (ver [Metodologia](metodologia.qmd)).
+Área de indicadores em construção: as metas das fichas ainda serão definidas pela Diretoria, e os dados das dimensões 2 a 8 dependem de acordos com os setores responsáveis.
 :::

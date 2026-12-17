@@ -19,12 +19,8 @@ website:
         text: Conclusão
       - href: evas.qmd
         text: Evasão
-      - text: Perfil
-        menu:
-          - href: perfil.qmd
-            text: Perfil dos inscritos
-          - href: impacto.qmd
-            text: Impacto do Proiniciar (D2)
+      - href: perfil.qmd
+        text: Proiniciar
       - text: Em construção
         menu:
           - href: ipa.qmd

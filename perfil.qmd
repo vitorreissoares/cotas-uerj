@@ -1,5 +1,8 @@
 ---
-title: "Perfil"
+title: "Proiniciar"
+subtitle: "Dimensão 2 · Perfil dos estudantes inscritos e impacto das atividades do Proiniciar"
+aliases:
+  - impacto.html
 ---
 
 ```{r setup, include=FALSE}
@@ -7,1158 +10,451 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 ```
 
 ```{r}
-library(tidyverse)
-library(readxl)
-library(plotly)
+#| include: false
+source("R/bases.R")
+source("R/perfil.R")
 
-library(ggplot2)
+perfil <- ler_perfil()
+unicos <- perfil |> arrange(desc(data_envio)) |> distinct(estudante, .keep_all = TRUE)
+anos_perfil <- sort(unique(perfil$periodo))
+n_ano <- table(perfil$periodo)
+pct <- function(x) paste0(format(round(100 * mean(x, na.rm = TRUE), 1), nsmall = 1, decimal.mark = ","), "%")
+```
 
+O formulário de perfil é a escuta direta dos estudantes inscritos no Proiniciar. Pelo manual, ele descreve quem são os participantes e identifica os **subgrupos** usados no teste de impacto: quanto cada subgrupo pesa entre os impactados e como os resultados acadêmicos variam dentro dele.
 
-library(crosstalk)
-library(htmltools)
-
+```{r}
+aviso_simulado(FALSE, "dados/perfil.csv", "formulário de perfil do Proiniciar (COOIACA)")
 ```
 
 ```{r}
-perfil <- read.csv("dados/perfil.csv")
-```
-
-```{r}
-names(perfil) <- c(
-  "id_resposta",
-  "data_envio",
-  "ultima_pagina",
-  "idioma",
-  "semente",
-  "data_inicio",
-  "data_ultima_acao",
-  "ip",
-  "nome",
-  "matricula",
-  "raca_cor",
-  "genero",
-  "idade_faixa", 
-  "pcd",
-  "pcd_especificacao",
-  "curso",
-  "ano_ingresso",
-  "bolsa_pibic",
-  "bolsa_pibid",
-  "bolsa_pibiti",
-  "bolsa_cetreina",
-  "bolsa_monitoria",
-  "bolsa_permanencia",
-  "bolsa_bavs",
-  "sem_bolsa",
-  "ocupa_estuda",
-  "ocupa_pesquisa",
-  "ocupa_representacao",
-  "ocupa_extensao",
-  "ocupa_residencia",
-  "ocupa_voluntariado",
-  "ocupa_iniciacao_docencia",
-  "ocupa_estagio_obrigatorio",
-  "emprego_formal",
-  "emprego_informal",
-  "coletivo_movimento",
-  "estagio_nao_obrigatorio",
-  "esporte",
-  "atividade_cultural",
-  "religiao_matriz_africana",
-  "pre_vestibular",
-  "tempo_pre_vestibular",
-  "filhos_dependentes",
-  "mora_com",
-  "cep",
-  "transporte_pe_bicicleta",
-  "transporte_veiculo",
-  "transporte_carona",
-  "transporte_taxi_app",
-  "transporte_publico",
-  "tp_trem",
-  "tp_metro",
-  "tp_brt",
-  "tp_onibus",
-  "tp_onibus_universitario",
-  "usa_integracao",
-  "qtd_integracoes",
-  "tempo_semana_campus",
-  "turno_manha",
-  "turno_tarde",
-  "turno_noite",
-  "ru_cafe",
-  "ru_almoco",
-  "ru_jantar",
-  "auxilio_alimentacao",
-  "traz_alimento",
-  "alimentacao_outros",
-  "formulario_enviado"
+linha_resumo(
+  cartao_resumo("Estudantes que responderam", num(nrow(unicos)), "matrículas únicas, 2024 a 2026", "imp"),
+  !!!map(anos_perfil, function(a)
+    cartao_resumo(paste("Respostas em", a), num(n_ano[[a]]),
+                  if (a == max(anos_perfil)) "edição em andamento" else "uma por estudante", "neutro"))
+)
+linha_resumo(
+  cartao_resumo("Negros", pct(unicos$raca_cor == "Negro"), "autodeclaração étnico-racial", "cotas"),
+  cartao_resumo("Mulheres", pct(unicos$genero_cat == "Mulher"), "identidade de gênero", "cotas"),
+  cartao_resumo("Com Bolsa Permanência", pct(unicos$bolsa_permanencia), "bolsa mais citada", "cotas"),
+  cartao_resumo("Pré-vestibular comunitário", pct(unicos$pre_vestibular), "cursaram antes de entrar na UERJ", "cotas")
 )
 ```
 
-```{r}
-perfil <- perfil %>%
-  mutate(
-    matricula = str_trim(matricula),             # remove espaços no início e fim
-    matricula = str_remove_all(matricula, "\\."),# remove pontos
-    matricula = str_remove_all(matricula, " "),  # remove espaços internos
-    matricula = str_remove_all(matricula, "[^0-9]") # mantém apenas números
-  ) %>%
-  filter(nchar(matricula) > 0, nchar(matricula) == 12) %>%
-  distinct(matricula, .keep_all = TRUE)
-```
+::: {.fonte}
+Uma resposta por estudante em cada edição (a mais recente do ano); em "Todas as edições", cada estudante conta uma vez, com a resposta mais recente. Respostas sem matrícula válida (12 dígitos) foram excluídas. Os percentuais são calculados sobre quem respondeu ao formulário. Nome, matrícula, IP e CEP não são usados nesta página; categorias com menos de 10 respostas aparecem como "menos de 10".
+:::
+
+Os botões acima de cada gráfico mostram todas as edições juntas ou um ano específico.
+
+## Subgrupos do manual
+
+Os 20 subgrupos de tratamento definidos no manual (seção 4.2), com a parcela dos inscritos em cada um. São esses recortes que o teste de impacto, no fim desta página, usa para ver onde as diferenças se concentram.
 
 ```{r}
-perfil24 <- perfil |>
-  filter(str_starts(data_envio, "2024"))
-
-perfil25 <- perfil %>%
-  filter(str_starts(data_envio, "2025"))
-
-perfil26 <- perfil %>%
-  filter(str_starts(data_envio, "2026"))
-```
-
-### Autodeclaração racial
-
-```{r}
-# Preparar os dados
-raca_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  count(ano, raca_cor) %>%
-  group_by(ano) %>%
-  arrange(desc(n), .by_group = TRUE) %>%
-  mutate(
-    prop = n / sum(n),
-    perc = paste0(round(prop * 100, 1), "%"),
-    ordem = row_number()
-  ) %>%
-  ungroup()
-
-# organizar a ordem
-
-raca_prop$raca_cor <- factor(
-  raca_prop$raca_cor,
-  levels = c(
-    "Negro",
-    "Branco",
-    "Outro",
-    "Amarelo (Asiático)",
-    "Indígena"
-  )
+subgrupos_perfil <- c(
+  "Negros" = "sg_negro", "Indígenas" = "sg_indigena", "Mulheres" = "sg_mulher",
+  "Trans ou não binárias" = "sg_trans", "PcD" = "pcd", "Acima de 60 anos" = "sg_60",
+  "Com bolsa institucional" = "bolsa_institucional", "Sem bolsa" = "sem_bolsa",
+  "Em extensão" = "ocupa_extensao", "Em monitoria" = "bolsa_monitoria",
+  "Em iniciação à docência" = "sg_docencia", "Em estágio obrigatório" = "ocupa_estagio_obrigatorio",
+  "Com emprego formal" = "emprego_formal", "Com emprego informal" = "emprego_informal",
+  "Em estágio não obrigatório" = "estagio_nao_obrigatorio", "Frequentam a noite" = "turno_noite",
+  "Usam o café do RU" = "ru_cafe", "Usam o almoço do RU" = "ru_almoco",
+  "Usam o jantar do RU" = "ru_jantar", "Recebem auxílio alimentação" = "auxilio_alimentacao"
 )
-
-# Criar o gráfico
-g <- ggplot(
-  raca_prop,
-  aes(
-    x = ano,
-    y = prop,
-    fill = raca_cor,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Raça/Cor: ", raca_cor,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc
-    )
-  )
-) +
-  geom_col(width = 0.7, aes(order = -ordem)) +
-
-geom_text(
-  aes(label = perc, order = -ordem),
-  position = position_stack(vjust = 0.5),
-  color = "white",
-  size = 4
-) +
-  scale_y_continuous(
-    labels = function(x) paste0(x * 100, "%"),
-    limits = c(0, 1)
-  ) +
-  scale_fill_brewer(palette = "Set2") +
-  labs(
-    title = " ",
-    subtitle = " ",
-    x = " ",
-    y = " ",
-    fill = " "
-  ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    plot.title = element_text(face = "bold"),
-    plot.subtitle = element_text(size = 11),
-    legend.position = "bottom"
-  )
-
-# Tornar interativo
-ggplotly(g, tooltip = "text")
+perfil_sg <- perfil |>
+  mutate(sg_negro = raca_cor == "Negro", sg_indigena = raca_cor == "Indígena",
+         sg_mulher = genero_cat == "Mulher", sg_trans = genero_cat == "Trans ou não binária",
+         sg_60 = idade_faixa == "A partir de 60 anos",
+         sg_docencia = ocupa_iniciacao_docencia | bolsa_pibid)
+freq_multipla(perfil_sg, subgrupos_perfil) |> barras_perfil(cor = "#00b894")
 ```
 
-### Gênero
+::: {.fonte}
+Bolsa institucional: qualquer uma das bolsas do formulário (PIBIC, PIBID, PIBITI, Cetreina, Monitoria, Permanência ou BAVS). Iniciação à docência: projeto de iniciação à docência ou bolsa PIBID. Noite: permanece no campus à noite. Gênero: classificado a partir da resposta aberta; respostas que informam só "cisgênero" ou a orientação sexual não entram em "Mulheres".
+:::
+
+## Quem são
+
+### Autodeclaração étnico-racial
 
 ```{r}
-# verifica quais respostas deram no questionário
-# sort(unique(perfil$genero))
+freq_unica(perfil, "raca_cor") |> barras_perfil()
 ```
+
+### Identidade de gênero
 
 ```{r}
-# divide nas três categorias
-perfil <- perfil %>%
-  mutate(
-    genero_limpo = genero |>
-      str_to_lower() |>
-      str_trim() |>
-      stringi::stri_trans_general("Latin-ASCII"),
-
-    genero_cat = case_when(
-
-      # Não-binário
-      str_detect(genero_limpo,
-                 "nao.?bin|nb$|agenero|queer|fluide|genero fluido|não -binárie") ~ "Não-binário",
-
-      # Transgênero
-      str_detect(genero_limpo,
-                 "trans|transmasculino|transgenero") ~ "Transgênero",
-
-      # Cisgênero
-      str_detect(genero_limpo,
-                 "cis|homem|mulher|femin|mascul|sis|six|f|femenina|maculino|mascolino") ~ "Cisgênero",
-
-      # Demais respostas
-      TRUE ~ NA_character_
-    )
-  )
+freq_unica(perfil, "genero_cat") |> barras_perfil()
 ```
 
-```{r}
-# verificar classificação
-#perfil %>%
-  #distinct(genero, genero_cat) %>%
-  #arrange(genero_cat, genero)
-```
-
-```{r}
-# criar grafico de genero
-
-# Preparar os dados
-genero_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  filter(!is.na(genero_cat)) %>%   # remove os casos não classificados
-  count(ano, genero_cat) %>%
-  group_by(ano) %>%
-  arrange(desc(n), .by_group = TRUE) %>%
-  mutate(
-    prop = n / sum(n),
-    perc = paste0(round(prop * 100, 1), "%"),
-    ordem = row_number()
-  ) %>%
-  ungroup()
-
-# Definir a ordem das categorias
-genero_prop$genero_cat <- factor(
-  genero_prop$genero_cat,
-  levels = c(
-    "Cisgênero",
-    "Não-binário", 
-    "Transgênero"
-  )
-)
-
-# Criar o gráfico
-g <- ggplot(
-  genero_prop,
-  aes(
-    x = ano,
-    y = prop,
-    fill = genero_cat,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Gênero: ", genero_cat,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc
-    )
-  )
-) +
-  geom_col(width = 0.7, aes(order = -ordem)) +
-
-  geom_text(
-    aes(label = perc, order = -ordem),
-    position = position_stack(vjust = 0.5),
-    color = "white",
-    size = 4
-  ) +
-
-  scale_y_continuous(
-    labels = function(x) paste0(x * 100, "%"),
-    limits = c(0, 1)
-  ) +
-
-  scale_fill_brewer(palette = "Set2") +
-
-  labs(
-    title = " ",
-    subtitle = " ",
-    x = " ",
-    y = " ",
-    fill = " "
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    plot.title = element_text(face = "bold"),
-    plot.subtitle = element_text(size = 11),
-    legend.position = "bottom"
-  )
-
-# Tornar interativo
-ggplotly(g, tooltip = "text")
-
-```
+::: {.fonte}
+A pergunta é aberta. As respostas foram agrupadas em mulher, homem e trans ou não binária; quem respondeu só "cisgênero", "heterossexual" ou algo semelhante aparece em "Não especificou".
+:::
 
 ### Faixa etária
 
 ```{r}
-# verifica quais respostas deram no questionário
-# sort(unique(perfil$idade_faixa))
+freq_unica(perfil, "idade_faixa",
+           ordem = c("Até 27 anos", "Entre 28 e 43 anos", "Entre 44 e 59 anos", "A partir de 60 anos")) |>
+  barras_perfil(ordenar = FALSE)
 ```
+
+### Pessoa com deficiência
 
 ```{r}
-# Preparar os dados
-idade_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  filter(!is.na(idade_faixa)) %>%
-  count(ano, idade_faixa) %>%
-  group_by(ano) %>%
-  arrange(desc(n), .by_group = TRUE) %>%
-  mutate(
-    prop = n / sum(n),
-    perc = paste0(round(prop * 100, 1), "%"),
-    ordem = row_number()
-  ) %>%
-  ungroup()
+perfil |> mutate(pcd_cat = if_else(pcd, "Sim, é pessoa com deficiência", "Não")) |>
+  freq_unica("pcd_cat") |> barras_perfil()
 ```
+
+### Família e moradia
 
 ```{r}
-idade_prop$idade_faixa <- factor(
-  idade_prop$idade_faixa,
-  levels = c(
-    "Até 27 anos",
-    "Entre 28 e 43 anos",
-    "Entre 44 e 59 anos",
-    "A partir de 60 anos"
-  )
-)
+freq_multipla(perfil, c("Têm filhos ou criança sob sua responsabilidade" = "filhos_dependentes")) |>
+  bind_rows(freq_unica(perfil, "mora_com") |>
+              mutate(categoria = paste("Mora com:", tolower(categoria)))) |>
+  barras_perfil()
 ```
 
-```{r}
-# Criar o gráfico
-g <- ggplot(
-  idade_prop,
-  aes(
-    x = ano,
-    y = prop,
-    fill = idade_faixa,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Faixa etária: ", idade_faixa,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc
-    )
-  )
-) +
-  geom_col(width = 0.7, aes(order = -ordem)) +
-
-  geom_text(
-    aes(label = perc, order = -ordem),
-    position = position_stack(vjust = 0.5),
-    color = "white",
-    size = 4
-  ) +
-
-  scale_y_continuous(
-    labels = function(x) paste0(x * 100, "%"),
-    limits = c(0, 1)
-  ) +
-
-  scale_fill_brewer(palette = "Set2") +
-
-  labs(
-    title = " ",
-    subtitle = " ",
-    x = " ",
-    y = " ",
-    fill = "Faixa etária"
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    plot.title = element_text(face = "bold"),
-    plot.subtitle = element_text(size = 11),
-    legend.position = "bottom"
-  )
-
-# Tornar interativo
-ggplotly(g, tooltip = "text")
-```
-
-### PCD
-
-"pcd", "pcd_especificacao",
+## Trajetória na UERJ
 
 ### Curso
 
-"curso", "ano_ingresso",
+```{r}
+perfil <- perfil |> mutate(curso = str_squish(curso))
+top_cursos <- perfil |> count(curso, sort = TRUE) |> filter(n >= parametros$n_minimo_publicar) |>
+  slice_head(n = 20) |> pull(curso)
+freq_unica(perfil, "curso", manter = top_cursos, outras = "Demais cursos") |> barras_perfil()
+```
 
-### Bolsas 
+::: {.fonte}
+Os 20 cursos com mais respostas; os demais estão somados em "Demais cursos".
+:::
 
+### Ano de ingresso
 
 ```{r}
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-library(plotly)
+perfil <- perfil |>
+  mutate(ingresso = if_else(ano_ingresso_num <= 2017, "2017 ou antes", as.character(ano_ingresso_num)))
+freq_unica(perfil, "ingresso", ordem = c("2017 ou antes", as.character(2018:2026))) |>
+  barras_perfil(ordenar = FALSE)
+```
 
-# Variáveis de bolsas ### acertar a ordem decrescente
-vars_bolsas <- c(
-  "bolsa_pibic",
-  "bolsa_pibid",
-  "bolsa_pibiti",
-  "bolsa_cetreina",
-  "bolsa_monitoria",
-  "bolsa_bavs", # bolsa_bavs
-  "sem_bolsa", # sem_bolsa
-  "bolsa_permanencia" # bolsa_permanencia
-)
+### Pré-vestibular comunitário
 
-# Preparar os dados
-bolsas_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  select(ano, all_of(vars_bolsas)) %>%
-  pivot_longer(
-    cols = -ano,
-    names_to = "bolsa",
-    values_to = "resposta"
-  ) %>%
-  filter(resposta == "Sim") %>%      # <- alterar se sua base usa 1, TRUE, etc.
-  count(ano, bolsa) %>%
-  left_join(
-    perfil %>%
-      mutate(ano = substr(data_envio, 1, 4)) %>%
-      filter(ano %in% c("2024", "2025", "2026")) %>%
-      count(ano, name = "total"),
-    by = "ano"
-  ) %>%
+```{r}
+perfil <- perfil |>
+  mutate(pv_tempo = case_when(!pre_vestibular ~ "Não cursou",
+                              trimws(tempo_pre_vestibular) == "" ~ "Cursou (tempo não informado)",
+                              TRUE ~ paste("Cursou:", tolower(trimws(tempo_pre_vestibular)))))
+freq_unica(perfil, "pv_tempo") |> barras_perfil()
+```
+
+## Bolsas, atividades e trabalho
+
+### Bolsas
+
+```{r}
+freq_multipla(perfil, c(
+  "Bolsa Permanência" = "bolsa_permanencia", "BAVS" = "bolsa_bavs", "Cetreina" = "bolsa_cetreina",
+  "PIBIC" = "bolsa_pibic", "PIBID" = "bolsa_pibid", "PIBITI" = "bolsa_pibiti",
+  "Monitoria" = "bolsa_monitoria", "Não possui bolsa" = "sem_bolsa"
+)) |> barras_perfil()
+```
+
+::: {.fonte}
+Pergunta de múltipla escolha: um estudante pode ter mais de uma bolsa.
+:::
+
+### Atividades na universidade
+
+```{r}
+freq_multipla(perfil, c(
+  "Estuda" = "ocupa_estuda", "Atividade voluntária" = "ocupa_voluntariado",
+  "Pesquisa" = "ocupa_pesquisa", "Extensão" = "ocupa_extensao",
+  "Estágio obrigatório" = "ocupa_estagio_obrigatorio",
+  "Representação estudantil ou coletivo" = "ocupa_representacao",
+  "Iniciação à docência" = "ocupa_iniciacao_docencia", "Residência" = "ocupa_residencia"
+)) |> barras_perfil()
+```
+
+### Trabalho e outras ocupações
+
+```{r}
+freq_multipla(perfil, c(
+  "Emprego informal" = "emprego_informal", "Estágio não obrigatório" = "estagio_nao_obrigatorio",
+  "Emprego formal" = "emprego_formal", "Coletivo ou movimento social" = "coletivo_movimento"
+)) |> barras_perfil()
+```
+
+### Esporte, cultura e religião
+
+```{r}
+empilhadas_perfil(
+  perfil |> arrange(desc(data_envio)) |> distinct(estudante, .keep_all = TRUE),
+  c("Esporte" = "esporte", "Atividades culturais" = "atividade_cultural",
+    "Religião de matriz africana" = "religiao_matriz_africana"),
+  niveis = c("Pratica regularmente", "Pratica esporadicamente", "Não pratica"),
+  cores = list("Pratica regularmente" = "#0e3d7e", "Pratica esporadicamente" = "#257de0",
+               "Não pratica" = "#d6dde8"))
+```
+
+::: {.fonte}
+Todas as edições, cada estudante uma vez.
+:::
+
+## Mobilidade e permanência no campus
+
+### Como chegam à UERJ
+
+```{r}
+freq_multipla(perfil, c(
+  "Transporte público" = "transporte_publico", "A pé ou de bicicleta" = "transporte_pe_bicicleta",
+  "Táxi ou aplicativo" = "transporte_taxi_app", "Veículo próprio ou familiar" = "transporte_veiculo",
+  "Carona" = "transporte_carona"
+)) |> barras_perfil()
+```
+
+### Transporte público usado
+
+```{r}
+freq_multipla(perfil, c(
+  "Ônibus de linha" = "tp_onibus", "Trem" = "tp_trem", "Metrô" = "tp_metro",
+  "Ônibus universitário" = "tp_onibus_universitario", "BRT" = "tp_brt"
+)) |> barras_perfil(cor = "#257de0")
+```
+
+### Integrações no trajeto
+
+```{r}
+perfil <- perfil |>
+  mutate(integracoes = case_when(trimws(qtd_integracoes) == "1" ~ "Uma integração",
+                                 trimws(qtd_integracoes) == "2" ~ "Duas integrações",
+                                 trimws(qtd_integracoes) == "Ou mais" ~ "Três ou mais",
+                                 trimws(usa_integracao) == "Não" ~ "Não usa integração",
+                                 TRUE ~ "Não se aplica ou não informou"))
+freq_unica(perfil, "integracoes",
+           ordem = c("Não usa integração", "Uma integração", "Duas integrações", "Três ou mais", "Não se aplica ou não informou")) |>
+  barras_perfil(cor = "#257de0", ordenar = FALSE)
+```
+
+### Dias no campus por semana
+
+```{r}
+freq_unica(perfil, "tempo_semana_campus",
+           ordem = c("Toda a semana", "De 3 a 4 dias da semana", "De 2 a 3 dias da semana",
+                     "De 1 a 2 dias da semana")) |>
+  barras_perfil(ordenar = FALSE)
+```
+
+### Turnos em que fica no campus
+
+```{r}
+freq_multipla(perfil, c("Manhã" = "turno_manha", "Tarde" = "turno_tarde", "Noite" = "turno_noite")) |>
+  barras_perfil(ordenar = FALSE)
+```
+
+### Alimentação no campus
+
+```{r}
+freq_multipla(perfil, c(
+  "Almoço no RU" = "ru_almoco", "Jantar no RU" = "ru_jantar", "Traz o próprio alimento" = "traz_alimento",
+  "Auxílio alimentação" = "auxilio_alimentacao", "Café da manhã no RU" = "ru_cafe"
+)) |> barras_perfil(cor = "#f47230")
+```
+
+## Impacto do Proiniciar
+
+O teste de impacto compara os estudantes impactados pelo Proiniciar com estudantes elegíveis que não participaram. Ele depende do cruzamento das listas de participantes com os dados acadêmicos do SAG, que ainda não estão disponíveis; por isso esta parte usa dados simulados.
+
+```{r}
+#| include: false
+source("R/bases.R")
+
+b_res  <- obter_dados("dados/impacto/resultados.csv", function() simular_resultados(estudantes))
+b_bols <- obter_dados("dados/ipa/bolsistas.csv", function() simular_bolsistas(estudantes))
+simulado <- b_res$simulado || b_bols$simulado || base_estudantes$simulado
+
+bols <- b_bols$dados |> distinct(matricula, ano) |> mutate(projeto = 1L)
+
+base <- estudantes |>
+  left_join(b_res$dados, by = c("matricula", "ano")) |>
+  left_join(bols, by = c("matricula", "ano")) |>
   mutate(
-    prop = n / total,
-    perc = round(prop * 100, 1)
-  )
-```
-
-```{r}
-bolsas_prop$bolsa <- factor(
-  bolsas_prop$bolsa,
-  levels = vars_bolsas,
-  labels = c(
-    "PIBIC",
-    "PIBID",
-    "PIBITI",
-    "CETREINA",
-    "Monitoria",
-    "BAVS", 
-    "Sem bolsa",
-    "Permanência" 
-  )
-)
-```
-
-```{r}
-g <- ggplot(
-  bolsas_prop,
-  aes(
-    x = perc,
-    y = bolsa,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Bolsa: ", bolsa,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
+    projeto = coalesce(projeto, 0L),
+    # Tratamento: participou do Proiniciar. Controle: elegível (cotista ou
+    # vulnerável verificado) que não participou.
+    grupo_teste = case_when(
+      impactado ~ "Participantes (tratamento)",
+      cotista | vulneravel ~ "Não participantes (controle)",
+      TRUE ~ NA_character_
     )
-  )
-) +
+  ) |>
+  filter(!is.na(grupo_teste))
 
-geom_col(
-  position = position_dodge(width = .75),
-  width = .65
-) +
-
-geom_text(
-  aes(
-    x = perc + 5,
-    label = paste0(perc, "%")
-  ),
-  position = position_dodge(width = .75), # mudei
-  hjust = 0,
-  size = 2.5, # tamanho da fonte da porcentagem
-  color = "black"
-) +
-
-scale_x_continuous(
-  limits = c(0, max(bolsas_prop$perc) + 12),
-  labels = function(x) paste0(x, "%"),
-  expand = expansion(mult = c(0, .02))
-) +
-
-scale_fill_brewer(
-  palette = "Set2",
-  name = "Ano"
-) +
-
-labs(
-  x = "",
-  y = "",
-  title = "",
-  subtitle = ""
-) +
-
-theme_minimal(base_size = 13) +
-
-theme(
-  legend.position = "bottom",
-  panel.grid.major.y = element_blank()
+resultados <- tribble(
+  ~var,             ~nome,                               ~unidade, ~escala, ~polaridade,
+  "integralizacao", "Integralização (%)",                "p.p.",   1,       "maior",
+  "evadiu",         "Evasão (%)",                        "p.p.",   100,     "menor",
+  "projeto",        "Participação em projetos (%)",      "p.p.",   100,     "maior",
+  "cr",             "CR acumulado (0 a 10)",             "pontos", 1,       "maior"
 )
 
-ggplotly(g, tooltip = "text")
+teste <- function(d, var, escala) {
+  y <- d[[var]] * escala
+  dif_medias(y[d$grupo_teste == "Participantes (tratamento)"],
+             y[d$grupo_teste == "Não participantes (controle)"])
+}
+
+serie <- resultados |>
+  rowwise() |>
+  mutate(tab = list(map(parametros$anos_base, function(a)
+    teste(filter(base, ano == a), var, escala) |> mutate(ano = a)) |> list_rbind())) |>
+  unnest(tab) |>
+  ungroup()
+
+ano_ref <- max(parametros$anos_base)
+atual <- filter(base, ano == ano_ref)
+
+f1 <- function(x, d = 1) format(round(x, d), nsmall = d, decimal.mark = ",", big.mark = ".")
+sinal <- function(x, d = 1) paste0(if_else(x > 0, "+", ""), f1(x, d))
+leitura <- function(dif, li, ls, pol) {
+  if (is.na(li)) return("sem dados suficientes")
+  if (li <= 0 && ls >= 0) return("diferença não significativa (IC inclui zero)")
+  favoravel <- (dif > 0) == (pol == "maior")
+  if (favoravel) "favorável aos participantes" else "desfavorável aos participantes"
+}
+
+subgrupos <- tribble(
+  ~subgrupo, ~filtro,
+  "Negros", quote(negro),
+  "Indígenas", quote(indigena),
+  "Mulheres", quote(genero == "Mulher"),
+  "Trans ou não binárias", quote(genero == "Trans ou não binária"),
+  "PcD", quote(pcd),
+  "Acima de 60 anos", quote(idade_60),
+  "Com bolsa institucional", quote(bolsa_institucional),
+  "Sem bolsa", quote(!bolsa_institucional),
+  "Em extensão", quote(extensao),
+  "Em monitoria", quote(monitoria),
+  "Em iniciação à docência", quote(iniciacao_docencia),
+  "Em estágio obrigatório", quote(estagio_obrigatorio),
+  "Com emprego formal", quote(emprego_formal),
+  "Com emprego informal", quote(emprego_informal),
+  "Em estágio não obrigatório", quote(estagio_nao_obrigatorio),
+  "Frequentam a noite", quote(turno == "Noite"),
+  "Usam o café do RU", quote(ru_cafe),
+  "Usam o almoço do RU", quote(ru_almoco),
+  "Usam o jantar do RU", quote(ru_jantar),
+  "Recebem auxílio alimentação", quote(auxilio_alimentacao)
+)
+
+por_subgrupo <- function(var, escala) {
+  n_trat <- sum(atual$grupo_teste == "Participantes (tratamento)")
+  pmap(subgrupos, function(subgrupo, filtro) {
+    d <- filter(atual, !!filtro)
+    teste(d, var, escala) |>
+      mutate(subgrupo = subgrupo, peso = n1 / n_trat)
+  }) |>
+    list_rbind() |>
+    mutate(situacao = situacao_n(pmin(n1, n0)),
+           across(c(dif, li, ls), \(x) suprimir(x, pmin(n1, n0))))
+}
 ```
-
-
-### Atividades Acadêmicas
-
 
 ```{r}
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-library(plotly)
-
-# Variáveis de atividades acadêmicas # organizar a ordem e os rótulos
-vars_atividades <- c(
-  "ocupa_estuda",
-  "ocupa_pesquisa",
-  "ocupa_representacao",
-  "ocupa_extensao",
-  "ocupa_residencia",
-  "ocupa_voluntariado",
-  "ocupa_iniciacao_docencia",
-  "ocupa_estagio_obrigatorio"
-)
-
-# Preparar os dados
-atividades_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  select(ano, all_of(vars_atividades)) %>%
-  pivot_longer(
-    cols = -ano,
-    names_to = "atividade",
-    values_to = "resposta"
-  ) %>%
-  filter(resposta == "Sim") %>%
-  count(ano, atividade) %>%
-  left_join(
-    perfil %>%
-      mutate(ano = substr(data_envio, 1, 4)) %>%
-      filter(ano %in% c("2024", "2025", "2026")) %>%
-      count(ano, name = "total"),
-    by = "ano"
-  ) %>%
-  mutate(
-    prop = n / total,
-    perc = round(prop * 100, 1)
-  )
-
-# Rótulos das atividades
-atividades_prop$atividade <- factor(
-  atividades_prop$atividade,
-  levels = vars_atividades,
-  labels = c(
-    "Estuda",
-    "Pesquisa",
-    "Representação estudantil",
-    "Extensão",
-    "Residência",
-    "Voluntariado",
-    "Iniciação à Docência",
-    "Estágio Obrigatório"
-  )
-)
-
-# Gráfico
-g <- ggplot(
-  atividades_prop,
-  aes(
-    x = perc,
-    y = atividade,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Atividade: ", atividade,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
-    )
-  )
-) +
-
-  geom_col(
-    position = position_dodge(width = .75),
-    width = .65
-  ) +
-
-  geom_text(
-    aes(
-      x = perc + 5,
-      label = paste0(perc, "%")
-    ),
-    position = position_dodge(width = .75),
-    hjust = 0,
-    size = 2.5,
-    color = "black"
-  ) +
-
-  scale_x_continuous(
-    limits = c(0, max(atividades_prop$perc) + 12),
-    labels = function(x) paste0(x, "%"),
-    expand = expansion(mult = c(0, .02))
-  ) +
-
-  scale_fill_brewer(
-    palette = "Set2",
-    name = "Ano"
-  ) +
-
-  labs(
-    x = "",
-    y = "",
-    title = "",
-    subtitle = ""
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    legend.position = "bottom",
-    panel.grid.major.y = element_blank()
-  )
-
-ggplotly(g, tooltip = "text")
+aviso_simulado(simulado, "dados/impacto/resultados.csv",
+               "SAG + DEP + COOIACA (participantes) + COOGBA (cotistas) + DEPACESSO/PR4 (vulneráveis)",
+               "Participação no Proiniciar, perfil e resultados acadêmicos de cada estudante foram sorteados; o efeito do programa foi fixado artificialmente na simulação.")
+ficha_html(fichas$impacto, "Ficha do indicador (exemplo do manual)")
 ```
 
+### Desenho do teste
 
-### Trabalho
+| Elemento | Definição |
+|---|---|
+| Tratamento | Estudantes com registro de participação em atividade do Proiniciar no ano de referência |
+| Controle | Estudantes elegíveis às ações do Proiniciar (cotistas e vulneráveis verificados pelo DEPACESSO/PR4) que não participaram |
+| Resultados | Integralização, evasão, participação em projetos (IPA) e CR |
+| Estimando | Diferença simples: média (ou taxa) do tratamento − média do controle, com intervalo de confiança de 95% (teste *t* de Welch) |
 
-"emprego_formal", "emprego_informal", "estagio_nao_obrigatorio",
+::: {.callout-important appearance="simple"}
+Como a participação não é sorteada, a diferença simples mistura o efeito do programa com diferenças de perfil entre os grupos. Ela é o primeiro passo da ficha; a comparação por subgrupos, abaixo, ajuda a ver onde as diferenças se concentram.
+:::
+
+### Resultado em `r ano_ref`
 
 ```{r}
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-library(plotly)
-
-# Variáveis de trabalho
-vars_trabalho <- c(
-  "emprego_formal",
-  "emprego_informal",
-  "estagio_nao_obrigatorio"
-)
-
-# Preparar os dados
-trabalho_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  select(ano, all_of(vars_trabalho)) %>%
-  pivot_longer(
-    cols = -ano,
-    names_to = "ocupacao",
-    values_to = "resposta"
-  ) %>%
-  filter(resposta == "Sim") %>%
-  count(ano, ocupacao) %>%
-  left_join(
-    perfil %>%
-      mutate(ano = substr(data_envio, 1, 4)) %>%
-      filter(ano %in% c("2024", "2025", "2026")) %>%
-      count(ano, name = "total"),
-    by = "ano"
-  ) %>%
-  mutate(
-    prop = n / total,
-    perc = round(prop * 100, 1)
-  )
-
-# Rótulos
-trabalho_prop$ocupacao <- factor(
-  trabalho_prop$ocupacao,
-  levels = vars_trabalho,
-  labels = c(
-    "Emprego formal",
-    "Emprego informal",
-    "Estágio não obrigatório"
-  )
-)
-
-# Gráfico
-g <- ggplot(
-  trabalho_prop,
-  aes(
-    x = perc,
-    y = ocupacao,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Ocupação: ", ocupacao,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
-    )
-  )
-) +
-
-  geom_col(
-    position = position_dodge(width = 0.75),
-    width = 0.65
-  ) +
-
-  geom_text(
-    aes(
-      x = perc + 3,
-      label = paste0(perc, "%")
-    ),
-    position = position_dodge(width = 0.75),
-    hjust = 0,
-    size = 3,
-    color = "black"
-  ) +
-
-  scale_x_continuous(
-    limits = c(0, max(trabalho_prop$perc) + 10),
-    labels = function(x) paste0(x, "%"),
-    expand = expansion(mult = c(0, 0.02))
-  ) +
-
-  scale_fill_brewer(
-    palette = "Set2",
-    name = "Ano"
-  ) +
-
-  labs(
-    x = "",
-    y = "",
-    title = "",
-    subtitle = ""
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    legend.position = "bottom",
-    panel.grid.major.y = element_blank(),
-    axis.text.y = element_text(face = "bold"),
-    axis.text.x = element_text(size = 11)
-  )
-
-ggplotly(g, tooltip = "text")
+cards <- serie |> filter(ano == ano_ref) |>
+  pmap(function(nome, unidade, polaridade, dif, li, ls, m1, m0, ...) {
+    cartao_resumo(nome, paste(sinal(dif), unidade),
+                  paste0("participantes ", f1(m1), " × controle ", f1(m0),
+                         "<br>IC 95%: ", sinal(li), " a ", sinal(ls),
+                         "<br><strong>", leitura(dif, li, ls, polaridade), "</strong>"),
+                  if (polaridade == "maior") "imp" else "cotas")
+  })
+do.call(linha_resumo, cards)
 ```
 
+::: {.fonte}
+Grupos em `r ano_ref`: `r num(sum(atual$grupo_teste == "Participantes (tratamento)"))` participantes e `r num(sum(atual$grupo_teste == "Não participantes (controle)"))` estudantes no controle. Evasão: menor é melhor; demais: maior é melhor.
+:::
 
-### Participação social e política
+### Evolução 2024–2026
 
+::: {.panel-tabset}
 
 ```{r}
-library(dplyr)
-library(ggplot2)
-library(plotly)
-
-# Preparar os dados
-coletivo_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  group_by(ano) %>%
-  summarise(
-    n = sum(coletivo_movimento == "Sim", na.rm = TRUE),
-    total = n(),
-    .groups = "drop"
-  ) %>%
-  mutate(
-    perc = round(100 * n / total, 1)
-  )
-
-# Gráfico
-g <- ggplot(
-  coletivo_prop,
-  aes(
-    x = ano,
-    y = perc,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
-    )
-  )
-) +
-
-  geom_col(
-    width = 0.6,
-    show.legend = FALSE
-  ) +
-
-  geom_text(
-    aes(label = paste0(perc, "%")),
-    vjust = -0.4,
-    size = 3.5
-  ) +
-
-  scale_y_continuous(
-    limits = c(0, max(coletivo_prop$perc) + 8),
-    labels = function(x) paste0(x, "%"),
-    expand = expansion(mult = c(0, 0.02))
-  ) +
-
-  scale_fill_brewer(palette = "Set2") +
-
-  labs(
-    x = "Ano",
-    y = "Percentual (%)",
-    title = "",
-    subtitle = ""
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    panel.grid.minor = element_blank(),
-    legend.position = "none",
-    axis.title.x = element_text(face = "bold"),
-    axis.title.y = element_text(face = "bold")
-  )
-
-ggplotly(g, tooltip = "text")
+#| results: asis
+for (i in seq_len(nrow(resultados))) {
+  r <- resultados[i, ]
+  cat("\n\n####", r$nome, "\n\n")
+  d <- serie |> filter(var == r$var) |>
+    select(ano, m1, m0) |>
+    pivot_longer(c(m1, m0), names_to = "g", values_to = "media") |>
+    mutate(grupo = if_else(g == "m1", "Participantes (tratamento)", "Não participantes (controle)"))
+  fig <- linhas_grupos(d, "ano", "media", "grupo", r$nome, y_formato = ",.1f", simulado = simulado,
+                       hover_fmt = ":,.2f")
+  emitir(fig)
+  dif <- serie |> filter(var == r$var)
+  cat("\n\n::: {.fonte}\nDiferença (participantes − controle): ",
+      paste0(dif$ano, ": ", sinal(dif$dif, 2), " ", r$unidade, " (IC 95% ", sinal(dif$li, 2), " a ",
+             sinal(dif$ls, 2), ")", collapse = "; "), "\n:::\n\n")
+}
 ```
 
+:::
 
-### Esporte
+### Subgrupos dos impactados pelo Proiniciar
 
+Para cada subgrupo do formulário de perfil, a diferença entre participantes e controle **dentro do subgrupo**, em `r ano_ref`. Subgrupos em que um dos grupos tem menos de 10 estudantes não aparecem no gráfico.
 
-"esporte",
+::: {.panel-tabset}
 
 ```{r}
-library(dplyr)
-library(ggplot2)
-library(plotly)
-
-# Preparar os dados
-esporte_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  count(ano, esporte) %>%
-  left_join(
-    perfil %>%
-      mutate(ano = substr(data_envio, 1, 4)) %>%
-      filter(ano %in% c("2024", "2025", "2026")) %>%
-      count(ano, name = "total"),
-    by = "ano"
-  ) %>%
-  mutate(
-    perc = round(100 * n / total, 1)
-  )
-
-# Definir ordem das categorias
-esporte_prop$esporte <- factor(
-  esporte_prop$esporte,
-  levels = c(
-    "Não pratica",
-    "Pratica regularmente", 
-    "Pratica esporadicamente"
-  )
-)
-
-# Gráfico
-g <- ggplot(
-  esporte_prop,
-  aes(
-    x = esporte,
-    y = perc,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Prática esportiva: ", esporte,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
-    )
-  )
-) +
-
-  geom_col(
-    position = position_dodge(width = 0.75),
-    width = 0.65
-  ) +
-
-  geom_text(
-    aes(label = paste0(perc, "%")),
-    position = position_dodge(width = 0.75),
-    vjust = -0.4,
-    size = 3
-  ) +
-
-  scale_y_continuous(
-    limits = c(0, max(esporte_prop$perc) + 8),
-    labels = function(x) paste0(x, "%"),
-    expand = expansion(mult = c(0, 0.02))
-  ) +
-
-  scale_fill_brewer(
-    palette = "Set2",
-    name = "Ano"
-  ) +
-
-  labs(
-    x = "",
-    y = "Percentual (%)",
-    title = "",
-    subtitle = ""
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    axis.text.x = element_text(face = "bold"),
-    axis.title.y = element_text(face = "bold")
-  )
-
-ggplotly(g, tooltip = "text")
+#| results: asis
+for (i in seq_len(nrow(resultados))) {
+  r <- resultados[i, ]
+  cat("\n\n####", r$nome, "\n\n")
+  d <- por_subgrupo(r$var, r$escala)
+  fig <- pontos_ic(filter(d, !is.na(dif)), "subgrupo", "dif", "li", "ls",
+                   paste0("Diferença participantes − controle (", r$unidade, ")"),
+                   simulado = simulado, cor = "#00b894")
+  fig$height <- 640
+  emitir(fig)
+}
 ```
 
+:::
 
+::: {.fonte}
+Pequenos números: diferenças não são publicadas quando um dos grupos tem menos de 10 estudantes e são sinalizadas entre 10 e 29. `r if (simulado) "Dados simulados." else ""`
+:::
 
-### Cultura
+### Como substituir pelos dados reais do impacto
 
-"atividade_cultural",
-
-```{r}
-library(dplyr)
-library(ggplot2)
-library(plotly)
-
-# Preparar os dados
-cult_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  count(ano, atividade_cultural) %>%
-  left_join(
-    perfil %>%
-      mutate(ano = substr(data_envio, 1, 4)) %>%
-      filter(ano %in% c("2024", "2025", "2026")) %>%
-      count(ano, name = "total"),
-    by = "ano"
-  ) %>%
-  mutate(
-    perc = round(100 * n / total, 1)
-  )
-
-# Definir ordem das categorias
-cult_prop$atividade_cultural <- factor(
-  cult_prop$atividade_cultural,
-  levels = c(
-    "Pratica esporadicamente", 
-    "Pratica regularmente", 
-    "Não pratica"
-  )
-)
-
-# Gráfico
-g <- ggplot(
-  cult_prop,
-  aes(
-    x = atividade_cultural,
-    y = perc,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Prática cultural: ", atividade_cultural,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
-    )
-  )
-) +
-
-  geom_col(
-    position = position_dodge(width = 0.75),
-    width = 0.65
-  ) +
-
-  geom_text(
-    aes(label = paste0(perc, "%")),
-    position = position_dodge(width = 0.75),
-    vjust = -0.4,
-    size = 3
-  ) +
-
-  scale_y_continuous(
-    limits = c(0, max(cult_prop$perc) + 8),
-    labels = function(x) paste0(x, "%"),
-    expand = expansion(mult = c(0, 0.02))
-  ) +
-
-  scale_fill_brewer(
-    palette = "Set2",
-    name = "Ano"
-  ) +
-
-  labs(
-    x = "",
-    y = "Percentual (%)",
-    title = "",
-    subtitle = ""
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    axis.text.x = element_text(face = "bold"),
-    axis.title.y = element_text(face = "bold")
-  )
-
-ggplotly(g, tooltip = "text")
-```
-
-
-### Religião
-
-"religiao_matriz_africana",
-
-```{r}
-library(dplyr)
-library(ggplot2)
-library(plotly)
-
-# Preparar os dados
-rel_prop <- perfil %>%
-  mutate(ano = substr(data_envio, 1, 4)) %>%
-  filter(ano %in% c("2024", "2025", "2026")) %>%
-  count(ano, religiao_matriz_africana) %>%
-  left_join(
-    perfil %>%
-      mutate(ano = substr(data_envio, 1, 4)) %>%
-      filter(ano %in% c("2024", "2025", "2026")) %>%
-      count(ano, name = "total"),
-    by = "ano"
-  ) %>%
-  mutate(
-    perc = round(100 * n / total, 1)
-  )
-
-# Definir ordem das categorias
-rel_prop$religiao_matriz_africana <- factor(
-  rel_prop$religiao_matriz_africana,
-  levels = c(
-    "Pratica esporadicamente", 
-    "Pratica regularmente", 
-    "Não pratica"
-  )
-)
-
-# Gráfico
-g <- ggplot(
-  rel_prop,
-  aes(
-    x = religiao_matriz_africana,
-    y = perc,
-    fill = ano,
-    text = paste0(
-      "Ano: ", ano,
-      "<br>Prática religião: ", religiao_matriz_africana,
-      "<br>Quantidade: ", n,
-      "<br>Proporção: ", perc, "%"
-    )
-  )
-) +
-
-  geom_col(
-    position = position_dodge(width = 0.75),
-    width = 0.65
-  ) +
-
-  geom_text(
-    aes(label = paste0(perc, "%")),
-    position = position_dodge(width = 0.75),
-    vjust = -0.4,
-    size = 3
-  ) +
-
-  scale_y_continuous(
-    limits = c(0, max(rel_prop$perc) + 8),
-    labels = function(x) paste0(x, "%"),
-    expand = expansion(mult = c(0, 0.02))
-  ) +
-
-  scale_fill_brewer(
-    palette = "Set2",
-    name = "Ano"
-  ) +
-
-  labs(
-    x = "",
-    y = "Percentual (%)",
-    title = "",
-    subtitle = ""
-  ) +
-
-  theme_minimal(base_size = 13) +
-
-  theme(
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    axis.text.x = element_text(face = "bold"),
-    axis.title.y = element_text(face = "bold")
-  )
-
-ggplotly(g, tooltip = "text")
-```
-
-
-### Pré-Vestibular
-
-"pre_vestibular", "tempo_pre_vestibular",
-
-### Composição familiar
-
-"filhos_dependentes", "mora_com",
-
-### Moradia
-
-"cep",
-
-### Mobilidade
-
-"transporte_pe_bicicleta", "transporte_veiculo", "transporte_carona", "transporte_taxi_app", "transporte_publico", "tp_trem", "tp_metro", "tp_brt", "tp_onibus", "tp_onibus_universitario", "usa_integracao", "qtd_integracoes",
-
-### Permanência no Campus
-
-"tempo_semana_campus", "turno_manha", "turno_tarde", "turno_noite",
-
-### Alimentação
-
-"ru_cafe", "ru_almoco", "ru_jantar", "auxilio_alimentacao", "traz_alimento", "alimentacao_outros",
-
-O formulário de coleta de dados foi aplicado e as respostas encontram-se disponíveis.
-
-Próxima etapa: Desenvolver uma apresentação automatizada dos resultados.
+1. **Base de estudantes** (`dados/estudantes/estudantes.csv`): uma linha por estudante e ano, com curso, cotista, vulnerável (DEPACESSO/PR4), participação no Proiniciar (COOIACA) e as variáveis do formulário de perfil usadas nos subgrupos. Colunas na página [Metodologia](metodologia.qmd).
+2. **Resultados acadêmicos** (`dados/impacto/resultados.csv`): `matricula`, `ano`, `integralizacao` (%), `evadiu` (0/1), `cr` (0 a 10).
+3. **Participação em projetos**: vem da lista de bolsistas da [Dimensão 3 – IPA](ipa.qmd) (`dados/ipa/bolsistas.csv`).

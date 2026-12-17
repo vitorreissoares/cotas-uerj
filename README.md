@@ -10,7 +10,7 @@ Site publicado pelo GitHub Pages a partir da pasta `docs/`.
 |---|---|
 | `index.qmd` | Página inicial, com as 8 dimensões do Manual de Indicadores – Proiniciar |
 | `ingresso.qmd`, `conc.qmd`, `evas.qmd` | D1 – Ingresso, conclusão e evasão, com explorador por centro, unidade e curso |
-| `perfil.qmd`, `impacto.qmd` | D2 – Perfil dos inscritos e impacto do Proiniciar |
+| `perfil.qmd`, `R/perfil.R` | D2 – Aba Proiniciar: perfil dos inscritos (formulário de perfil) e teste de impacto |
 | `ipa.qmd`, `inte.qmd`, `cr.qmd`, `geo.qmd` | Menu "Em construção": D3 a D6 – IPA, integralização, CR e localização/deslocamento |
 | `cap.qmd`, `pos.qmd` | Menu "Em exploração": D7 e D8 – CAp e pós-graduação (propostas, ainda sem ficha) |
 | `metodologia.qmd` | Fontes e cálculo dos indicadores |

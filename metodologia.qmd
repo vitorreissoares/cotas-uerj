@@ -118,6 +118,7 @@ Cada página lê primeiro o arquivo de dados reais; se ele não existir, usa a s
 | Dimensão | Arquivo de dados reais | Fonte prevista |
 |---|---|---|
 | Base comum (D2, D3) | `dados/estudantes/estudantes.csv` | SAG + COOGBA + COOIACA + DEPACESSO + formulário de perfil |
+| D2 – Perfil dos inscritos (dados oficiais) | `dados/perfil.csv` | Formulário de perfil (COOIACA) |
 | D2 – Impacto do Proiniciar | `dados/impacto/resultados.csv` | SAG + DEP |
 | D3 – IPA | `dados/ipa/bolsistas.csv` | Cetreina + DCARH |
 | D4 – Integralização | `dados/integralizacao/concluintes.csv` e `previsoes_dep.csv` | DEP + COOGBA |

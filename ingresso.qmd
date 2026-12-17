@@ -77,16 +77,41 @@ plot_ly(ing_modalidade, x = ~ano, y = ~n, color = ~modalidade,
 
 ## Explorar por centro, unidade e curso
 
-Escolha um centro setorial, uma unidade acadêmica ou um curso para ver os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas** ingressantes.
+Em cada bloco abaixo, escolha um centro setorial, uma unidade acadêmica ou um curso para ver os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas** ingressantes.
+
+### Centro setorial
 
 ```{r}
-explorador(trajetoria, "ingressantes", "exp-ingresso",
+explorador(trajetoria, "ingressantes", "exp-ingresso-centro",
            ano_ref = ano_max,
            texto_ref = paste0("comparando ", ano_max, " com anos anteriores"),
            rotulo_y = "Ingressantes",
-           rotulo_resumo = "cotistas ingressantes")
+           rotulo_resumo = "cotistas ingressantes",
+           nivel = "centro")
+```
+
+### Unidade acadêmica
+
+```{r}
+explorador(trajetoria, "ingressantes", "exp-ingresso-unidade",
+           ano_ref = ano_max,
+           texto_ref = paste0("comparando ", ano_max, " com anos anteriores"),
+           rotulo_y = "Ingressantes",
+           rotulo_resumo = "cotistas ingressantes",
+           nivel = "unidade")
+```
+
+### Curso
+
+```{r}
+explorador(trajetoria, "ingressantes", "exp-ingresso-curso",
+           ano_ref = ano_max,
+           texto_ref = paste0("comparando ", ano_max, " com anos anteriores"),
+           rotulo_y = "Ingressantes",
+           rotulo_resumo = "cotistas ingressantes",
+           nivel = "curso")
 ```
 
 ::: {.fonte}
-"Total de cotistas" (linha tracejada) soma todas as modalidades de cota. Clique nos itens da legenda para mostrar ou esconder linhas. `r fonte_sag("EA00122")`
+"Total de cotistas" (linha laranja) soma todas as modalidades de cota. Clique nos itens da legenda para mostrar ou esconder linhas. `r fonte_sag("EA00122")`
 :::

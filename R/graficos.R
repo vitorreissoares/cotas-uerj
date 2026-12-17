@@ -108,7 +108,11 @@ nomes_centros <- c(
 
 explorador <- function(trajetoria, coluna, id, ano_ref, texto_ref,
                        rotulo_y, rotulo_resumo, andamento_inicio = NA,
-                       inicial = list(nivel = "centro", entidade = "CCS")) {
+                       nivel = c("centro", "unidade", "curso"), inicial = NULL) {
+  nivel <- match.arg(nivel)
+  padrao <- c(centro = "CCS", unidade = "DIR", curso = "Direito (DIR)")
+  if (is.null(inicial)) inicial <- unname(padrao[nivel])
+  inicial <- list(nivel = nivel, entidade = inicial)
   anos <- sort(unique(trajetoria$ano))
   modalidades <- c("Ampla concorrência", ordem_cotas)
 
@@ -134,14 +138,14 @@ explorador <- function(trajetoria, coluna, id, ano_ref, texto_ref,
     andamento_inicio = andamento_inicio,
     modalidades = modalidades,
     cores = as.list(c("Ampla concorrência" = cor_ampla, "Total de cotistas" = cor_cotas, cores_cotas)),
-    niveis = list(centro = "Centro setorial", unidade = "Unidade acadêmica", curso = "Curso (unidade)"),
+    niveis = list(centro = "Centro setorial", unidade = "Unidade acadêmica",
+                  curso = "Curso (unidade)")[nivel],
     rotulos = list(centro = as.list(nomes_centros),
                    unidade = setNames(as.list(sort(unique(trajetoria$unidade))), sort(unique(trajetoria$unidade))),
-                   curso = setNames(as.list(cursos), cursos)),
+                   curso = setNames(as.list(cursos), cursos))[nivel],
     inicial = inicial,
-    dados = list(centro = serie_nivel("centro"),
-                 unidade = serie_nivel("unidade"),
-                 curso = serie_nivel("curso_unidade"))
+    dados = setNames(list(serie_nivel(c(centro = "centro", unidade = "unidade",
+                                        curso = "curso_unidade")[[nivel]])), nivel)
   )
 
   div(

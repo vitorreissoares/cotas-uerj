@@ -30,7 +30,6 @@ h3 { margin-top: 1.6rem; font-weight: 600; }
 .resumo-quadro { border: 1px solid var(--borda); border-radius: 8px; padding: .7rem .85rem; border-top: 4px solid #c9c9c9; }
 .resumo-quadro.sobe { border-top-color: var(--azul-uerj); }
 .resumo-quadro.desce { border-top-color: var(--cotas); }
-.resumo-quadro.indisponivel { background: #f7f7f7; }
 .resumo-titulo { font-size: .78rem; color: var(--texto-2); text-transform: uppercase; letter-spacing: .03em; }
 .resumo-valor { font-size: 1.6rem; font-weight: 700; line-height: 1.25; margin-top: .2rem; }
 .resumo-valor .seta { font-size: 1rem; vertical-align: middle; }

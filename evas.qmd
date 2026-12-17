@@ -42,18 +42,47 @@ Taxa de evasão = evadidos ÷ ingressantes da mesma turma. Nas turmas em andamen
 
 ## Explorar por centro, unidade e curso
 
-Escolha um centro setorial, uma unidade acadêmica ou um curso para ver os evadidos de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas evadidos**.
+Em cada bloco abaixo, escolha um centro setorial, uma unidade acadêmica ou um curso para ver os evadidos de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas evadidos**.
+
+### Centro setorial
 
 ```{r}
-explorador(trajetoria, "evadidos", "exp-evasao",
+explorador(trajetoria, "evadidos", "exp-evasao-centro",
            ano_ref = consolidada,
            texto_ref = paste0("turma de ingresso de ", consolidada,
                               " (a mais recente já consolidada) comparada às anteriores"),
            rotulo_y = "Evadidos",
            rotulo_resumo = "cotistas evadidos",
-           andamento_inicio = consolidada + 1)
+           andamento_inicio = consolidada + 1,
+           nivel = "centro")
+```
+
+### Unidade acadêmica
+
+```{r}
+explorador(trajetoria, "evadidos", "exp-evasao-unidade",
+           ano_ref = consolidada,
+           texto_ref = paste0("turma de ingresso de ", consolidada,
+                              " (a mais recente já consolidada) comparada às anteriores"),
+           rotulo_y = "Evadidos",
+           rotulo_resumo = "cotistas evadidos",
+           andamento_inicio = consolidada + 1,
+           nivel = "unidade")
+```
+
+### Curso
+
+```{r}
+explorador(trajetoria, "evadidos", "exp-evasao-curso",
+           ano_ref = consolidada,
+           texto_ref = paste0("turma de ingresso de ", consolidada,
+                              " (a mais recente já consolidada) comparada às anteriores"),
+           rotulo_y = "Evadidos",
+           rotulo_resumo = "cotistas evadidos",
+           andamento_inicio = consolidada + 1,
+           nivel = "curso")
 ```
 
 ::: {.fonte}
-Os quadrinhos usam como referência a turma de `r consolidada`, porque nas turmas seguintes muitos estudantes ainda não tiveram o desfecho registrado, e a comparação ficaria artificialmente baixa. "Total de cotistas" (linha tracejada) soma todas as modalidades de cota. `r fonte_sag("EA00124")`
+Os quadrinhos usam como referência a turma de `r consolidada`, porque nas turmas seguintes muitos estudantes ainda não tiveram o desfecho registrado, e a comparação ficaria artificialmente baixa. "Total de cotistas" (linha laranja) soma todas as modalidades de cota. `r fonte_sag("EA00124")`
 :::

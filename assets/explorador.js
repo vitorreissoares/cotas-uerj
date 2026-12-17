@@ -74,7 +74,7 @@
     if (dados["Ampla concorrência"]) {
       linha("Ampla concorrência", dados["Ampla concorrência"], cfg.cores["Ampla concorrência"], 3);
     }
-    linha("Total de cotistas", totalCotas, cfg.cores["Total de cotistas"], 3, true);
+    linha("Total de cotistas", totalCotas, cfg.cores["Total de cotistas"], 3);
     cotas.forEach(function (m) {
       if (dados[m].some(function (x) { return x > 0; })) linha(m, dados[m], cfg.cores[m], 2);
     });
@@ -110,8 +110,6 @@
     // ---- Quadrinhos de resumo ----------------------------------
     var ref = cfg.ano_ref;
     var html = "";
-    html += quadro("Semestre anterior", "—",
-      "Indisponível: os relatórios do SAG trazem apenas o ano, sem o semestre.", "indisponivel");
     html += variacao(cfg, totalCotas, ref - 1, "Ano anterior");
     html += variacao(cfg, totalCotas, ref - 4, "Últimos 4 anos");
     html += variacao(cfg, totalCotas, ref - 10, "Últimos 10 anos");
@@ -140,6 +138,8 @@
     var selNivel = box.querySelector(".exp-nivel");
     Object.keys(cfg.niveis).forEach(function (k) { selNivel.appendChild(opcao(k, cfg.niveis[k])); });
     selNivel.value = cfg.inicial.nivel;
+    // Com um único nível, o campo "Ver por" é desnecessário
+    if (Object.keys(cfg.niveis).length === 1) selNivel.closest(".exp-campo").style.display = "none";
     preencherEntidades(box, cfg, cfg.inicial.entidade);
     selNivel.addEventListener("change", function () { preencherEntidades(box, cfg); desenhar(box, cfg); });
     box.querySelector(".exp-entidade").addEventListener("change", function () { desenhar(box, cfg); });

@@ -77,7 +77,7 @@ plot_ly(ing_modalidade, x = ~ano, y = ~n, color = ~modalidade,
 
 ## Explorar por centro, unidade e curso
 
-Em cada bloco abaixo, escolha um centro setorial, uma unidade acadêmica ou um curso para ver os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas** ingressantes.
+Em cada bloco abaixo, escolha um centro setorial, uma unidade acadêmica ou um curso para ver os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico comparam o ano de referência com o ano anterior e com a **média anual** dos últimos 4 anos, dos últimos 10 anos e de toda a série, considerando o número de **cotistas** ingressantes.
 
 ### Centro setorial
 

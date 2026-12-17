@@ -29,17 +29,25 @@
       '<div class="resumo-detalhe">' + detalhe + "</div></div>";
   }
 
-  function variacao(cfg, serie, anoBase, titulo) {
+  var fmtMedia = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+
+  // Compara o ano de referência com o ano `anoIni` (quando anoIni = anoFim)
+  // ou com a MÉDIA anual do período anoIni–anoFim.
+  function variacao(cfg, serie, anoIni, anoFim, titulo) {
     var iRef = cfg.anos.indexOf(cfg.ano_ref);
-    var iBase = cfg.anos.indexOf(anoBase);
-    if (iBase < 0) {
-      return quadro(titulo, "—", "Sem dados para " + anoBase + ".", "neutro");
+    var iIni = cfg.anos.indexOf(anoIni), iFim = cfg.anos.indexOf(anoFim);
+    if (iIni < 0 || iFim < 0) {
+      return quadro(titulo, "—", "Sem dados para o período.", "neutro");
     }
-    var ref = serie[iRef], base = serie[iBase];
-    var detalhe = fmtInt.format(base) + " em " + anoBase + " → " +
-      fmtInt.format(ref) + " em " + cfg.ano_ref;
+    var periodo = serie.slice(iIni, iFim + 1);
+    var base = periodo.reduce(function (a, b) { return a + b; }, 0) / periodo.length;
+    var ref = serie[iRef];
+    var textoBase = anoIni === anoFim
+      ? fmtInt.format(base) + " em " + anoIni
+      : "média de " + fmtMedia.format(base) + " por ano em " + anoIni + "–" + anoFim;
+    var detalhe = textoBase + " → " + fmtInt.format(ref) + " em " + cfg.ano_ref;
     if (base === 0) {
-      return quadro(titulo, "—", detalhe + "<br>Sem base para comparar (zero em " + anoBase + ").", "neutro");
+      return quadro(titulo, "—", detalhe + "<br>Sem base para comparar (zero no período).", "neutro");
     }
     var v = (ref - base) / base;
     var seta, classe, palavra;
@@ -110,10 +118,10 @@
     // ---- Quadrinhos de resumo ----------------------------------
     var ref = cfg.ano_ref;
     var html = "";
-    html += variacao(cfg, totalCotas, ref - 1, "Ano anterior");
-    html += variacao(cfg, totalCotas, ref - 4, "Últimos 4 anos");
-    html += variacao(cfg, totalCotas, ref - 10, "Últimos 10 anos");
-    html += variacao(cfg, totalCotas, anos[0], "Série completa");
+    html += variacao(cfg, totalCotas, ref - 1, ref - 1, "Ano anterior");
+    html += variacao(cfg, totalCotas, ref - 4, ref - 1, "Últimos 4 anos (média)");
+    html += variacao(cfg, totalCotas, ref - 10, ref - 1, "Últimos 10 anos (média)");
+    html += variacao(cfg, totalCotas, anos[0], ref - 1, "Série completa (média)");
     box.querySelector(".exp-resumo").innerHTML = html;
     box.querySelector(".exp-resumo-titulo").innerHTML =
       "Resumo — <strong>" + cfg.rotulo_resumo + "</strong> em <strong>" +

@@ -1,0 +1,93 @@
+---
+title: "Acompanhamento CAP"
+subtitle: "Dimensão 7 · Reprovação de estudantes cotistas e em vulnerabilidade no Colégio de Aplicação (CAp-UERJ)"
+---
+
+```{r}
+#| include: false
+source("R/bases.R")
+b_cap <- obter_dados("dados/cap/reprovacao.csv", simular_cap)
+simulado <- b_cap$simulado
+cap <- b_cap$dados
+
+# Estudante reprovado no ano = reprovado em ao menos uma disciplina
+por_estudante <- cap |> group_by(ano, estudante, grupo, segmento) |>
+  summarise(reprovado = max(reprovado), .groups = "drop")
+taxa <- por_estudante |> group_by(ano, grupo) |>
+  summarise(n = n(), taxa = mean(reprovado), .groups = "drop")
+dif <- taxa |> select(ano, grupo, taxa) |> pivot_wider(names_from = grupo, values_from = taxa) |>
+  mutate(dif = (Demais - `Cotistas ou vulneráveis`) * 100)
+ano_ref <- max(cap$ano)
+t_ref <- filter(taxa, ano == ano_ref); d_ref <- filter(dif, ano == ano_ref)
+f1 <- function(x) format(round(x, 1), nsmall = 1, decimal.mark = ",")
+```
+
+::: {.callout-note appearance="simple"}
+## Dimensão sem ficha
+O manual ainda não tem ficha para esta dimensão. Os indicadores abaixo são as **propostas** da seção 9.1, que dependem de dados de reprovação a solicitar ao setor responsável no CAp. A página já calcula as propostas para que a metodologia possa ser discutida.
+:::
+
+```{r}
+aviso_simulado(simulado, "dados/cap/reprovacao.csv", "Setor responsável no CAp-UERJ",
+               "Estudantes, disciplinas e reprovações foram sorteados.")
+```
+
+```{r}
+linha_resumo(
+  cartao_resumo(paste("Reprovação – cotistas ou vulneráveis –", ano_ref),
+                paste0(f1(100 * t_ref$taxa[t_ref$grupo == "Cotistas ou vulneráveis"]), "%"),
+                paste(num(t_ref$n[t_ref$grupo == "Cotistas ou vulneráveis"]), "estudantes"), "cotas"),
+  cartao_resumo(paste("Reprovação – demais –", ano_ref),
+                paste0(f1(100 * t_ref$taxa[t_ref$grupo == "Demais"]), "%"),
+                paste(num(t_ref$n[t_ref$grupo == "Demais"]), "estudantes"), "ampla"),
+  cartao_resumo("Diferença de reprovação", paste(f1(d_ref$dif), "p.p."),
+                "demais − cotistas ou vulneráveis", "neutro")
+)
+```
+
+## Indicadores propostos
+
+| Indicador candidato | Memória de cálculo proposta | Recortes |
+|---|---|---|
+| Taxa de reprovação de cotistas e vulneráveis | (Estudantes cotistas ou vulneráveis reprovados no ano / Total de estudantes cotistas ou vulneráveis matriculados) × 100 | Ano e disciplina |
+| Diferença de reprovação | Taxa de reprovação dos demais estudantes − Taxa de reprovação de cotistas e vulneráveis, em p.p. | Ano |
+| Reprovação por disciplina | Percentual de reprovações de cotistas e vulneráveis por disciplina, para identificar onde se concentram | Ano |
+
+## Taxa de reprovação por ano
+
+```{r}
+linhas_grupos(taxa, "ano", "taxa", "grupo", "% de estudantes reprovados em ao menos uma disciplina",
+              y_formato = ".0%", simulado = simulado, hover_fmt = ":.1%")
+```
+
+::: {.fonte}
+Diferença de reprovação (demais − cotistas ou vulneráveis): `r paste0(dif$ano, ": ", f1(dif$dif), " p.p.", collapse = "; ")`. Valores negativos indicam reprovação maior entre cotistas e vulneráveis.
+:::
+
+## Reprovação por disciplina
+
+Onde se concentram as reprovações de cotistas e vulneráveis em `r ano_ref`: percentual das reprovações do grupo que ocorreram em cada disciplina.
+
+```{r}
+pd <- cap |> filter(ano == ano_ref, grupo == "Cotistas ou vulneráveis", reprovado == 1) |>
+  count(disciplina) |> mutate(pct = n / sum(n), texto = paste0(f1(100 * pct), "%"))
+barras_h(pd, "disciplina", "pct", "% das reprovações de cotistas e vulneráveis", simulado,
+         formato = ":.1%", cor = "#f47230", texto = "texto") |>
+  layout(xaxis = list(tickformat = ".0%"))
+```
+
+## Por disciplina e segmento
+
+```{r}
+tab <- cap |> filter(ano == ano_ref) |>
+  group_by(segmento, disciplina, grupo) |> summarise(taxa = mean(reprovado), .groups = "drop") |>
+  pivot_wider(names_from = grupo, values_from = taxa) |>
+  mutate(dif = (Demais - `Cotistas ou vulneráveis`) * 100, across(c(segmento, disciplina), factor)) |>
+  select(segmento, disciplina, `Cotistas ou vulneráveis`, Demais, dif)
+tabela(tab, c("Segmento", "Disciplina", "Reprovação cotistas ou vulneráveis", "Reprovação demais",
+              "Diferença (p.p.)"), pct = 3:4, dec1 = 5)
+```
+
+## Como substituir pelos dados reais
+
+Salve em `dados/cap/reprovacao.csv` uma linha por estudante, disciplina e ano com: `ano`, `estudante` (identificador), `grupo` ("Cotistas ou vulneráveis" ou "Demais"), `segmento`, `disciplina` e `reprovado` (0/1).

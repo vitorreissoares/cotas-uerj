@@ -13,30 +13,38 @@ website:
   navbar:
     background: "#0e3d7e"
     left:
-      - href: index.qmd
-        text: Início
       - href: ingresso.qmd
         text: Ingresso
       - href: conc.qmd
         text: Conclusão
       - href: evas.qmd
         text: Evasão
-      - href: perfil.qmd
-        text: Perfil
-      - href: geo.qmd
-        text: Localização
+      - text: Proiniciar
+        menu:
+          - href: perfil.qmd
+            text: Perfil dos inscritos
+          - href: impacto.qmd
+            text: Impacto do Proiniciar (D2)
+      - text: Indicadores
+        menu:
+          - href: ipa.qmd
+            text: IPA – Participação em projetos (D3)
+          - href: inte.qmd
+            text: Integralização (D4)
+          - href: cr.qmd
+            text: Coeficiente de Rendimento (D5)
+          - href: geo.qmd
+            text: Localização e deslocamento (D6)
       - text: Em construção
         menu:
-          - href: cr.qmd
-            text: Coeficiente de Rendimento (CR)
-          - href: inte.qmd
-            text: Integralização
-          - href: ipa.qmd
-            text: Índice de Participação Acadêmica (IPA)
+          - href: cap.qmd
+            text: Acompanhamento CAP (D7)
+          - href: pos.qmd
+            text: Pós-graduação (D8)
       - href: metodologia.qmd
         text: Metodologia
   page-footer:
-    left: "Dados: Sistema Acadêmico de Graduação (SAG/UERJ)."
+    left: "DEPAFIRMA · PR4 · UERJ. Dados: SAG/UERJ e setores parceiros; páginas sinalizadas usam dados simulados."
     right: "Feito com [Quarto](https://quarto.org) e R."
 
 format:

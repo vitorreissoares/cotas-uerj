@@ -129,10 +129,6 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Início</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./ingresso.html"> 
 <span class="menu-text">Ingresso</span></a>
   </li>  
@@ -144,30 +140,56 @@ window.Quarto = {
     <a class="nav-link" href="./evas.html"> 
 <span class="menu-text">Evasão</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./perfil.html"> 
-<span class="menu-text">Perfil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proiniciar" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proiniciar</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proiniciar">    
+        <li>
+    <a class="dropdown-item" href="./perfil.html">
+ <span class="dropdown-text">Perfil dos inscritos</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./geo.html"> 
-<span class="menu-text">Localização</span></a>
+        <li>
+    <a class="dropdown-item" href="./impacto.html">
+ <span class="dropdown-text">Impacto do Proiniciar (D2)</span></a>
   </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-indicadores" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Indicadores</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-indicadores">    
+        <li>
+    <a class="dropdown-item" href="./ipa.html">
+ <span class="dropdown-text">IPA – Participação em projetos (D3)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./inte.html">
+ <span class="dropdown-text">Integralização (D4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./cr.html">
+ <span class="dropdown-text">Coeficiente de Rendimento (D5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./geo.html">
+ <span class="dropdown-text">Localização e deslocamento (D6)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-em-construção" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Em construção</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-em-construção">    
         <li>
-    <a class="dropdown-item" href="./cr.html">
- <span class="dropdown-text">Coeficiente de Rendimento (CR)</span></a>
+    <a class="dropdown-item" href="./cap.html">
+ <span class="dropdown-text">Acompanhamento CAP (D7)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./inte.html">
- <span class="dropdown-text">Integralização</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ipa.html">
- <span class="dropdown-text">Índice de Participação Acadêmica (IPA)</span></a>
+    <a class="dropdown-item" href="./pos.html">
+ <span class="dropdown-text">Pós-graduação (D8)</span></a>
   </li>  
     </ul>
   </li>
@@ -197,6 +219,9 @@ window.Quarto = {
   <li><a href="#outras-correções" id="toc-outras-correções" class="nav-link" data-scroll-target="#outras-correções">Outras correções</a></li>
   <li><a href="#diferença-em-relação-ao-arquivo-ingressantes_uerj.csv" id="toc-diferença-em-relação-ao-arquivo-ingressantes_uerj.csv" class="nav-link" data-scroll-target="#diferença-em-relação-ao-arquivo-ingressantes_uerj.csv">Diferença em relação ao arquivo <code>ingressantes_uerj.csv</code></a></li>
   <li><a href="#código" id="toc-código" class="nav-link" data-scroll-target="#código">Código</a></li>
+  <li><a href="#fichas-da-dimensão-1-série-histórica" id="toc-fichas-da-dimensão-1-série-histórica" class="nav-link" data-scroll-target="#fichas-da-dimensão-1-série-histórica">Fichas da Dimensão 1 – Série histórica</a></li>
+  <li><a href="#convenções-gerais-das-fichas" id="toc-convenções-gerais-das-fichas" class="nav-link" data-scroll-target="#convenções-gerais-das-fichas">Convenções gerais das fichas</a></li>
+  <li><a href="#dados-simulados" id="toc-dados-simulados" class="nav-link" data-scroll-target="#dados-simulados">Dados simulados</a></li>
   </ul>
 </nav>
     </div>
@@ -263,8 +288,8 @@ window.Quarto = {
 <p>Essa leitura é confirmada pelos próprios dados: nenhuma diferença é negativa em nenhum curso e, nas turmas antigas, <strong>ingressantes = concluintes + evadidos</strong> com diferença de no máximo 5 estudantes.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-ead8976691c08df38f28" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-ead8976691c08df38f28">{"x":{"filter":"none","vertical":false,"data":[[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],[5713,5554,5479,5370,5024,5338,5237,5195,5348,5473,5526,5670,5820,5758,4293,4383,5442,5643,5225,5187,5498,5440,5204,5156],[3027,2953,3004,2733,2476,2693,2545,2497,2821,2575,2807,2628,2507,2022,1491,1684,1788,1379,556,125,11,1,2,0],[2685,2601,2473,2633,2543,2637,2681,2670,2477,2832,2591,2833,2968,3263,2173,1706,2108,1947,1541,1256,1186,930,352,140],[1,0,2,4,5,8,11,28,50,66,128,209,345,473,629,993,1546,2317,3128,3806,4301,4509,4850,5016]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Ano de ingresso<\/th>\n      <th>Ingressantes<\/th>\n      <th>Concluintes<\/th>\n      <th>Evadidos<\/th>\n      <th>Sem desfecho<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":30,"ordering":false,"columnDefs":[{"targets":1,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":2,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":3,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"className":"dt-right","targets":[0,1,2,3,4]},{"name":"Ano de ingresso","targets":0},{"name":"Ingressantes","targets":1},{"name":"Concluintes","targets":2},{"name":"Evadidos","targets":3},{"name":"Sem desfecho","targets":4}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,25,30,50,100]}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render"],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-07aac8958297402a8511" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-07aac8958297402a8511">{"x":{"filter":"none","vertical":false,"data":[[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],[5713,5554,5479,5370,5024,5338,5237,5195,5348,5473,5526,5670,5820,5758,4293,4383,5442,5643,5225,5187,5498,5440,5204,5156],[3027,2953,3004,2733,2476,2693,2545,2497,2821,2575,2807,2628,2507,2022,1491,1684,1788,1379,556,125,11,1,2,0],[2685,2601,2473,2633,2543,2637,2681,2670,2477,2832,2591,2833,2968,3263,2173,1706,2108,1947,1541,1256,1186,930,352,140],[1,0,2,4,5,8,11,28,50,66,128,209,345,473,629,993,1546,2317,3128,3806,4301,4509,4850,5016]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Ano de ingresso<\/th>\n      <th>Ingressantes<\/th>\n      <th>Concluintes<\/th>\n      <th>Evadidos<\/th>\n      <th>Sem desfecho<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":30,"ordering":false,"columnDefs":[{"targets":1,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":2,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":3,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"className":"dt-right","targets":[0,1,2,3,4]},{"name":"Ano de ingresso","targets":0},{"name":"Ingressantes","targets":1},{"name":"Concluintes","targets":2},{"name":"Evadidos","targets":3},{"name":"Sem desfecho","targets":4}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,25,30,50,100]}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render"],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -293,6 +318,343 @@ window.Quarto = {
 <section id="código" class="level2">
 <h2 class="anchored" data-anchor-id="código">Código</h2>
 <p>O tratamento dos dados está em <code>R/dados.R</code> e os gráficos em <code>R/graficos.R</code>.</p>
+</section>
+<section id="fichas-da-dimensão-1-série-histórica" class="level2">
+<h2 class="anchored" data-anchor-id="fichas-da-dimensão-1-série-histórica">Fichas da Dimensão 1 – Série histórica</h2>
+<p>As abas Ingresso, Conclusão e Evasão calculam os indicadores abaixo, do Manual de Indicadores – Proiniciar.</p>
+<div class="cell">
+<div class="cell-output-display">
+<details class="ficha">
+<summary>3.1 Taxa de Ingresso de Estudantes Cotistas</summary>
+
+<table class="table table-sm ficha-tabela caption-top table-striped small">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Objetivo</th>
+<td>Monitorar a participação de estudantes ingressantes por cotas</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tipo</th>
+<td>Resultado</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Meta(s)</th>
+<td>Ampliar em <strong>[A DEFINIR]</strong> a taxa de ingresso</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">O que mede</th>
+<td>% de ingressantes por cotas em relação ao total de ingressantes</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Periodicidade</th>
+<td>Anual</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Linha de base</th>
+<td>2024–2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Polaridade</th>
+<td>Maior é melhor</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ações vinculadas</th>
+<td>Políticas de acesso e permanência</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Agenda transversal</th>
+<td>Equidade e Inclusão</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Série histórica</th>
+<td>2003–2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Memória de cálculo</th>
+<td>(Ingressantes cotistas / Total de ingressantes) × 100</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fonte de dados</th>
+<td>SAG – Relatório EA00122</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unidade de medida</th>
+<td>Percentual</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Responsável</th>
+<td>COOGBA</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Método de coleta</th>
+<td>Extração dos sistemas institucionais</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Observações</th>
+<td>Análise por modalidade de cota, centro setorial, unidade e curso</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+<details class="ficha">
+<summary>3.2 Taxa de Conclusão de Estudantes Cotistas</summary>
+
+<table class="table table-sm ficha-tabela caption-top table-striped small">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Objetivo</th>
+<td>Monitorar o êxito acadêmico dos estudantes cotistas</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tipo</th>
+<td>Resultado</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Meta(s)</th>
+<td>Ampliar em <strong>[A DEFINIR]</strong> a taxa de conclusão</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">O que mede</th>
+<td>% de cotistas que concluíram o curso</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Periodicidade</th>
+<td>Anual</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Linha de base</th>
+<td>2024–2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Polaridade</th>
+<td>Maior é melhor</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ações vinculadas</th>
+<td>Políticas de permanência</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Agenda transversal</th>
+<td>Equidade e Inclusão</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Série histórica</th>
+<td>2003–2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Memória de cálculo</th>
+<td>(Concluintes cotistas / Ingressantes da coorte) × 100</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fonte de dados</th>
+<td>SAG – Relatório EA00125</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unidade de medida</th>
+<td>Percentual</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Responsável</th>
+<td>COOGBA</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Método de coleta</th>
+<td>Extração dos sistemas institucionais</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Observações</th>
+<td>Análise por modalidade de cota, centro setorial, unidade e curso</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+<details class="ficha">
+<summary>3.3 Taxa de Evasão de Estudantes Cotistas</summary>
+
+<table class="table table-sm ficha-tabela caption-top table-striped small">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Objetivo</th>
+<td>Monitorar a evasão entre estudantes cotistas</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tipo</th>
+<td>Resultado</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Meta(s)</th>
+<td>Reduzir em <strong>[A DEFINIR]</strong> a taxa de evasão</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">O que mede</th>
+<td>% de cotistas evadidos</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Periodicidade</th>
+<td>Semestral</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Linha de base</th>
+<td>2024–2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Polaridade</th>
+<td>Menor é melhor</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ações vinculadas</th>
+<td>Acompanhamento da permanência</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Agenda transversal</th>
+<td>Equidade e Inclusão</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Série histórica</th>
+<td>2003–2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Memória de cálculo</th>
+<td>(Evadidos cotistas / Total de cotistas matriculados) × 100</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fonte de dados</th>
+<td>SAG – Relatório EA00124</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unidade de medida</th>
+<td>Percentual</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Responsável</th>
+<td>COOGBA</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Método de coleta</th>
+<td>Extração dos sistemas institucionais</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Observações</th>
+<td>Análise por modalidade de cota, centro setorial, unidade e curso</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+</div>
+</div>
+</section>
+<section id="convenções-gerais-das-fichas" class="level2">
+<h2 class="anchored" data-anchor-id="convenções-gerais-das-fichas">Convenções gerais das fichas</h2>
+<p><strong>Grupos de análise</strong> (não são mutuamente exclusivos: um estudante pode ser cotista, vulnerável e impactado ao mesmo tempo):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupo</th>
+<th>Definição operacional</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cotistas</td>
+<td>Ingressantes por reserva de vagas, em qualquer modalidade de cota registrada no SAG</td>
+<td>SAG e COOGBA</td>
+</tr>
+<tr class="even">
+<td>Não cotistas</td>
+<td>Ingressantes por ampla concorrência</td>
+<td>SAG e PR1</td>
+</tr>
+<tr class="odd">
+<td>Impactados pelo Proiniciar</td>
+<td>Registro de participação em ao menos uma atividade do Proiniciar no período</td>
+<td>COOIACA</td>
+</tr>
+<tr class="even">
+<td>Vulneráveis socioeconômicos</td>
+<td>Vulnerabilidade verificada pelo DEPACESSO/PR4</td>
+<td>DEPACESSO</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pequenos números e proteção de dados:</strong></p>
+<ul>
+<li>Recortes com <strong>n &lt; 10</strong> estudantes não são publicados (o valor deve ser lido no nível superior: curso → unidade → centro).</li>
+<li>Recortes com <strong>10 ≤ n &lt; 30</strong> são publicados com a sinalização “baixa quantidade”.</li>
+<li>Raça/cor, deficiência, identidade de gênero e condição socioeconômica são dados pessoais sensíveis (LGPD, Lei 13.709/2018). As análises usam a matrícula, e o arquivo de correspondência fica restrito ao responsável pela rotina.</li>
+</ul>
+<p><strong>Metas:</strong> os percentuais das metas ainda serão definidos pela Diretoria. Quando forem, basta preenchê-los em <code>R/parametros.R</code>.</p>
+</section>
+<section id="dados-simulados" class="level2">
+<h2 class="anchored" data-anchor-id="dados-simulados">Dados simulados</h2>
+<p>As dimensões 2 a 8 ainda não têm dados oficiais. Para que a metodologia já funcione, o painel gera <strong>dados simulados</strong> (<code>R/simulacao.R</code>), sempre sinalizados com o selo vermelho “DADOS SIMULADOS” no topo da seção e com marca d’água nos gráficos.</p>
+<p>A simulação parte da estrutura real do SAG (centros, unidades, cursos e número de ingressantes por modalidade de cota) e sorteia os atributos e resultados de cada estudante com uma semente fixa, para que os números não mudem a cada atualização. <strong>Os efeitos e diferenças que aparecem nessas páginas foram fixados artificialmente e não devem ser interpretados.</strong></p>
+<p>Cada página lê primeiro o arquivo de dados reais; se ele não existir, usa a simulação:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensão</th>
+<th>Arquivo de dados reais</th>
+<th>Fonte prevista</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base comum (D2, D3)</td>
+<td><code>dados/estudantes/estudantes.csv</code></td>
+<td>SAG + COOGBA + COOIACA + DEPACESSO + formulário de perfil</td>
+</tr>
+<tr class="even">
+<td>D2 – Impacto do Proiniciar</td>
+<td><code>dados/impacto/resultados.csv</code></td>
+<td>SAG + DEP</td>
+</tr>
+<tr class="odd">
+<td>D3 – IPA</td>
+<td><code>dados/ipa/bolsistas.csv</code></td>
+<td>Cetreina + DCARH</td>
+</tr>
+<tr class="even">
+<td>D4 – Integralização</td>
+<td><code>dados/integralizacao/concluintes.csv</code> e <code>previsoes_dep.csv</code></td>
+<td>DEP + COOGBA</td>
+</tr>
+<tr class="odd">
+<td>D5 – CR</td>
+<td><code>dados/cr/cr.csv</code></td>
+<td>PR-1 + COOGBA</td>
+</tr>
+<tr class="even">
+<td>D6 – Deslocamento</td>
+<td><code>dados/geo/deslocamento.csv</code></td>
+<td>SAG (CEP) + GTFS</td>
+</tr>
+<tr class="odd">
+<td>D7 – CAP</td>
+<td><code>dados/cap/reprovacao.csv</code></td>
+<td>CAp-UERJ</td>
+</tr>
+<tr class="even">
+<td>D8 – Pós-graduação</td>
+<td><code>dados/pos/discentes.csv</code></td>
+<td>PR-2 e programas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Base de estudantes</strong> (<code>dados/estudantes/estudantes.csv</code>), uma linha por estudante matriculado e ano: <code>matricula</code>, <code>ano</code>, <code>centro</code>, <code>unidade</code>, <code>curso</code>, <code>curso_unidade</code>, <code>modalidade</code>, <code>cotista</code>, <code>vulneravel</code>, <code>impactado</code>, <code>ano_ingresso</code>, <code>turno</code> (Dia/Noite), <code>genero</code> (Mulher/Homem/Trans ou não binária) e as variáveis lógicas (TRUE/FALSE) <code>negro</code>, <code>indigena</code>, <code>pcd</code>, <code>idade_60</code>, <code>bolsa_institucional</code>, <code>extensao</code>, <code>monitoria</code>, <code>iniciacao_docencia</code>, <code>estagio_obrigatorio</code>, <code>emprego_formal</code>, <code>emprego_informal</code>, <code>estagio_nao_obrigatorio</code>, <code>ru_cafe</code>, <code>ru_almoco</code>, <code>ru_jantar</code>, <code>auxilio_alimentacao</code>. As colunas de cada arquivo específico estão descritas no fim de cada página.</p>
 
 
 </section>
@@ -702,7 +1064,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Dados: Sistema Acadêmico de Graduação (SAG/UERJ).</p>
+<p>DEPAFIRMA · PR4 · UERJ. Dados: SAG/UERJ e setores parceiros; páginas sinalizadas usam dados simulados.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

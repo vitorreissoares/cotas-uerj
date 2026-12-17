@@ -195,3 +195,122 @@ ggplot() +
 #| eval: !expr '!tem_geo'
 knitr::include_graphics(c("img/geo_estado_rj.png", "img/geo_municipio_rio.png"))
 ```
+
+## Indicador: tempo médio estimado de deslocamento
+
+```{r}
+#| eval: true
+#| include: false
+source("R/bases.R")
+
+b_geo <- obter_dados("dados/geo/deslocamento.csv", function() simular_deslocamento(estudantes))
+simulado <- b_geo$simulado
+geo <- b_geo$dados |>
+  mutate(foco = cotista | impactado)   # cotistas e impactados pelo Proiniciar
+
+anos <- sort(unique(geo$ano))
+ano_ini <- min(anos); ano_ref <- max(anos)
+
+# "Regiões mais ocupadas": ordenar regiões pelo nº de cotistas e
+# impactados e somar até alcançar 50% deles. A lista é definida no
+# primeiro ano da linha de base e mantida nos anos seguintes.
+ranking <- geo |> filter(ano == ano_ini, foco) |> count(regiao, tipo_regiao, name = "n_foco") |>
+  arrange(desc(n_foco)) |>
+  mutate(acum = cumsum(n_foco) / sum(n_foco),
+         selecionada = lag(acum, default = 0) < parametros$geo_fracao_concentracao)
+regioes_sel <- ranking$regiao[ranking$selecionada]
+
+tmd <- function(d, ...) {
+  d |> group_by(...) |>
+    summarise(n = n(), tmd = mean(tempo_min),
+              tmd_cot = mean(tempo_min[cotista]), tmd_ncot = mean(tempo_min[!cotista]),
+              tmd_imp = mean(tempo_min[impactado]), tmd_nimp = mean(tempo_min[!impactado]),
+              n_cot = sum(cotista), n_imp = sum(impactado), .groups = "drop") |>
+    mutate(dif_cot = tmd_cot - tmd_ncot, dif_imp = tmd_imp - tmd_nimp)
+}
+sel <- filter(geo, regiao %in% regioes_sel)
+total_ref <- tmd(filter(sel, ano == ano_ref))
+f1 <- function(x) format(round(x, 1), nsmall = 1, decimal.mark = ",")
+sinal <- function(x) paste0(if_else(x > 0, "+", ""), f1(x))
+```
+
+```{r}
+#| eval: true
+aviso_simulado(simulado, "dados/geo/deslocamento.csv", "SAG (CEP e campus do curso) + registros do Proiniciar + GTFS",
+               "A região de moradia de cada estudante e o tempo em transporte público foram sorteados a partir da distância aproximada até o campus.")
+ficha_html(fichas$geo, "Ficha do indicador (proposta)")
+```
+
+```{r}
+#| eval: true
+linha_resumo(
+  cartao_resumo(paste("Tempo médio –", ano_ref), paste(f1(total_ref$tmd), "min"),
+                paste0("nas ", length(regioes_sel), " regiões mais ocupadas por cotistas e impactados"), "neutro"),
+  cartao_resumo("Cotistas − não cotistas", paste(sinal(total_ref$dif_cot), "min"),
+                paste0(f1(total_ref$tmd_cot), " × ", f1(total_ref$tmd_ncot), " min"), "cotas"),
+  cartao_resumo("Impactados − não impactados", paste(sinal(total_ref$dif_imp), "min"),
+                paste0(f1(total_ref$tmd_imp), " × ", f1(total_ref$tmd_nimp), " min"), "imp"),
+  cartao_resumo("Meta", "a definir", "indicador de diagnóstico: pode não ter meta numérica", "neutro")
+)
+```
+
+### Regiões mais ocupadas
+
+As regiões (bairros no município do Rio de Janeiro e municípios no restante do estado) foram ordenadas pelo número de cotistas e impactados pelo Proiniciar em `r ano_ini`; entram as primeiras até somar `r scales::percent(parametros$geo_fracao_concentracao)` desses estudantes. A mesma lista é usada em todos os anos da linha de base.
+
+```{r}
+#| eval: true
+por_regiao <- tmd(filter(sel, ano == ano_ref), regiao, tipo_regiao) |>
+  mutate(rotulo = paste0(regiao, " (", tolower(tipo_regiao), ")"), texto = paste(f1(tmd), "min"),
+         tmd = suprimir(tmd, n))
+barras_h(por_regiao, "rotulo", "tmd", paste("Tempo médio estimado em transporte público (min) –", ano_ref),
+         simulado, formato = ":.1f", cor = "#0e3d7e", texto = "texto")
+```
+
+```{r}
+#| eval: true
+tab <- ranking |> filter(selecionada) |>
+  select(regiao, tipo_regiao, n_foco, acum) |>
+  left_join(tmd(filter(sel, ano == ano_ref), regiao) |> select(regiao, n, tmd, dif_cot, dif_imp, n_cot, n_imp),
+            by = "regiao") |>
+  mutate(dif_cot = suprimir(dif_cot, n_cot), dif_imp = suprimir(dif_imp, n_imp),
+         situacao = situacao_n(pmin(n_cot, n_imp)), tipo_regiao = factor(tipo_regiao)) |>
+  select(regiao, tipo_regiao, n_foco, acum, n, tmd, dif_cot, dif_imp, situacao)
+tabela(tab, c("Região", "Tipo", paste("Cotistas e impactados em", ano_ini), "% acumulado",
+              paste("Estudantes em", ano_ref), "Tempo médio (min)", "Cotistas − não cotistas (min)",
+              "Impactados − não impactados (min)", "Situação"),
+       inteiros = c(3, 5), pct = 4, dec1 = 6:8, filtro = "none")
+```
+
+::: {.fonte}
+Pontos individuais nunca são publicados; regiões com menos de 10 estudantes no grupo não têm a diferença publicada. O tempo é estimado, não observado.
+:::
+
+### Evolução 2024–2026
+
+```{r}
+#| eval: true
+ev <- sel |> group_by(ano) |>
+  summarise(Cotistas = mean(tempo_min[cotista]), `Não cotistas` = mean(tempo_min[!cotista]),
+            `Impactados pelo Proiniciar` = mean(tempo_min[impactado]),
+            `Não impactados` = mean(tempo_min[!impactado])) |>
+  pivot_longer(-ano, names_to = "grupo", values_to = "tmd")
+linhas_grupos(ev, "ano", "tmd", "grupo", "Tempo médio (min)", y_formato = ".0f", simulado = simulado,
+              hover_fmt = ":.1f")
+```
+
+### Por campus e turno
+
+```{r}
+#| eval: true
+pt <- tmd(filter(sel, ano == ano_ref), campus, turno) |>
+  mutate(situacao = situacao_n(n), across(c(campus, turno), factor)) |>
+  select(campus, turno, n, tmd, tmd_cot, tmd_ncot, dif_cot, situacao)
+tabela(pt, c("Campus", "Turno", "Estudantes", "Tempo médio", "Cotistas", "Não cotistas",
+             "Cotistas − não cotistas", "Situação"),
+       inteiros = 3, dec1 = 4:7, filtro = "none")
+```
+
+### Como substituir pelos dados reais
+
+Salve em `dados/geo/deslocamento.csv` uma linha por estudante e ano com: `matricula`, `ano`, `regiao` (bairro ou município), `tipo_regiao` (Bairro/Município), `campus`, `cotista`, `impactado`, `turno`, `centro`, `unidade`, `curso_unidade` e `tempo_min` (tempo estimado em transporte público, calculado a partir do CEP geocodificado e do GTFS).

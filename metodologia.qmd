@@ -72,3 +72,58 @@ Os totais de ingressantes calculados a partir do EA00122 ficam cerca de 5% acima
 ## Código
 
 O tratamento dos dados está em `R/dados.R` e os gráficos em `R/graficos.R`.
+
+## Fichas da Dimensão 1 – Série histórica
+
+As abas Ingresso, Conclusão e Evasão calculam os indicadores abaixo, do Manual de Indicadores – Proiniciar.
+
+```{r}
+source("R/parametros.R")
+source("R/componentes.R")
+source("R/fichas.R")
+htmltools::tagList(
+  ficha_html(fichas$ingresso, "3.1 Taxa de Ingresso de Estudantes Cotistas"),
+  ficha_html(fichas$conclusao, "3.2 Taxa de Conclusão de Estudantes Cotistas"),
+  ficha_html(fichas$evasao, "3.3 Taxa de Evasão de Estudantes Cotistas")
+)
+```
+
+## Convenções gerais das fichas
+
+**Grupos de análise** (não são mutuamente exclusivos: um estudante pode ser cotista, vulnerável e impactado ao mesmo tempo):
+
+| Grupo | Definição operacional | Fonte |
+|---|---|---|
+| Cotistas | Ingressantes por reserva de vagas, em qualquer modalidade de cota registrada no SAG | SAG e COOGBA |
+| Não cotistas | Ingressantes por ampla concorrência | SAG e PR1 |
+| Impactados pelo Proiniciar | Registro de participação em ao menos uma atividade do Proiniciar no período | COOIACA |
+| Vulneráveis socioeconômicos | Vulnerabilidade verificada pelo DEPACESSO/PR4 | DEPACESSO |
+
+**Pequenos números e proteção de dados:**
+
+- Recortes com **n < 10** estudantes não são publicados (o valor deve ser lido no nível superior: curso → unidade → centro).
+- Recortes com **10 ≤ n < 30** são publicados com a sinalização "baixa quantidade".
+- Raça/cor, deficiência, identidade de gênero e condição socioeconômica são dados pessoais sensíveis (LGPD, Lei 13.709/2018). As análises usam a matrícula, e o arquivo de correspondência fica restrito ao responsável pela rotina.
+
+**Metas:** os percentuais das metas ainda serão definidos pela Diretoria. Quando forem, basta preenchê-los em `R/parametros.R`.
+
+## Dados simulados
+
+As dimensões 2 a 8 ainda não têm dados oficiais. Para que a metodologia já funcione, o painel gera **dados simulados** (`R/simulacao.R`), sempre sinalizados com o selo vermelho "DADOS SIMULADOS" no topo da seção e com marca d'água nos gráficos.
+
+A simulação parte da estrutura real do SAG (centros, unidades, cursos e número de ingressantes por modalidade de cota) e sorteia os atributos e resultados de cada estudante com uma semente fixa, para que os números não mudem a cada atualização. **Os efeitos e diferenças que aparecem nessas páginas foram fixados artificialmente e não devem ser interpretados.**
+
+Cada página lê primeiro o arquivo de dados reais; se ele não existir, usa a simulação:
+
+| Dimensão | Arquivo de dados reais | Fonte prevista |
+|---|---|---|
+| Base comum (D2, D3) | `dados/estudantes/estudantes.csv` | SAG + COOGBA + COOIACA + DEPACESSO + formulário de perfil |
+| D2 – Impacto do Proiniciar | `dados/impacto/resultados.csv` | SAG + DEP |
+| D3 – IPA | `dados/ipa/bolsistas.csv` | Cetreina + DCARH |
+| D4 – Integralização | `dados/integralizacao/concluintes.csv` e `previsoes_dep.csv` | DEP + COOGBA |
+| D5 – CR | `dados/cr/cr.csv` | PR-1 + COOGBA |
+| D6 – Deslocamento | `dados/geo/deslocamento.csv` | SAG (CEP) + GTFS |
+| D7 – CAP | `dados/cap/reprovacao.csv` | CAp-UERJ |
+| D8 – Pós-graduação | `dados/pos/discentes.csv` | PR-2 e programas |
+
+**Base de estudantes** (`dados/estudantes/estudantes.csv`), uma linha por estudante matriculado e ano: `matricula`, `ano`, `centro`, `unidade`, `curso`, `curso_unidade`, `modalidade`, `cotista`, `vulneravel`, `impactado`, `ano_ingresso`, `turno` (Dia/Noite), `genero` (Mulher/Homem/Trans ou não binária) e as variáveis lógicas (TRUE/FALSE) `negro`, `indigena`, `pcd`, `idade_60`, `bolsa_institucional`, `extensao`, `monitoria`, `iniciacao_docencia`, `estagio_obrigatorio`, `emprego_formal`, `emprego_informal`, `estagio_nao_obrigatorio`, `ru_cafe`, `ru_almoco`, `ru_jantar`, `auxilio_alimentacao`. As colunas de cada arquivo específico estão descritas no fim de cada página.

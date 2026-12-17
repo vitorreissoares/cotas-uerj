@@ -1,7 +1,176 @@
 ---
 title: "Integralização"
+subtitle: "Dimensão 4 · Tempo médio para conclusão de estudantes cotistas"
 ---
 
 Há sinalização do DEP de que será concedido acesso às informações do SAG relativas à integralização curricular, possibilitando o cruzamento com os dados dos estudantes cotistas e dos participantes do Proiniciar.
 
 Potencial de utilização: Identificar e acompanhar estudantes próximos ao prazo máximo de integralização do curso; Subsidiar ações preventivas de acompanhamento acadêmico.
+
+```{r}
+#| include: false
+source("R/bases.R")
+
+b_conc <- obter_dados("dados/integralizacao/concluintes.csv", function() simular_concluintes(trajetoria))
+b_prev <- obter_dados("dados/integralizacao/previsoes_dep.csv", function()
+  simular_previsoes_dep(estudantes, simular_resultados(estudantes)))
+simulado <- b_conc$simulado || b_prev$simulado
+
+conc <- b_conc$dados |>
+  mutate(grupo = if_else(cotista, "Cotistas", "Não cotistas"),
+         excesso = semestres - duracao)
+
+tempo <- function(d, ...) {
+  d |> group_by(...) |>
+    summarise(n = n(), media = mean(semestres), excesso = mean(excesso),
+              dp = sd(semestres), .groups = "drop") |>
+    mutate(li = media - 1.96 * dp / sqrt(n), ls = media + 1.96 * dp / sqrt(n))
+}
+
+serie <- bind_rows(
+  tempo(conc, ano_conclusao, grupo),
+  tempo(filter(conc, impactado), ano_conclusao) |> mutate(grupo = "Impactados pelo Proiniciar")
+)
+
+ano_ref <- max(parametros$anos_base)
+ref <- filter(serie, ano_conclusao == ano_ref)
+v <- function(g, col = "media") ref[[col]][ref$grupo == g]
+f1 <- function(x, d = 1) format(round(x, d), nsmall = d, decimal.mark = ",", big.mark = ".")
+```
+
+```{r}
+aviso_simulado(simulado, "dados/integralizacao/concluintes.csv", "DEP (base de concluintes e modelo preditivo) + COOGBA",
+               "O número de concluintes por curso segue a média real do SAG; o número de semestres de cada concluinte foi sorteado.")
+ficha_html(fichas$integralizacao)
+```
+
+```{r}
+linha_resumo(
+  cartao_resumo(paste("Cotistas –", ano_ref), paste(f1(v("Cotistas")), "sem."),
+                paste0(f1(v("Cotistas", "excesso")), " semestre(s) além da duração regular<br>",
+                       num(v("Cotistas", "n")), " concluintes"), "cotas"),
+  cartao_resumo(paste("Não cotistas –", ano_ref), paste(f1(v("Não cotistas")), "sem."),
+                paste0(f1(v("Não cotistas", "excesso")), " semestre(s) além da duração regular<br>",
+                       num(v("Não cotistas", "n")), " concluintes"), "ampla"),
+  cartao_resumo("Diferença (cotistas − não cotistas)",
+                paste(f1(v("Cotistas") - v("Não cotistas"), 2), "sem."),
+                "menor é melhor", "neutro"),
+  cartao_resumo(paste("Impactados pelo Proiniciar –", ano_ref),
+                paste(f1(v("Impactados pelo Proiniciar")), "sem."),
+                paste(num(v("Impactados pelo Proiniciar", "n")), "concluintes"), "imp"),
+  cartao_resumo("Meta", "a definir", "reduzir o tempo médio em [A DEFINIR] por ano", "neutro")
+)
+```
+
+## Tempo médio para conclusão por ano
+
+Σ semestres dos concluintes ÷ número de concluintes. Como os cursos têm durações diferentes (de 6 a 12 semestres), a segunda aba mostra o **excesso** em relação à duração regular, que compara melhor grupos com composições de curso diferentes.
+
+::: {.panel-tabset}
+
+### Semestres até a conclusão
+
+```{r}
+linhas_grupos(serie, "ano_conclusao", "media", "grupo", "Semestres", y_formato = ".1f",
+              li = "li", ls = "ls", simulado = simulado, hover_fmt = ":.2f")
+```
+
+### Semestres além da duração regular
+
+```{r}
+linhas_grupos(serie, "ano_conclusao", "excesso", "grupo", "Semestres além do regular",
+              y_formato = ".1f", simulado = simulado, hover_fmt = ":.2f")
+```
+
+:::
+
+## Por centro setorial
+
+```{r}
+pc <- tempo(filter(conc, ano_conclusao == ano_ref), centro, grupo)
+plot_ly(pc, x = ~centro, y = ~excesso, color = ~grupo,
+        colors = cores_fichas[c("Cotistas", "Não cotistas")], type = "bar",
+        hovertemplate = "%{fullData.name}: %{y:.2f} semestre(s) além do regular<extra></extra>") |>
+  estilo(y_titulo = "Semestres além da duração regular", y_formato = ".1f") |>
+  layout(barmode = "group", xaxis = list(type = "category")) |>
+  marca_simulado(simulado)
+```
+
+## Por unidade acadêmica e curso
+
+Use os filtros acima de cada coluna. Recortes com menos de 10 concluintes no grupo não são publicados.
+
+```{r}
+rec <- function(...) {
+  tempo(filter(conc, ano_conclusao == ano_ref), ..., grupo) |>
+    select(-excesso, -dp, -li, -ls) |>
+    pivot_wider(names_from = grupo, values_from = c(n, media))
+}
+tab <- bind_rows(
+  rec(centro, unidade) |> mutate(curso = "(todos os cursos da unidade)"),
+  rec(centro, unidade, curso = curso_unidade)
+) |>
+  mutate(
+    across(starts_with("n_"), \(x) coalesce(x, 0L)),
+    media_Cotistas = suprimir(media_Cotistas, n_Cotistas),
+    `media_Não cotistas` = suprimir(`media_Não cotistas`, `n_Não cotistas`),
+    dif = media_Cotistas - `media_Não cotistas`,
+    situacao = situacao_n(pmin(n_Cotistas, `n_Não cotistas`)),
+    across(c(centro, unidade), factor)
+  ) |>
+  select(centro, unidade, curso, n_Cotistas, media_Cotistas, `n_Não cotistas`, `media_Não cotistas`, dif, situacao) |>
+  arrange(centro, unidade, curso)
+tabela(tab, c("Centro", "Unidade", "Curso", "Concluintes cotistas", "Tempo médio cotistas",
+              "Concluintes não cotistas", "Tempo médio não cotistas", "Diferença (sem.)", "Situação"),
+       inteiros = c(4, 6), dec2 = c(5, 7, 8))
+```
+
+## Curva de integralização
+
+Parcela acumulada de cada grupo que concluiu o curso até cada semestre desde o ingresso, para os concluintes de `r ano_ref`.
+
+```{r}
+curva <- conc |>
+  filter(ano_conclusao == ano_ref) |>
+  count(grupo, semestres) |>
+  group_by(grupo) |>
+  arrange(semestres) |>
+  mutate(acum = cumsum(n) / sum(n)) |>
+  ungroup()
+plot_ly(curva, x = ~semestres, y = ~acum, color = ~grupo, colors = cores_fichas[c("Cotistas", "Não cotistas")],
+        type = "scatter", mode = "lines+markers", line = list(shape = "hv", width = 2.5),
+        hovertemplate = "%{fullData.name}: %{y:.0%} concluíram em até %{x} semestres<extra></extra>") |>
+  estilo(y_titulo = "% acumulado dos concluintes", y_formato = ".0%") |>
+  layout(xaxis = list(title = list(text = "Semestres desde o ingresso"), dtick = 1)) |>
+  marca_simulado(simulado)
+```
+
+## Modelo preditivo do DEP
+
+Parcela dos estudantes matriculados com **probabilidade prevista de concluir no prazo abaixo de 50%**, segundo o modelo do DEP. É a lista de acompanhamento preventivo sugerida pela ficha.
+
+```{r}
+prev <- estudantes |>
+  select(matricula, ano, centro, cotista, impactado) |>
+  inner_join(b_prev$dados, by = c("matricula", "ano")) |>
+  filter(ano == ano_ref)
+risco <- bind_rows(
+  prev |> group_by(centro, grupo = if_else(cotista, "Cotistas", "Não cotistas")) |>
+    summarise(n = n(), risco = mean(prob_conclusao_prazo < 0.5), .groups = "drop"),
+  prev |> filter(impactado) |> group_by(centro) |>
+    summarise(n = n(), risco = mean(prob_conclusao_prazo < 0.5), .groups = "drop") |>
+    mutate(grupo = "Impactados pelo Proiniciar")
+)
+plot_ly(risco, x = ~centro, y = ~risco, color = ~grupo,
+        colors = cores_fichas[c("Cotistas", "Impactados pelo Proiniciar", "Não cotistas")], type = "bar",
+        customdata = ~n,
+        hovertemplate = "%{fullData.name}: %{y:.1%} de %{customdata:,.0f} estudantes<extra></extra>") |>
+  estilo(y_titulo = "% com risco de não concluir no prazo", y_formato = ".0%") |>
+  layout(barmode = "group", xaxis = list(type = "category")) |>
+  marca_simulado(simulado)
+```
+
+## Como substituir pelos dados reais
+
+1. **Concluintes** (`dados/integralizacao/concluintes.csv`): `matricula`, `ano_conclusao`, `centro`, `unidade`, `curso`, `curso_unidade`, `cotista` (TRUE/FALSE), `impactado` (TRUE/FALSE), `duracao` (semestres regulares do curso), `semestres` (semestres cursados até concluir).
+2. **Previsões do modelo do DEP** (`dados/integralizacao/previsoes_dep.csv`): `matricula`, `ano`, `prob_conclusao_prazo` (0 a 1), cruzadas com a base de estudantes.

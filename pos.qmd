@@ -1,0 +1,109 @@
+---
+title: "Acompanhamento da pós-graduação"
+subtitle: "Dimensão 8 · Estudantes cotistas nos programas de pós-graduação da UERJ"
+---
+
+```{r}
+#| include: false
+source("R/bases.R")
+b_pos <- obter_dados("dados/pos/discentes.csv", simular_pos)
+simulado <- b_pos$simulado
+pos <- b_pos$dados
+anos <- parametros$anos_base
+ano_ref <- max(anos)
+f1 <- function(x) format(round(x, 1), nsmall = 1, decimal.mark = ",")
+
+ingresso <- pos |> filter(ano_ingresso %in% anos) |> group_by(ano = ano_ingresso, nivel) |>
+  summarise(n = n(), taxa = mean(cotista), .groups = "drop")
+# Titulação no prazo: coortes que já tiveram tempo de concluir no prazo regimental
+prazo <- pos |>
+  mutate(no_prazo = titulado == 1 & meses_titulacao <= prazo_meses,
+         ano_limite = ano_ingresso + prazo_meses / 12) |>
+  filter(ano_limite <= ano_ref) |>
+  group_by(nivel, grupo = if_else(cotista, "Cotistas", "Não cotistas")) |>
+  summarise(n = n(), taxa = mean(no_prazo), .groups = "drop")
+tempo <- pos |> filter(titulado == 1) |>
+  group_by(nivel, grupo = if_else(cotista, "Cotistas", "Não cotistas")) |>
+  summarise(n = n(), meses = mean(meses_titulacao), .groups = "drop")
+bolsa <- pos |> filter(ano_ingresso >= ano_ref - 3) |>
+  group_by(grupo = if_else(cotista, "Cotistas", "Não cotistas")) |>
+  summarise(n = n(), taxa = mean(bolsa), .groups = "drop")
+ing_ref <- pos |> filter(ano_ingresso == ano_ref)
+```
+
+::: {.callout-note appearance="simple"}
+## Dimensão sem ficha
+O manual ainda não tem ficha para esta dimensão. Os indicadores abaixo são as **propostas** da seção 9.2, ainda a serem discutidas em fóruns de gestão da PR4 e da PR2. A página já calcula as propostas para que a metodologia possa ser discutida.
+:::
+
+```{r}
+aviso_simulado(simulado, "dados/pos/discentes.csv", "PR-2 e programas de pós-graduação",
+               "Programas, discentes, titulações e bolsas foram sorteados; os nomes dos programas são apenas ilustrativos.")
+```
+
+```{r}
+linha_resumo(
+  cartao_resumo(paste("Ingressantes cotistas –", ano_ref), paste0(f1(100 * mean(ing_ref$cotista)), "%"),
+                paste(num(sum(ing_ref$cotista)), "de", num(nrow(ing_ref)), "ingressantes"), "cotas"),
+  cartao_resumo("Titulação no prazo – cotistas (mestrado)",
+                paste0(f1(100 * prazo$taxa[prazo$nivel == "Mestrado" & prazo$grupo == "Cotistas"]), "%"),
+                paste0("não cotistas: ",
+                       f1(100 * prazo$taxa[prazo$nivel == "Mestrado" & prazo$grupo == "Não cotistas"]), "%"), "cotas"),
+  cartao_resumo("Tempo médio de titulação – cotistas (mestrado)",
+                paste(f1(tempo$meses[tempo$nivel == "Mestrado" & tempo$grupo == "Cotistas"]), "meses"),
+                paste0("não cotistas: ", f1(tempo$meses[tempo$nivel == "Mestrado" & tempo$grupo == "Não cotistas"]),
+                       " meses"), "neutro"),
+  cartao_resumo("Taxa de bolsa entre cotistas", paste0(f1(100 * bolsa$taxa[bolsa$grupo == "Cotistas"]), "%"),
+                paste0("não cotistas: ", f1(100 * bolsa$taxa[bolsa$grupo == "Não cotistas"]),
+                       "% (matriculados desde ", ano_ref - 3, ")"), "imp")
+)
+```
+
+## Indicadores propostos
+
+| Indicador candidato | Memória de cálculo proposta | Recortes |
+|---|---|---|
+| Taxa de ingresso de cotistas na pós-graduação | (Ingressantes cotistas / Total de ingressantes) × 100 | Ano e programa |
+| Taxa de titulação no prazo | (Cotistas titulados até o prazo regimental / Ingressantes cotistas da coorte) × 100 | Ano e programa |
+| Tempo médio de titulação | Σ meses até a titulação / Nº de titulados | Ano e programa |
+| Taxa de bolsa entre cotistas | (Cotistas com bolsa / Total de cotistas matriculados) | Ano e programa |
+
+## Taxa de ingresso de cotistas
+
+```{r}
+linhas_grupos(mutate(ingresso, grupo = nivel), "ano", "taxa", "grupo", "% de cotistas entre os ingressantes",
+              y_formato = ".0%", simulado = simulado, hover_fmt = ":.1%") |>
+  layout(yaxis = list(rangemode = "tozero"))
+```
+
+## Titulação no prazo e tempo médio
+
+```{r}
+tab <- prazo |> rename(n_prazo = n, taxa_prazo = taxa) |>
+  left_join(tempo, by = c("nivel", "grupo")) |>
+  select(nivel, grupo, n_prazo, taxa_prazo, n, meses)
+tabela(tab, c("Nível", "Grupo", "Ingressantes (coortes com prazo vencido)", "Titulação no prazo",
+              "Titulados", "Tempo médio (meses)"), inteiros = c(3, 5), pct = 4, dec1 = 6, filtro = "none")
+```
+
+## Por programa
+
+```{r}
+pp <- pos |> group_by(programa, area) |>
+  summarise(ingressantes = sum(ano_ingresso == ano_ref),
+            taxa_ing = mean(cotista[ano_ingresso == ano_ref]),
+            titul_prazo_cot = mean((titulado == 1 & meses_titulacao <= prazo_meses)[cotista &
+                                    ano_ingresso + prazo_meses / 12 <= ano_ref], na.rm = TRUE),
+            meses_cot = mean(meses_titulacao[cotista & titulado == 1], na.rm = TRUE),
+            bolsa_cot = mean(bolsa[cotista & ano_ingresso >= ano_ref - 3]),
+            .groups = "drop") |>
+  mutate(situacao = situacao_n(ingressantes), across(c(programa, area), factor))
+tabela(pp, c("Programa", "Área", paste("Ingressantes", ano_ref), "Taxa de ingresso de cotistas",
+             "Titulação no prazo (cotistas)", "Tempo médio de titulação (cotistas, meses)",
+             "Taxa de bolsa (cotistas)", "Situação"),
+       inteiros = 3, pct = c(4, 5, 7), dec1 = 6)
+```
+
+## Como substituir pelos dados reais
+
+Salve em `dados/pos/discentes.csv` uma linha por discente com: `discente` (identificador), `programa`, `area`, `nivel` (Mestrado/Doutorado), `ano_ingresso`, `cotista` (TRUE/FALSE), `titulado` (0/1), `meses_titulacao`, `prazo_meses` (prazo regimental) e `bolsa` (0/1).

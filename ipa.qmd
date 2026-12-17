@@ -1,16 +1,198 @@
 ---
-title: "Índice de Participação Acadêmica (IPA)"
+title: "Índice de Participação em Projetos Acadêmicos (IPA)"
+subtitle: "Dimensão 3 · Os cotistas ocupam as bolsas de projetos acadêmicos na mesma proporção em que estão no corpo discente?"
 code-fold: true
 code-summary: "Ver código"
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 ```
 
 ```{r}
-library(tidyverse)
+#| include: false
+source("R/bases.R")
+
+b <- obter_dados("dados/ipa/bolsistas.csv", function() simular_bolsistas(estudantes))
+simulado <- b$simulado || base_estudantes$simulado
+bolsistas <- b$dados |> distinct(matricula, ano)          # contagem única por estudante
+
+base <- estudantes |>
+  mutate(bolsista = paste(matricula, ano) %in% paste(bolsistas$matricula, bolsistas$ano))
+
+# IPA = (bc / B) / (Nc / N)  =  taxa de bolsa do grupo / taxa geral
+ipa <- function(d, grupo) {
+  d |>
+    summarise(N = n(), Nc = sum({{ grupo }}), B = sum(bolsista),
+              bc = sum(bolsista & {{ grupo }}), .groups = "drop") |>
+    mutate(ipa = (bc / B) / (Nc / N))
+}
+
+# IC 95% por bootstrap (500 reamostragens de estudantes)
+ipa_ic <- function(d, grupo, reps = 500) {
+  set.seed(parametros$semente)
+  g <- pull(d, {{ grupo }}); bo <- d$bolsista; n <- length(g)
+  v <- replicate(reps, {
+    i <- sample.int(n, n, TRUE)
+    (sum(bo[i] & g[i]) / sum(bo[i])) / (sum(g[i]) / n)
+  })
+  quantile(v, c(0.025, 0.975))
+}
+
+serie <- map(parametros$anos_base, function(a) {
+  d <- filter(base, ano == a)
+  bind_rows(
+    ipa(d, cotista) |> mutate(grupo = "Cotistas", li = ipa_ic(d, cotista)[1], ls = ipa_ic(d, cotista)[2]),
+    ipa(d, impactado) |> mutate(grupo = "Impactados pelo Proiniciar",
+                                li = ipa_ic(d, impactado)[1], ls = ipa_ic(d, impactado)[2])
+  ) |> mutate(ano = a)
+}) |> list_rbind()
+
+# IPA padronizado por curso: média dos IPAs de cada curso, ponderada
+# pelo número de bolsistas do curso
+padronizado <- function(d, grupo) {
+  d |>
+    group_by(curso_unidade) |>
+    ipa({{ grupo }}) |>
+    filter(B > 0, Nc > 0, is.finite(ipa)) |>
+    summarise(ipa_pad = weighted.mean(ipa, B))
+}
+
+ano_ref <- max(parametros$anos_base)
+atual <- filter(base, ano == ano_ref)
+ipa_geral <- filter(serie, ano == ano_ref, grupo == "Cotistas")
+ipa_imp   <- filter(serie, ano == ano_ref, grupo == "Impactados pelo Proiniciar")
+ipa_pad   <- padronizado(atual, cotista)$ipa_pad
+faixa <- parametros$ipa_faixa
+
+leitura <- function(x) {
+  if (x < faixa[1]) "sub-representação" else if (x > faixa[2]) "sobrerrepresentação" else "dentro da faixa"
+}
+f2 <- function(x) format(round(x, 2), nsmall = 2, decimal.mark = ",")
 ```
+
+```{r}
+aviso_simulado(simulado, "dados/ipa/bolsistas.csv", "Cetreina + DCARH + DEPAFIRMA (lista de bolsistas) e COOGBA (cotistas)",
+               "A base de estudantes e a lista de bolsistas foram sorteadas a partir do número real de ingressantes por curso e modalidade (SAG).")
+ficha_html(fichas$ipa)
+```
+
+```{r}
+linha_resumo(
+  cartao_resumo(paste("IPA dos cotistas –", ano_ref), f2(ipa_geral$ipa),
+                paste0("IC 95%: ", f2(ipa_geral$li), " a ", f2(ipa_geral$ls), "<br>", leitura(ipa_geral$ipa)), "cotas"),
+  cartao_resumo("IPA padronizado por curso", f2(ipa_pad),
+                "média dos IPAs de cada curso, ponderada pelo nº de bolsistas", "neutro"),
+  cartao_resumo("IPA dos impactados pelo Proiniciar", f2(ipa_imp$ipa),
+                paste0("IC 95%: ", f2(ipa_imp$li), " a ", f2(ipa_imp$ls), "<br>", leitura(ipa_imp$ipa)), "imp"),
+  cartao_resumo("Meta", "IPA = 1",
+                paste0("faixa de tolerância proposta: ", f2(faixa[1]), " a ", f2(faixa[2]),
+                       " (a validar)"), "neutro")
+)
+```
+
+## Como ler
+
+O IPA compara a **taxa de obtenção de bolsa entre cotistas** com a **taxa geral**:
+
+$$
+IPA = \frac{bc / B}{N_c / N} = \frac{bc / N_c}{B / N}
+$$
+
+onde *bc* = bolsistas cotistas, *B* = total de bolsistas, *N~c~* = total de cotistas e *N* = total de estudantes. **IPA = 1** indica participação proporcional; **abaixo de 1**, sub-representação; **acima de 1**, sobrerrepresentação. Um estudante com duas bolsas no ano conta uma vez.
+
+## IPA por ano
+
+```{r}
+fig <- linhas_grupos(serie, "ano", "ipa", "grupo", "IPA", y_formato = ".2f",
+                     li = "li", ls = "ls", simulado = simulado)
+fig |>
+  layout(shapes = list(
+    list(type = "rect", xref = "paper", yref = "y", x0 = 0, x1 = 1, y0 = faixa[1], y1 = faixa[2],
+         fillcolor = "rgba(0,138,23,0.08)", line = list(width = 0), layer = "below"),
+    list(type = "line", xref = "paper", yref = "y", x0 = 0, x1 = 1, y0 = 1, y1 = 1,
+         line = list(color = "#191919", width = 1, dash = "dot"))))
+```
+
+::: {.fonte}
+Faixa verde: tolerância proposta (`r f2(faixa[1])` a `r f2(faixa[2])`), a validar pela Diretoria. Área sombreada em volta das linhas: intervalo de confiança de 95% (bootstrap). Impactados: mesma fórmula, trocando "cotistas" por "impactados pelo Proiniciar".
+:::
+
+## Geral × padronizado por curso
+
+A oferta de bolsas varia entre cursos. O **IPA padronizado** calcula o IPA dentro de cada curso e faz a média ponderada pelo número de bolsistas. Se os dois diferem, a diferença vem da concentração dos cotistas em cursos com mais ou menos bolsas, e não da seleção dentro dos cursos.
+
+```{r}
+comp <- map(parametros$anos_base, function(a) {
+  d <- filter(base, ano == a)
+  tibble(ano = a, Geral = ipa(d, cotista)$ipa, `Padronizado por curso` = padronizado(d, cotista)$ipa_pad)
+}) |> list_rbind()
+tabela(comp, c("Ano", "IPA geral", "IPA padronizado por curso"), dec2 = 2:3, filtro = "none")
+```
+
+## Por centro setorial
+
+```{r}
+por_centro <- atual |> group_by(centro) |> ipa(cotista) |>
+  mutate(rotulo = unname(nomes_centros[centro]), texto = f2(ipa))
+barras_h(por_centro, "rotulo", "ipa", paste("IPA dos cotistas –", ano_ref), simulado,
+         formato = ":.2f", texto = "texto") |>
+  layout(shapes = list(list(type = "line", xref = "x", yref = "paper", x0 = 1, x1 = 1, y0 = 0, y1 = 1,
+                            line = list(color = "#191919", width = 1, dash = "dot"))))
+```
+
+## Por unidade acadêmica e curso
+
+Use os filtros acima de cada coluna para localizar um centro, unidade ou curso. Pela regra de pequenos números, o IPA não é publicado quando o curso tem menos de 10 bolsistas ou menos de 10 cotistas, e é sinalizado entre 10 e 29.
+
+```{r}
+recorte <- function(d, ...) {
+  d |> group_by(...) |> ipa(cotista) |>
+    mutate(n_min = pmin(B, Nc), situacao = situacao_n(n_min), ipa = suprimir(ipa, n_min)) |>
+    select(-n_min)
+}
+tab <- bind_rows(
+  recorte(atual, centro, unidade) |> mutate(curso = "(todos os cursos da unidade)"),
+  recorte(atual, centro, unidade, curso = curso_unidade)
+) |>
+  mutate(across(c(centro, unidade), factor)) |>
+  select(centro, unidade, curso, N, Nc, B, bc, ipa, situacao) |>
+  arrange(centro, unidade, curso)
+tabela(tab, c("Centro", "Unidade", "Curso", "Estudantes", "Cotistas", "Bolsistas",
+              "Bolsistas cotistas", "IPA", "Situação"),
+       inteiros = 4:7, dec2 = 8)
+```
+
+::: {.fonte}
+Ano de referência: `r ano_ref`. `r if (simulado) "Dados simulados." else ""`
+:::
+
+## Por modalidade de bolsa
+
+```{r}
+por_mod <- b$dados |>
+  filter(ano == ano_ref) |>
+  distinct(matricula, ano, modalidade_bolsa) |>
+  group_by(modalidade_bolsa) |>
+  group_map(function(x, k) {
+    atual |>
+      mutate(bolsista = matricula %in% x$matricula) |>
+      ipa(cotista) |>
+      mutate(modalidade_bolsa = k$modalidade_bolsa)
+  }) |>
+  list_rbind() |>
+  mutate(texto = f2(ipa))
+barras_h(por_mod, "modalidade_bolsa", "ipa", paste("IPA dos cotistas –", ano_ref), simulado,
+         formato = ":.2f", texto = "texto")
+```
+
+## Como substituir pelos dados reais
+
+Salve a lista de bolsistas do ano em `dados/ipa/bolsistas.csv`, com as colunas `matricula`, `ano` e `modalidade_bolsa` (uma linha por bolsa; a contagem única por estudante é feita aqui). A base de estudantes (cotistas, curso, situação de matrícula) vem de `dados/estudantes/estudantes.csv`, descrita na página [Metodologia](metodologia.qmd).
+
+## Teste de aleatoriedade (exemplo original)
+
+O exemplo abaixo, criado antes das fichas, mostra outra forma de avaliar o IPA: sortear bolsistas ao acaso muitas vezes e verificar se a proporção observada de cotistas é improvável.
 
 -   Indicador de Participação dos cotistas da UERJ em projetos acadêmicos
 
@@ -20,6 +202,7 @@ Os números abaixo (1.000 estudantes, 450 cotistas, 100 bolsas, 30 bolsistas cot
 :::
 
 ```{r}
+#| echo: true
 
 
 # =========================================================

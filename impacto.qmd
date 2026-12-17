@@ -1,0 +1,226 @@
+---
+title: "Impacto do Proiniciar"
+subtitle: "Dimensão 2 · Formulário de perfil: participantes do Proiniciar (tratamento) comparados a estudantes elegíveis que não participaram (controle)"
+---
+
+```{r}
+#| include: false
+source("R/bases.R")
+
+b_res  <- obter_dados("dados/impacto/resultados.csv", function() simular_resultados(estudantes))
+b_bols <- obter_dados("dados/ipa/bolsistas.csv", function() simular_bolsistas(estudantes))
+simulado <- b_res$simulado || b_bols$simulado || base_estudantes$simulado
+
+bols <- b_bols$dados |> distinct(matricula, ano) |> mutate(projeto = 1L)
+
+base <- estudantes |>
+  left_join(b_res$dados, by = c("matricula", "ano")) |>
+  left_join(bols, by = c("matricula", "ano")) |>
+  mutate(
+    projeto = coalesce(projeto, 0L),
+    # Tratamento: participou do Proiniciar. Controle: elegível (cotista ou
+    # vulnerável verificado) que não participou.
+    grupo_teste = case_when(
+      impactado ~ "Participantes (tratamento)",
+      cotista | vulneravel ~ "Não participantes (controle)",
+      TRUE ~ NA_character_
+    )
+  ) |>
+  filter(!is.na(grupo_teste))
+
+resultados <- tribble(
+  ~var,             ~nome,                               ~unidade, ~escala, ~polaridade,
+  "integralizacao", "Integralização (%)",                "p.p.",   1,       "maior",
+  "evadiu",         "Evasão (%)",                        "p.p.",   100,     "menor",
+  "projeto",        "Participação em projetos (%)",      "p.p.",   100,     "maior",
+  "cr",             "CR acumulado (0 a 10)",             "pontos", 1,       "maior",
+  "aprovacao",      "Aprovação em disciplinas (%)",      "p.p.",   1,       "maior"
+)
+
+teste <- function(d, var, escala) {
+  y <- d[[var]] * escala
+  dif_medias(y[d$grupo_teste == "Participantes (tratamento)"],
+             y[d$grupo_teste == "Não participantes (controle)"])
+}
+
+serie <- resultados |>
+  rowwise() |>
+  mutate(tab = list(map(parametros$anos_base, function(a)
+    teste(filter(base, ano == a), var, escala) |> mutate(ano = a)) |> list_rbind())) |>
+  unnest(tab) |>
+  ungroup()
+
+ano_ref <- max(parametros$anos_base)
+atual <- filter(base, ano == ano_ref)
+
+f1 <- function(x, d = 1) format(round(x, d), nsmall = d, decimal.mark = ",", big.mark = ".")
+sinal <- function(x, d = 1) paste0(if_else(x > 0, "+", ""), f1(x, d))
+leitura <- function(dif, li, ls, pol) {
+  if (is.na(li)) return("sem dados suficientes")
+  if (li <= 0 && ls >= 0) return("diferença não significativa (IC inclui zero)")
+  favoravel <- (dif > 0) == (pol == "maior")
+  if (favoravel) "favorável aos participantes" else "desfavorável aos participantes"
+}
+
+subgrupos <- tribble(
+  ~subgrupo, ~filtro,
+  "Negros", quote(negro),
+  "Indígenas", quote(indigena),
+  "Mulheres", quote(genero == "Mulher"),
+  "Trans ou não binárias", quote(genero == "Trans ou não binária"),
+  "PcD", quote(pcd),
+  "Acima de 60 anos", quote(idade_60),
+  "Com bolsa institucional", quote(bolsa_institucional),
+  "Sem bolsa", quote(!bolsa_institucional),
+  "Em extensão", quote(extensao),
+  "Em monitoria", quote(monitoria),
+  "Em iniciação à docência", quote(iniciacao_docencia),
+  "Em estágio obrigatório", quote(estagio_obrigatorio),
+  "Com emprego formal", quote(emprego_formal),
+  "Com emprego informal", quote(emprego_informal),
+  "Em estágio não obrigatório", quote(estagio_nao_obrigatorio),
+  "Frequentam a noite", quote(turno == "Noite"),
+  "Usam o café do RU", quote(ru_cafe),
+  "Usam o almoço do RU", quote(ru_almoco),
+  "Usam o jantar do RU", quote(ru_jantar),
+  "Recebem auxílio alimentação", quote(auxilio_alimentacao)
+)
+
+por_subgrupo <- function(var, escala) {
+  n_trat <- sum(atual$grupo_teste == "Participantes (tratamento)")
+  pmap(subgrupos, function(subgrupo, filtro) {
+    d <- filter(atual, !!filtro)
+    teste(d, var, escala) |>
+      mutate(subgrupo = subgrupo, peso = n1 / n_trat)
+  }) |>
+    list_rbind() |>
+    mutate(situacao = situacao_n(pmin(n1, n0)),
+           across(c(dif, li, ls), \(x) suprimir(x, pmin(n1, n0))))
+}
+```
+
+```{r}
+aviso_simulado(simulado, "dados/impacto/resultados.csv",
+               "SAG + DEP + COOIACA (participantes) + COOGBA (cotistas) + DEPACESSO/PR4 (vulneráveis)",
+               "Participação no Proiniciar, perfil e resultados acadêmicos de cada estudante foram sorteados; o efeito do programa foi fixado artificialmente na simulação.")
+ficha_html(fichas$impacto, "Ficha do indicador (exemplo do manual)")
+```
+
+## Desenho do teste
+
+| Elemento | Definição |
+|---|---|
+| Tratamento | Estudantes com registro de participação em atividade do Proiniciar no ano de referência |
+| Controle | Estudantes elegíveis às ações do Proiniciar (cotistas e vulneráveis verificados pelo DEPACESSO/PR4) que não participaram |
+| Resultados | Integralização, evasão, participação em projetos (IPA), CR e desempenho acadêmico (aprovação) |
+| Estimando | Diferença simples: média (ou taxa) do tratamento − média do controle, com intervalo de confiança de 95% (teste *t* de Welch) |
+
+::: {.callout-important appearance="simple"}
+Como a participação não é sorteada, a diferença simples mistura o efeito do programa com diferenças de perfil entre os grupos. Ela é o primeiro passo da ficha; a comparação por subgrupos, abaixo, ajuda a ver onde as diferenças se concentram.
+:::
+
+## Resultado em `r ano_ref`
+
+```{r}
+cards <- serie |> filter(ano == ano_ref) |>
+  pmap(function(nome, unidade, polaridade, dif, li, ls, m1, m0, ...) {
+    cartao_resumo(nome, paste(sinal(dif), unidade),
+                  paste0("participantes ", f1(m1), " × controle ", f1(m0),
+                         "<br>IC 95%: ", sinal(li), " a ", sinal(ls),
+                         "<br><strong>", leitura(dif, li, ls, polaridade), "</strong>"),
+                  if (polaridade == "maior") "imp" else "cotas")
+  })
+do.call(linha_resumo, cards)
+```
+
+::: {.fonte}
+Grupos em `r ano_ref`: `r num(sum(atual$grupo_teste == "Participantes (tratamento)"))` participantes e `r num(sum(atual$grupo_teste == "Não participantes (controle)"))` estudantes no controle. Evasão: menor é melhor; demais: maior é melhor.
+:::
+
+## Evolução 2024–2026
+
+::: {.panel-tabset}
+
+```{r}
+#| results: asis
+for (i in seq_len(nrow(resultados))) {
+  r <- resultados[i, ]
+  cat("\n\n###", r$nome, "\n\n")
+  d <- serie |> filter(var == r$var) |>
+    select(ano, m1, m0) |>
+    pivot_longer(c(m1, m0), names_to = "g", values_to = "media") |>
+    mutate(grupo = if_else(g == "m1", "Participantes (tratamento)", "Não participantes (controle)"))
+  fig <- linhas_grupos(d, "ano", "media", "grupo", r$nome, y_formato = ",.1f", simulado = simulado,
+                       hover_fmt = ":,.2f")
+  emitir(fig)
+  dif <- serie |> filter(var == r$var)
+  cat("\n\n::: {.fonte}\nDiferença (participantes − controle): ",
+      paste0(dif$ano, ": ", sinal(dif$dif, 2), " ", r$unidade, " (IC 95% ", sinal(dif$li, 2), " a ",
+             sinal(dif$ls, 2), ")", collapse = "; "), "\n:::\n\n")
+}
+```
+
+:::
+
+## Subgrupos dos impactados pelo Proiniciar
+
+Para cada subgrupo do formulário de perfil, a diferença entre participantes e controle **dentro do subgrupo**, em `r ano_ref`. A coluna "peso" mostra que parte dos participantes pertence ao subgrupo: subgrupos com peso alto e diferença grande são os que mais influenciam a média geral.
+
+::: {.panel-tabset}
+
+```{r}
+#| results: asis
+for (i in seq_len(nrow(resultados))) {
+  r <- resultados[i, ]
+  cat("\n\n###", r$nome, "\n\n")
+  d <- por_subgrupo(r$var, r$escala)
+  fig <- pontos_ic(filter(d, !is.na(dif)), "subgrupo", "dif", "li", "ls",
+                   paste0("Diferença participantes − controle (", r$unidade, ")"),
+                   simulado = simulado, cor = "#00b894")
+  fig$height <- 640
+  emitir(fig)
+  tab <- d |> transmute(subgrupo, n1, n0, peso, m1, m0, dif,
+                        ic = if_else(is.na(li), "—", paste(sinal(li, 2), "a", sinal(ls, 2))), situacao)
+  emitir(
+    tabela(tab, c("Subgrupo", "Particip.", "Controle", "Peso", "Média particip.", "Média controle",
+                  "Diferença", "IC 95%", "Situação"),
+           inteiros = 2:3, pct = 4, dec2 = 5:7, filtro = "none", pagina = 20))
+}
+```
+
+:::
+
+::: {.fonte}
+Pequenos números: diferenças não são publicadas quando um dos grupos tem menos de 10 estudantes e são sinalizadas entre 10 e 29. `r if (simulado) "Dados simulados." else ""`
+:::
+
+## Por centro, unidade e curso
+
+Diferença de **integralização** (indicador da ficha) entre participantes e controle em `r ano_ref`. Use os filtros acima de cada coluna.
+
+```{r}
+recorte <- function(...) {
+  atual |> group_by(...) |>
+    group_modify(function(d, k) teste(d, "integralizacao", 1)) |>
+    ungroup() |>
+    mutate(situacao = situacao_n(pmin(n1, n0)),
+           across(c(dif, li, ls, m1, m0), \(x) suprimir(x, pmin(n1, n0))))
+}
+tab <- bind_rows(
+  recorte(centro) |> mutate(unidade = "(todas)", curso = "(todos)"),
+  recorte(centro, unidade) |> mutate(curso = "(todos)"),
+  recorte(centro, unidade, curso = curso_unidade)
+) |>
+  mutate(across(c(centro, unidade), factor)) |>
+  select(centro, unidade, curso, n1, n0, m1, m0, dif, li, ls, situacao) |>
+  arrange(centro, unidade, curso)
+tabela(tab, c("Centro", "Unidade", "Curso", "Participantes", "Controle", "Integralização participantes (%)",
+              "Integralização controle (%)", "Diferença (p.p.)", "IC 95% inf.", "IC 95% sup.", "Situação"),
+       inteiros = 4:5, dec1 = 6:10)
+```
+
+## Como substituir pelos dados reais
+
+1. **Base de estudantes** (`dados/estudantes/estudantes.csv`): uma linha por estudante e ano, com curso, cotista, vulnerável (DEPACESSO/PR4), participação no Proiniciar (COOIACA) e as variáveis do formulário de perfil usadas nos subgrupos. Colunas na página [Metodologia](metodologia.qmd).
+2. **Resultados acadêmicos** (`dados/impacto/resultados.csv`): `matricula`, `ano`, `integralizacao` (%), `evadiu` (0/1), `cr` (0 a 10), `aprovacao` (%).
+3. **Participação em projetos**: vem da lista de bolsistas da [Dimensão 3 – IPA](ipa.qmd) (`dados/ipa/bolsistas.csv`).

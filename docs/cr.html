@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>CR – Cotas na UERJ</title>
+<title>Coeficiente de Rendimento (CR) – Cotas na UERJ</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -68,6 +68,24 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Procurar"
   }
 }</script>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.10.4/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<link href="site_libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+<script src="site_libs/plotly-locale-pt-BR-2.11.1/pt-br.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="site_libs/datatables-binding-0.31/datatables.js"></script>
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="site_libs/nouislider-7.0.10/jquery.nouislider.min.js"></script>
+<link href="site_libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="site_libs/selectize-0.12.0/selectize.min.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -91,10 +109,6 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Início</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./ingresso.html"> 
 <span class="menu-text">Ingresso</span></a>
   </li>  
@@ -106,30 +120,56 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./evas.html"> 
 <span class="menu-text">Evasão</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./perfil.html"> 
-<span class="menu-text">Perfil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proiniciar" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proiniciar</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proiniciar">    
+        <li>
+    <a class="dropdown-item" href="./perfil.html">
+ <span class="dropdown-text">Perfil dos inscritos</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./geo.html"> 
-<span class="menu-text">Localização</span></a>
+        <li>
+    <a class="dropdown-item" href="./impacto.html">
+ <span class="dropdown-text">Impacto do Proiniciar (D2)</span></a>
   </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-indicadores" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Indicadores</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-indicadores">    
+        <li>
+    <a class="dropdown-item" href="./ipa.html">
+ <span class="dropdown-text">IPA – Participação em projetos (D3)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./inte.html">
+ <span class="dropdown-text">Integralização (D4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./cr.html">
+ <span class="dropdown-text">Coeficiente de Rendimento (D5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./geo.html">
+ <span class="dropdown-text">Localização e deslocamento (D6)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-em-construção" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Em construção</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-em-construção">    
         <li>
-    <a class="dropdown-item" href="./cr.html">
- <span class="dropdown-text">Coeficiente de Rendimento (CR)</span></a>
+    <a class="dropdown-item" href="./cap.html">
+ <span class="dropdown-text">Acompanhamento CAP (D7)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./inte.html">
- <span class="dropdown-text">Integralização</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ipa.html">
- <span class="dropdown-text">Índice de Participação Acadêmica (IPA)</span></a>
+    <a class="dropdown-item" href="./pos.html">
+ <span class="dropdown-text">Pós-graduação (D8)</span></a>
   </li>  
     </ul>
   </li>
@@ -148,20 +188,31 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#diferença-de-cr-por-semestre" id="toc-diferença-de-cr-por-semestre" class="nav-link active" data-scroll-target="#diferença-de-cr-por-semestre">Diferença de CR por semestre</a></li>
+  <li><a href="#cr-médio-por-grupo" id="toc-cr-médio-por-grupo" class="nav-link" data-scroll-target="#cr-médio-por-grupo">CR médio por grupo</a></li>
+  <li><a href="#por-centro-setorial" id="toc-por-centro-setorial" class="nav-link" data-scroll-target="#por-centro-setorial">Por centro setorial</a></li>
+  <li><a href="#por-unidade-acadêmica-e-curso" id="toc-por-unidade-acadêmica-e-curso" class="nav-link" data-scroll-target="#por-unidade-acadêmica-e-curso">Por unidade acadêmica e curso</a></li>
+  <li><a href="#como-substituir-pelos-dados-reais" id="toc-como-substituir-pelos-dados-reais" class="nav-link" data-scroll-target="#como-substituir-pelos-dados-reais">Como substituir pelos dados reais</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">CR</h1>
+<h1 class="title">Coeficiente de Rendimento (CR)</h1>
+<p class="subtitle lead">Dimensão 5 · Diferença entre o CR médio de não cotistas e de cotistas</p>
 </div>
 
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
 
     
   
@@ -174,8 +225,194 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Ainda é necessário obter acesso às informações do SAG referentes ao Coeficiente de Rendimento (CR), que permitam o cruzamento com as demais bases de dados e a construção de indicadores acadêmicos.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="aviso-simulado">
+<div class="aviso-simulado-selo">DADOS SIMULADOS</div>
+<div>Os números desta seção são <strong>simulados</strong> e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. O CR acumulado de cada estudante em cada semestre foi sorteado (escala de 0 a 10). Fonte oficial prevista: <strong>PR-1 (CR) + COOGBA (cotistas)</strong>. Quando os dados reais chegarem, salve-os em <code>dados/cr/cr.csv</code> e gere o site de novo: a simulação deixa de ser usada automaticamente.</div>
+</div>
+</div>
+<div class="cell-output-display">
+<details class="ficha">
+<summary>Ficha do indicador</summary>
+
+<table class="table table-sm ficha-tabela caption-top table-striped small">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nome do indicador</th>
+<td>Diferença entre o CR Médio de Cotistas e Não Cotistas</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tipo</th>
+<td>Resultado</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Objetivo</th>
+<td>Avaliar a redução das diferenças de desempenho</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">O que mede</th>
+<td>Distância entre os CR médios dos dois grupos</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Memória de cálculo</th>
+<td>Diferença de CR = CR médio dos não cotistas − CR médio dos cotistas</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Unidade de medida</th>
+<td>Pontos de CR</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Periodicidade</th>
+<td>Semestral</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Linha de base</th>
+<td>2026</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Meta</th>
+<td>Redução de <strong>[A DEFINIR]</strong> da diferença entre CRs por ano</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Polaridade</th>
+<td>Igual é melhor (diferença próxima de zero)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fonte de dados</th>
+<td>PR-1 + COOGBA</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Responsável</th>
+<td>COOGBA</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ações vinculadas</th>
+<td>Equidade</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Agenda transversal</th>
+<td>Inclusão</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Método de coleta</th>
+<td>Comparação estatística</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Observações</th>
+<td>Valores próximos de zero indicam maior equidade</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kpi-linha">
+<div class="kpi neutro">
+<div class="kpi-rotulo">Diferença de CR – 2026.2</div>
+<div class="kpi-valor">+0,30</div>
+<div class="kpi-detalhe">IC 95%: +0,26 a +0,34<br>não cotistas − cotistas</div>
+</div>
+<div class="kpi cotas">
+<div class="kpi-rotulo">CR médio dos cotistas</div>
+<div class="kpi-valor">6,75</div>
+<div class="kpi-detalhe">6.092 estudantes</div>
+</div>
+<div class="kpi ampla">
+<div class="kpi-rotulo">CR médio dos não cotistas</div>
+<div class="kpi-valor">7,05</div>
+<div class="kpi-detalhe">16.792 estudantes</div>
+</div>
+<div class="kpi neutro">
+<div class="kpi-rotulo">Variação desde 2024.1</div>
+<div class="kpi-valor">-0,22</div>
+<div class="kpi-detalhe">diferença era +0,52<br>igual é melhor: próximo de zero</div>
+</div>
+<div class="kpi imp">
+<div class="kpi-rotulo">Impactados × não impactados</div>
+<div class="kpi-valor">+0,04</div>
+<div class="kpi-detalhe">CR médio dos não impactados − impactados</div>
+</div>
+</div>
+</div>
+</div>
+<section id="diferença-de-cr-por-semestre" class="level2">
+<h2 class="anchored" data-anchor-id="diferença-de-cr-por-semestre">Diferença de CR por semestre</h2>
+<p><strong>Igual é melhor</strong>: quanto mais perto de zero, menor a distância de desempenho entre os grupos. Valores positivos indicam CR médio maior entre não cotistas.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-6defbdae0a5795d94709" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-6defbdae0a5795d94709">{"x":{"visdat":{"116d74118ebc":["function () ","plotlyVisDat"]},"cur_data":"116d74118ebc","attrs":{"116d74118ebc":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"ymin":[0.4745823593556468,0.43817939310388887,0.40052781987335717,0.33947520236596129,0.29290673934208433,0.25882909603920251],"ymax":[0.56436600874642429,0.51630602716772067,0.48793832766609124,0.41803153135014282,0.38191740731694646,0.3369796108033179],"type":"scatter","mode":"lines","hoveron":"points","fill":"toself","name":"UERJ (IC 95%)","fillcolor":"#0e3d7e22","line":{"width":0},"hoverinfo":"skip","showlegend":false,"legendgroup":"UERJ","inherit":true},"116d74118ebc.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"y":[0.51947418405103551,0.47724271013580477,0.44423307376972421,0.37875336685805205,0.33741207332951539,0.2979043534212602],"type":"scatter","mode":"lines+markers","name":"UERJ","legendgroup":"UERJ","line":{"color":"#0e3d7e","width":2.5},"marker":{"color":"#0e3d7e","size":8},"hovertemplate":"UERJ: %{y:.2f}<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":10,"l":10,"t":10,"r":10},"separators":",.","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif","size":13,"color":"#191919"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"bgcolor":"white","bordercolor":"#d0d0d0","font":{"color":"#191919"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"tickcolor":"#c9c9c9","linecolor":"#c9c9c9","tickfont":{"color":"#666666"},"fixedrange":true,"type":"category","categoryorder":"array","categoryarray":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"]},"yaxis":{"domain":[0,1],"automargin":true,"title":{"text":"Diferença de CR (pontos)","font":{"color":"#666666","size":12}},"tickformat":".2f","gridcolor":"#ececec","zeroline":false,"tickfont":{"color":"#666666"},"fixedrange":true,"rangemode":"tozero"},"showlegend":false,"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.14999999999999999,"yanchor":"top","title":{"text":""},"traceorder":"normal"},"annotations":[{"text":"DADOS SIMULADOS","xref":"paper","yref":"paper","x":0.5,"y":0.5,"showarrow":false,"textangle":-18,"font":{"size":44,"color":"rgba(200, 40, 40, 0.10)"}}],"shapes":[{"type":"line","xref":"paper","yref":"y","x0":0,"x1":1,"y0":0,"y1":0,"line":{"color":"#191919","width":1,"dash":"dot"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displaylogo":false,"modeBarButtonsToRemove":["select2d","lasso2d","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d","hoverClosestCartesian","hoverCompareCartesian","toggleSpikelines"]},"data":[{"fillcolor":"#0e3d7e22","x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2","2026.2","2026.2","2026.1","2025.2","2025.1","2024.2","2024.1"],"type":"scatter","mode":"lines","hoveron":"points","fill":"toself","name":"UERJ (IC 95%)","line":{"color":"rgba(31,119,180,1)","width":0},"hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"showlegend":false,"legendgroup":"UERJ","y":[0.4745823593556468,0.43817939310388887,0.40052781987335717,0.33947520236596129,0.29290673934208433,0.25882909603920251,0.25882909603920251,0.3369796108033179,0.38191740731694646,0.41803153135014282,0.48793832766609124,0.51630602716772067,0.56436600874642429],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"y":[0.51947418405103551,0.47724271013580477,0.44423307376972421,0.37875336685805205,0.33741207332951539,0.2979043534212602],"type":"scatter","mode":"lines+markers","name":"UERJ","legendgroup":"UERJ","line":{"color":"#0e3d7e","width":2.5},"marker":{"color":"#0e3d7e","size":8,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["UERJ: %{y:.2f}<extra><\/extra>","UERJ: %{y:.2f}<extra><\/extra>","UERJ: %{y:.2f}<extra><\/extra>","UERJ: %{y:.2f}<extra><\/extra>","UERJ: %{y:.2f}<extra><\/extra>","UERJ: %{y:.2f}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="fonte">
+<p>Área sombreada: intervalo de confiança de 95% (teste <em>t</em> de Welch). CR acumulado; população: estudantes a partir do 2º semestre, sem trancamento total.</p>
+</div>
+</section>
+<section id="cr-médio-por-grupo" class="level2">
+<h2 class="anchored" data-anchor-id="cr-médio-por-grupo">CR médio por grupo</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-21cf54eefd85dea4cc1c" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-21cf54eefd85dea4cc1c">{"x":{"visdat":{"116dde8ae08":["function () ","plotlyVisDat"]},"cur_data":"116dde8ae08","attrs":{"116dde8ae08":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"y":[6.5325817664054329,6.5859662984350917,6.610230997533284,6.6806465864969491,6.7279360182404755,6.7501681772502691],"type":"scatter","mode":"lines+markers","name":"Cotistas","legendgroup":"Cotistas","line":{"color":"#f47230","width":2.5},"marker":{"color":"#f47230","size":8},"hovertemplate":"Cotistas: %{y:.2f}<extra><\/extra>","inherit":true},"116dde8ae08.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"y":[7.0520559504564684,7.0632090085708965,7.0544640713030082,7.0593999533550011,7.0653480915699909,7.0480725306715293],"type":"scatter","mode":"lines+markers","name":"Não cotistas","legendgroup":"Não cotistas","line":{"color":"#257de0","width":2.5},"marker":{"color":"#257de0","size":8},"hovertemplate":"Não cotistas: %{y:.2f}<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":10,"l":10,"t":10,"r":10},"separators":",.","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif","size":13,"color":"#191919"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"bgcolor":"white","bordercolor":"#d0d0d0","font":{"color":"#191919"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"tickcolor":"#c9c9c9","linecolor":"#c9c9c9","tickfont":{"color":"#666666"},"fixedrange":true,"type":"category","categoryorder":"array","categoryarray":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"]},"yaxis":{"domain":[0,1],"automargin":true,"title":{"text":"CR médio (0 a 10)","font":{"color":"#666666","size":12}},"tickformat":".1f","gridcolor":"#ececec","zeroline":false,"tickfont":{"color":"#666666"},"fixedrange":true,"rangemode":"normal"},"showlegend":true,"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.14999999999999999,"yanchor":"top","title":{"text":""},"traceorder":"normal"},"annotations":[{"text":"DADOS SIMULADOS","xref":"paper","yref":"paper","x":0.5,"y":0.5,"showarrow":false,"textangle":-18,"font":{"size":44,"color":"rgba(200, 40, 40, 0.10)"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displaylogo":false,"modeBarButtonsToRemove":["select2d","lasso2d","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d","hoverClosestCartesian","hoverCompareCartesian","toggleSpikelines"]},"data":[{"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"y":[6.5325817664054329,6.5859662984350917,6.610230997533284,6.6806465864969491,6.7279360182404755,6.7501681772502691],"type":"scatter","mode":"lines+markers","name":"Cotistas","legendgroup":"Cotistas","line":{"color":"#f47230","width":2.5},"marker":{"color":"#f47230","size":8,"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["Cotistas: %{y:.2f}<extra><\/extra>","Cotistas: %{y:.2f}<extra><\/extra>","Cotistas: %{y:.2f}<extra><\/extra>","Cotistas: %{y:.2f}<extra><\/extra>","Cotistas: %{y:.2f}<extra><\/extra>","Cotistas: %{y:.2f}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024.1","2024.2","2025.1","2025.2","2026.1","2026.2"],"y":[7.0520559504564684,7.0632090085708965,7.0544640713030082,7.0593999533550011,7.0653480915699909,7.0480725306715293],"type":"scatter","mode":"lines+markers","name":"Não cotistas","legendgroup":"Não cotistas","line":{"color":"#257de0","width":2.5},"marker":{"color":"#257de0","size":8,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["Não cotistas: %{y:.2f}<extra><\/extra>","Não cotistas: %{y:.2f}<extra><\/extra>","Não cotistas: %{y:.2f}<extra><\/extra>","Não cotistas: %{y:.2f}<extra><\/extra>","Não cotistas: %{y:.2f}<extra><\/extra>","Não cotistas: %{y:.2f}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="por-centro-setorial" class="level2">
+<h2 class="anchored" data-anchor-id="por-centro-setorial">Por centro setorial</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-99e11d6eaedba8b757e7" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-99e11d6eaedba8b757e7">{"x":{"visdat":{"116dcb53cae":["function () ","plotlyVisDat"]},"cur_data":"116dcb53cae","attrs":{"116dcb53cae":{"y":["CBI – Centro Biomédico","CEH – Centro de Educação e Humanidades","CCS – Centro de Ciências Sociais","CTC – Centro de Tecnologia e Ciências"],"x":[0.26800442287712301,0.28383684555974487,0.31192266337021834,0.33923137226471756],"mode":"markers","marker":{"color":"#0e3d7e","size":9},"error_x":{"type":"data","symmetric":false,"array":[0.10374896462743427,0.06932203558453276,0.07807049537365307,0.076125886274648336],"arrayminus":[0.10374896462743427,0.06932203558453276,0.078070495373653043,0.076125886274648336],"color":"#9c9c9c","thickness":1.5,"width":0},"hovertemplate":"%{y}: %{x:.2f}<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":10,"l":10,"t":10,"r":10},"separators":",.","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif","size":13,"color":"#191919"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"closest","hoverlabel":{"bgcolor":"white","bordercolor":"#d0d0d0","font":{"color":"#191919"}},"xaxis":{"domain":[0,1],"automargin":true,"title":{"text":"Diferença de CR em 2026.2 (não cotistas − cotistas)","font":{"color":"#666666","size":12}},"showgrid":true,"zeroline":false,"tickcolor":"#c9c9c9","linecolor":"#c9c9c9","tickfont":{"color":"#666666"},"fixedrange":true,"gridcolor":"#ececec"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","tickformat":[],"gridcolor":"#ececec","zeroline":false,"tickfont":{"color":"#666666"},"fixedrange":true,"rangemode":[],"type":"category","categoryorder":"array","categoryarray":["CBI – Centro Biomédico","CEH – Centro de Educação e Humanidades","CCS – Centro de Ciências Sociais","CTC – Centro de Tecnologia e Ciências"]},"showlegend":false,"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.14999999999999999,"yanchor":"top","title":{"text":""},"traceorder":"normal"},"shapes":[{"type":"line","xref":"x","yref":"paper","x0":0,"x1":0,"y0":0,"y1":1,"line":{"color":"#191919","width":1,"dash":"dot"}}],"annotations":[{"text":"DADOS SIMULADOS","xref":"paper","yref":"paper","x":0.5,"y":0.5,"showarrow":false,"textangle":-18,"font":{"size":44,"color":"rgba(200, 40, 40, 0.10)"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displaylogo":false,"modeBarButtonsToRemove":["select2d","lasso2d","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d","hoverClosestCartesian","hoverCompareCartesian","toggleSpikelines"]},"data":[{"y":["CBI – Centro Biomédico","CEH – Centro de Educação e Humanidades","CCS – Centro de Ciências Sociais","CTC – Centro de Tecnologia e Ciências"],"x":[0.26800442287712301,0.28383684555974487,0.31192266337021834,0.33923137226471756],"mode":"markers","marker":{"color":"#0e3d7e","size":9,"line":{"color":"rgba(31,119,180,1)"}},"error_x":{"color":"#9c9c9c","type":"data","symmetric":false,"array":[0.10374896462743427,0.06932203558453276,0.07807049537365307,0.076125886274648336],"arrayminus":[0.10374896462743427,0.06932203558453276,0.078070495373653043,0.076125886274648336],"thickness":1.5,"width":0},"hovertemplate":["%{y}: %{x:.2f}<extra><\/extra>","%{y}: %{x:.2f}<extra><\/extra>","%{y}: %{x:.2f}<extra><\/extra>","%{y}: %{x:.2f}<extra><\/extra>"],"type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="por-unidade-acadêmica-e-curso" class="level2">
+<h2 class="anchored" data-anchor-id="por-unidade-acadêmica-e-curso">Por unidade acadêmica e curso</h2>
+<p>Use os filtros acima de cada coluna. Recortes com menos de 10 estudantes em um dos grupos não são publicados.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-10143f8f2d6c448ec71f" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-10143f8f2d6c448ec71f">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"factor\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"width: 100%; display: none;\">\n      <select multiple=\"multiple\" style=\"width: 100%;\" data-options=\"[&quot;CBI&quot;,&quot;CCS&quot;,&quot;CEH&quot;,&quot;CTC&quot;]\"><\/select>\n    <\/div>\n  <\/td>\n  <td data-type=\"factor\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"width: 100%; display: none;\">\n      <select multiple=\"multiple\" style=\"width: 100%;\" data-options=\"[&quot;ART&quot;,&quot;DIR&quot;,&quot;EDU&quot;,&quot;ENF&quot;,&quot;ESDI&quot;,&quot;FAF&quot;,&quot;FAOC&quot;,&quot;FAT&quot;,&quot;FCBS&quot;,&quot;FCE&quot;,&quot;FCEE&quot;,&quot;FCM&quot;,&quot;FCS&quot;,&quot;FEBF&quot;,&quot;FEN&quot;,&quot;FFP&quot;,&quot;FGEL&quot;,&quot;FIS&quot;,&quot;FSS&quot;,&quot;IBRAG&quot;,&quot;ICS&quot;,&quot;IEFD&quot;,&quot;IFCH&quot;,&quot;IGEOG&quot;,&quot;ILE&quot;,&quot;IME&quot;,&quot;IPRJ&quot;,&quot;NUT&quot;,&quot;ODO&quot;,&quot;PSI&quot;,&quot;QUI&quot;]\"><\/select>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"625\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"5.93309461464376\" data-max=\"7.40809828502582\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"10\" data-max=\"2013\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"6.82416993583792\" data-max=\"7.28236873440398\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"number\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"-0.424782608550232\" data-max=\"0.956895389960743\" data-scale=\"15\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","data":[["CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CBI","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CCS","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CEH","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC","CTC"],["ENF","ENF","FCBS","FCBS","FCBS","FCM","FCM","IBRAG","IBRAG","NUT","NUT","NUT","ODO","ODO","DIR","DIR","FAF","FAF","FAF","FCE","FCE","FSS","FSS","ICS","ICS","IFCH","IFCH","IFCH","IFCH","IFCH","ART","ART","ART","EDU","EDU","FCS","FCS","FCS","FEBF","FEBF","FEBF","FEBF","FEBF","FEBF","FFP","FFP","FFP","FFP","FFP","FFP","FFP","FFP","IEFD","IEFD","ILE","ILE","ILE","ILE","ILE","ILE","ILE","ILE","ILE","ILE","PSI","PSI","ESDI","ESDI","ESDI","FAOC","FAOC","FAT","FAT","FAT","FAT","FAT","FCEE","FCEE","FCEE","FCEE","FCEE","FCEE","FCEE","FEN","FEN","FEN","FEN","FEN","FGEL","FGEL","FIS","FIS","IGEOG","IGEOG","IGEOG","IGEOG","IME","IME","IME","IME","IME","IPRJ","IPRJ","IPRJ","QUI","QUI","QUI"],["(todos os cursos da unidade)","Enfermagem (ENF)","(todos os cursos da unidade)","Ciências Biológicas (FCBS)","Farmácia (FCBS)","(todos os cursos da unidade)","Medicina (FCM)","(todos os cursos da unidade)","Ciências Biológicas (IBRAG)","(todos os cursos da unidade)","Fisioterapia (NUT)","Nutrição (NUT)","(todos os cursos da unidade)","Odontologia (ODO)","(todos os cursos da unidade)","Direito (DIR)","(todos os cursos da unidade)","Administração (FAF)","Ciências Contábeis (FAF)","(todos os cursos da unidade)","Ciências Econômicas (FCE)","(todos os cursos da unidade)","Serviço Social (FSS)","(todos os cursos da unidade)","Ciências Sociais (ICS)","(todos os cursos da unidade)","Arqueologia (IFCH)","Filosofia (IFCH)","História (IFCH)","Relações Internacionais (IFCH)","(todos os cursos da unidade)","Artes Visuais (ART)","História da Arte (ART)","(todos os cursos da unidade)","Pedagogia (EDU)","(todos os cursos da unidade)","Jornalismo (FCS)","Relações Públicas (FCS)","(todos os cursos da unidade)","Cinema e Audiovisual (FEBF)","Geografia (FEBF)","História (FEBF)","Matemática (FEBF)","Pedagogia (FEBF)","(todos os cursos da unidade)","Ciências Biológicas (FFP)","Geografia (FFP)","História (FFP)","Letras - Port / Inglês (FFP)","Letras - Port / Literatura (FFP)","Matemática (FFP)","Pedagogia (FFP)","(todos os cursos da unidade)","Educação Física (IEFD)","(todos os cursos da unidade)","Letras - Inglês (ILE)","Letras - Port / Alemão (ILE)","Letras - Port / Espanhol (ILE)","Letras - Port / Francês (ILE)","Letras - Port / Grego (ILE)","Letras - Port / Italiano (ILE)","Letras - Port / Japonês (ILE)","Letras - Port / Latim (ILE)","Letras - Port / Literatura (ILE)","(todos os cursos da unidade)","Psicologia (PSI)","(todos os cursos da unidade)","Arquitetura e Urbanismo (ESDI)","Design (ESDI)","(todos os cursos da unidade)","Oceanografia (FAOC)","(todos os cursos da unidade)","Engenharia (FAT)","Engenharia Mecânica (FAT)","Engenharia Química (FAT)","Engenharia de Produção (FAT)","(todos os cursos da unidade)","Ciência da Computação (FCEE)","Engenharia Metalúrgica (FCEE)","Engenharia de Materiais (FCEE)","Engenharia de Produção (FCEE)","Tec Análise e Desenv. Sistemas (FCEE)","Tecnologia em Construção Naval (FCEE)","(todos os cursos da unidade)","Eng. Ambiental e Sanitária (FEN)","Eng. de Energias Renováveis (FEN)","Engenharia (FEN)","Engenharia de Produção (FEN)","(todos os cursos da unidade)","Geologia (FGEL)","(todos os cursos da unidade)","Física (FIS)","(todos os cursos da unidade)","Ciências Ambientais (IGEOG)","Geografia (IGEOG)","Turismo (IGEOG)","(todos os cursos da unidade)","Ciência da Computação (IME)","Ciências Atuariais (IME)","Estatística (IME)","Matemática (IME)","(todos os cursos da unidade)","Engenharia (IPRJ)","Engenharia de Computação (IPRJ)","(todos os cursos da unidade)","Engenharia Química (QUI)","Química (QUI)"],[155,155,165,92,73,257,257,191,191,179,12,167,123,123,625,625,329,189,140,143,143,149,149,96,96,308,16,31,185,76,145,129,16,371,371,207,107,100,228,15,39,22,12,140,315,43,46,44,32,39,17,94,149,149,289,76,10,43,18,5,36,17,7,77,200,200,118,42,76,14,14,32,0,10,9,13,247,60,21,25,57,54,30,336,41,1,265,29,17,17,53,53,138,5,89,44,351,232,16,27,76,47,23,24,115,84,31],[6.82464572042932,6.82464572042932,6.823651284186443,6.842958061130378,6.799319455709155,6.75670956426809,6.75670956426809,6.857910721194539,6.857910721194539,6.850794032512745,7.219361709478412,6.82431012758108,6.689666854317909,6.689666854317909,6.778070560549473,6.778070560549473,6.780910058750504,6.691042951009229,6.902230654201227,6.866527161581237,6.866527161581237,6.785369818590243,6.785369818590243,6.547716453702324,6.547716453702324,6.652299224971654,7.03902960671807,6.889196136645373,6.632840581291262,6.521619734327503,6.790335374539222,6.776212865356467,6.904198104825184,6.739802231613067,6.739802231613067,6.780744877708091,6.680756435402227,6.887732510975368,6.763266942270681,6.422017123357487,6.718922229333814,6.683583456619476,6.883749699200505,6.814377190052141,6.690936414939981,7.102916474239379,6.947105698168917,6.770001448863118,6.607199040493904,6.297907927987568,6.778024464409538,6.515930234742245,6.722350067603144,6.722350067603144,6.810683393176287,6.714124612098898,5.993345114797333,6.740617635943532,6.863821050217447,null,6.979796915060231,6.632370772989528,null,6.986745775564645,6.80222217386132,6.80222217386132,6.671237940795863,6.662707409915932,6.675952181545298,6.65605511956324,6.65605511956324,6.420392683982477,null,6.903460944575945,null,5.933094614643757,6.635306178818732,6.246903388742288,6.425123622014299,6.94726345590607,6.673233682886616,6.820219838929443,6.894368305233683,6.684921220256116,6.776961137131308,null,6.616006551554142,7.123855295575497,6.280055300410281,6.280055300410281,6.850870632166119,6.850870632166119,6.585543592415052,null,6.687520108035293,6.428662659092349,6.75128184012094,6.712890577011117,7.08049689231191,6.554141231530941,6.86920458536243,7.22379078628602,7.031469918035798,7.408098285025817,6.762786522597669,6.727866712838138,6.85740794259124],[186,186,355,203,152,317,317,319,319,229,18,211,139,139,738,738,718,342,376,465,465,263,263,317,317,867,132,324,310,101,316,196,120,1111,1111,258,130,128,743,37,175,75,75,381,1481,215,183,263,210,169,118,323,411,411,1043,225,57,133,125,40,111,71,44,237,212,212,265,173,92,128,128,353,10,111,123,109,690,187,74,67,105,187,70,2013,240,25,1615,133,118,118,391,391,501,68,298,135,1088,272,139,191,486,361,222,139,396,251,145],[7.073627202252154,7.073627202252154,7.110883299656338,7.124674788858362,7.092464402893109,6.879302540794801,6.879302540794801,7.126593187605558,7.126593187605558,7.171423569729679,7.10751195091038,7.176875745742699,7.109501613219209,7.109501613219209,7.023121543679578,7.023121543679578,7.149078576411226,7.171332376975231,7.128837087600349,7.076924300008305,7.076924300008305,7.042442130389037,7.042442130389037,7.028121371794874,7.028121371794874,7.033315266371142,7.150515634336973,6.923169657603018,7.017387293461676,7.282368734403985,6.959496950169914,6.988921845318354,6.911436288094128,7.005602516998002,7.005602516998002,7.144389500932497,7.119460175960413,7.169708346607269,6.951610704236361,7.065448730226008,6.872591661222449,7.017738841249652,6.954218024528293,6.963319802052441,7.098590030786835,7.202035334982229,7.177869557844786,7.042405649139711,7.029152499412645,6.998176290796954,7.161347708266191,7.105320669250876,7.113083738700615,7.113083738700615,7.031347760562463,7.025899786922997,6.950240504758075,7.139526267709897,6.98319692430116,null,7.128837956420363,7.100288588397385,null,7.00856409368783,7.08331345059056,7.08331345059056,6.829949006510526,6.824169935837921,6.840816172014446,7.080202324454829,7.080202324454829,6.971582102594741,null,7.186438164471928,null,6.872109926966979,7.0408042525468,7.0499535606337,7.071940344989684,7.107740972874621,7.133838865505663,6.997926313415389,6.894372660288309,7.024877360335923,7.146119132388865,null,7.005942247094873,6.950821463830567,6.846410983296895,6.846410983296895,7.031582285737873,7.031582285737873,7.121640041961228,null,7.160994888835826,7.08829258493078,7.081875351009814,7.077368543647668,7.085173932290066,7.132933983217075,7.063388005439777,7.08411990427435,7.147236064923125,6.983315676475586,7.108973035445533,7.052971120600855,7.205914281142185],[0.2489814818228338,0.2489814818228338,0.2872320154698951,0.281716727727984,0.2931449471839542,0.1225929765267111,0.1225929765267111,0.2686824664110192,0.2686824664110192,0.3206295372169343,-0.1118497585680318,0.352565618161619,0.4198347589013007,0.4198347589013007,0.2450509831301044,0.2450509831301044,0.3681685176607212,0.480289425966002,0.2266064333991222,0.2103971384270684,0.2103971384270684,0.2570723117987939,0.2570723117987939,0.4804049180925496,0.4804049180925496,0.3810160413994881,0.1114860276189029,0.03397352095764461,0.3845467121704136,0.7607490000764816,0.1691615756306923,0.2127089799618878,0.007238183268944098,0.2658002853849357,0.2658002853849357,0.3636446232244053,0.4387037405581857,0.2819758356319015,0.1883437619656805,0.6434316068685204,0.1536694318886349,0.3341553846301757,0.0704683253277878,0.1489426120003001,0.4076536158468542,0.09911886074285015,0.2307638596758688,0.2724042002765934,0.4219534589187415,0.7002683628093855,0.383323243856653,0.5893904345086307,0.3907336710974709,0.3907336710974709,0.2206643673861759,0.3117751748240991,0.9568953899607422,0.398908631766365,0.1193758740837136,null,0.1490410413601317,0.4679178154078567,null,0.02181831812318435,0.2810912767292395,0.2810912767292395,0.1587110657146633,0.1614625259219897,0.164863990469148,0.4241472048915895,0.4241472048915895,0.5511894186122639,null,0.2829772198959821,null,0.9390153123232219,0.4054980737280678,0.803050171891412,0.6468167229753847,0.1604775169685517,0.4606051826190471,0.1777064744859462,4.355054626259403e-06,0.3399561400798072,0.3691579952575568,null,0.3899356955407312,-0.17303383174493,0.5663556828866136,0.5663556828866136,0.1807116535717537,0.1807116535717537,0.5360964495461751,null,0.4734747808005331,0.6596299258384315,0.3305935108888747,0.3644779666365512,0.004677039978155939,0.5787927516861346,0.1941834200773478,-0.1396708820116705,0.115766146887327,-0.4247826085502311,0.3461865128478641,0.3251044077627174,0.348506338550945],["-0,03 a +0,53","-0,03 a +0,53","+ 0,04 a +0,54","-0,06 a +0,63","-0,08 a +0,66","-0,09 a +0,33","-0,09 a +0,33","+ 0,03 a +0,51","+ 0,03 a +0,51","+ 0,06 a +0,58","-1,22 a +0,99","+ 0,08 a +0,62","+ 0,09 a +0,75","+ 0,09 a +0,75","+ 0,10 a +0,39","+ 0,10 a +0,39","+ 0,19 a +0,54","+ 0,23 a +0,73","-0,02 a +0,47","-0,03 a +0,45","-0,03 a +0,45","-0,01 a +0,52","-0,01 a +0,52","+ 0,16 a +0,80","+ 0,16 a +0,80","+ 0,21 a +0,55","-0,67 a +0,89","-0,53 a +0,59","+ 0,14 a +0,63","+ 0,40 a +1,13","-0,09 a +0,43","-0,08 a +0,51","-0,59 a +0,60","+ 0,10 a +0,43","+ 0,10 a +0,43","+ 0,12 a +0,61","+ 0,09 a +0,79","-0,06 a +0,63"," 0,00 a +0,38","-0,15 a +1,43","-0,33 a +0,64","-0,29 a +0,96","-0,60 a +0,74","-0,10 a +0,40","+ 0,25 a +0,56","-0,37 a +0,56","-0,21 a +0,67","-0,15 a +0,70","-0,06 a +0,90","+ 0,30 a +1,10","-0,20 a +0,97","+ 0,29 a +0,89","+ 0,15 a +0,63","+ 0,15 a +0,63","+ 0,04 a +0,40","-0,08 a +0,70","+ 0,09 a +1,83","-0,05 a +0,85","-0,55 a +0,79","—","-0,36 a +0,65","-0,29 a +1,22","—","-0,33 a +0,37","+ 0,02 a +0,54","+ 0,02 a +0,54","-0,15 a +0,46","-0,34 a +0,66","-0,25 a +0,58","-0,55 a +1,40","-0,55 a +1,40","+ 0,09 a +1,02","—","-0,70 a +1,27","—","+ 0,37 a +1,50","+ 0,21 a +0,60","+ 0,38 a +1,23","-0,10 a +1,40","-0,44 a +0,76","+ 0,03 a +0,90","-0,16 a +0,52","-0,61 a +0,61","+ 0,19 a +0,49","-0,08 a +0,82","—","+ 0,22 a +0,55","-0,75 a +0,41","-0,05 a +1,18","-0,05 a +1,18","-0,14 a +0,50","-0,14 a +0,50","+ 0,28 a +0,79","—","+ 0,15 a +0,79","+ 0,20 a +1,12","+ 0,17 a +0,50","+ 0,13 a +0,60","-0,83 a +0,84","-0,05 a +1,21","-0,17 a +0,56","-0,51 a +0,24","-0,35 a +0,58","-1,03 a +0,18","+ 0,04 a +0,65","-0,03 a +0,68","-0,26 a +0,96"],["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","ok","ok","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","baixa quantidade (n &lt; 30)","não publicado (n &lt; 10)","ok","baixa quantidade (n &lt; 30)","não publicado (n &lt; 10)","ok","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","ok","não publicado (n &lt; 10)","baixa quantidade (n &lt; 30)","não publicado (n &lt; 10)","baixa quantidade (n &lt; 30)","ok","ok","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","ok","ok","ok","ok","ok","não publicado (n &lt; 10)","ok","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","ok","ok","ok","não publicado (n &lt; 10)","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","ok","ok","baixa quantidade (n &lt; 30)","baixa quantidade (n &lt; 30)","ok","ok","ok"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Centro<\/th>\n      <th>Unidade<\/th>\n      <th>Curso<\/th>\n      <th>Cotistas<\/th>\n      <th>CR cotistas<\/th>\n      <th>Não cotistas<\/th>\n      <th>CR não cotistas<\/th>\n      <th>Diferença<\/th>\n      <th>IC 95%<\/th>\n      <th>Situação<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"dom":"tip","scrollX":true,"language":{"info":"_START_ a _END_ de _TOTAL_ linhas","paginate":{"previous":"Anterior","next":"Próxima"},"zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)"},"columnDefs":[{"targets":3,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":5,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 2, 3, \".\", \",\", null);\n  }"},{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 2, 3, \".\", \",\", null);\n  }"},{"targets":7,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 2, 3, \".\", \",\", null);\n  }"},{"className":"dt-right","targets":[3,4,5,6,7]},{"name":"centro","targets":0},{"name":"unidade","targets":1},{"name":"curso","targets":2},{"name":"n_c","targets":3},{"name":"cr_c","targets":4},{"name":"n_nc","targets":5},{"name":"cr_nc","targets":6},{"name":"dif","targets":7},{"name":"ic","targets":8},{"name":"situacao","targets":9}],"order":[],"autoWidth":false,"orderClasses":false,"orderCellsTop":true,"lengthMenu":[10,15,25,50,100]}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render","options.columnDefs.4.render"],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="como-substituir-pelos-dados-reais" class="level2">
+<h2 class="anchored" data-anchor-id="como-substituir-pelos-dados-reais">Como substituir pelos dados reais</h2>
+<p>A ficha prevê dois níveis de acesso aos dados da PR-1:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nível</th>
+<th>Dados</th>
+<th>Arquivo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A – Microdados</td>
+<td>Por estudante: <code>matricula</code>, <code>semestre</code> (ex.: 2025.1), <code>centro</code>, <code>unidade</code>, <code>curso</code>, <code>curso_unidade</code>, <code>cotista</code> (TRUE/FALSE), <code>impactado</code> (TRUE/FALSE), <code>cr_acumulado</code></td>
+<td><code>dados/cr/cr.csv</code></td>
+</tr>
+<tr class="even">
+<td>B – Tabelas agregadas</td>
+<td>Por curso × semestre × grupo: número de estudantes, média e desvio-padrão do CR</td>
+<td>a combinar</td>
+</tr>
+</tbody>
+</table>
+<p>Com o nível B a diferença e o intervalo de confiança também podem ser calculados: a média de cada grupo é a média dos cursos ponderada pelo número de estudantes, e a variância combina a variância dentro dos cursos com a variação entre as médias dos cursos.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -582,7 +819,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Dados: Sistema Acadêmico de Graduação (SAG/UERJ).</p>
+<p>DEPAFIRMA · PR4 · UERJ. Dados: SAG/UERJ e setores parceiros; páginas sinalizadas usam dados simulados.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -68,6 +68,20 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Procurar"
   }
 }</script>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.10.4/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<link href="site_libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+<script src="site_libs/plotly-locale-pt-BR-2.11.1/pt-br.js"></script>
+<link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="site_libs/datatables-binding-0.31/datatables.js"></script>
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -91,10 +105,6 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Início</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./ingresso.html"> 
 <span class="menu-text">Ingresso</span></a>
   </li>  
@@ -106,30 +116,56 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./evas.html"> 
 <span class="menu-text">Evasão</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./perfil.html"> 
-<span class="menu-text">Perfil</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proiniciar" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proiniciar</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proiniciar">    
+        <li>
+    <a class="dropdown-item" href="./perfil.html">
+ <span class="dropdown-text">Perfil dos inscritos</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./geo.html" aria-current="page"> 
-<span class="menu-text">Localização</span></a>
+        <li>
+    <a class="dropdown-item" href="./impacto.html">
+ <span class="dropdown-text">Impacto do Proiniciar (D2)</span></a>
   </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-indicadores" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Indicadores</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-indicadores">    
+        <li>
+    <a class="dropdown-item" href="./ipa.html">
+ <span class="dropdown-text">IPA – Participação em projetos (D3)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./inte.html">
+ <span class="dropdown-text">Integralização (D4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./cr.html">
+ <span class="dropdown-text">Coeficiente de Rendimento (D5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./geo.html">
+ <span class="dropdown-text">Localização e deslocamento (D6)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-em-construção" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Em construção</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-em-construção">    
         <li>
-    <a class="dropdown-item" href="./cr.html">
- <span class="dropdown-text">Coeficiente de Rendimento (CR)</span></a>
+    <a class="dropdown-item" href="./cap.html">
+ <span class="dropdown-text">Acompanhamento CAP (D7)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./inte.html">
- <span class="dropdown-text">Integralização</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ipa.html">
- <span class="dropdown-text">Índice de Participação Acadêmica (IPA)</span></a>
+    <a class="dropdown-item" href="./pos.html">
+ <span class="dropdown-text">Pós-graduação (D8)</span></a>
   </li>  
     </ul>
   </li>
@@ -148,11 +184,23 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#indicador-tempo-médio-estimado-de-deslocamento" id="toc-indicador-tempo-médio-estimado-de-deslocamento" class="nav-link active" data-scroll-target="#indicador-tempo-médio-estimado-de-deslocamento">Indicador: tempo médio estimado de deslocamento</a>
+  <ul class="collapse">
+  <li><a href="#regiões-mais-ocupadas" id="toc-regiões-mais-ocupadas" class="nav-link" data-scroll-target="#regiões-mais-ocupadas">Regiões mais ocupadas</a></li>
+  <li><a href="#evolução-20242026" id="toc-evolução-20242026" class="nav-link" data-scroll-target="#evolução-20242026">Evolução 2024–2026</a></li>
+  <li><a href="#por-campus-e-turno" id="toc-por-campus-e-turno" class="nav-link" data-scroll-target="#por-campus-e-turno">Por campus e turno</a></li>
+  <li><a href="#como-substituir-pelos-dados-reais" id="toc-como-substituir-pelos-dados-reais" class="nav-link" data-scroll-target="#como-substituir-pelos-dados-reais">Como substituir pelos dados reais</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -161,7 +209,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
 
     
   
@@ -190,8 +238,165 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+<section id="indicador-tempo-médio-estimado-de-deslocamento" class="level2">
+<h2 class="anchored" data-anchor-id="indicador-tempo-médio-estimado-de-deslocamento">Indicador: tempo médio estimado de deslocamento</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="aviso-simulado">
+<div class="aviso-simulado-selo">DADOS SIMULADOS</div>
+<div>Os números desta seção são <strong>simulados</strong> e servem apenas para testar a metodologia da ficha. Não representam a realidade da UERJ. A região de moradia de cada estudante e o tempo em transporte público foram sorteados a partir da distância aproximada até o campus. Fonte oficial prevista: <strong>SAG (CEP e campus do curso) + registros do Proiniciar + GTFS</strong>. Quando os dados reais chegarem, salve-os em <code>dados/geo/deslocamento.csv</code> e gere o site de novo: a simulação deixa de ser usada automaticamente.</div>
+</div>
+</div>
+<div class="cell-output-display">
+<details class="ficha">
+<summary>Ficha do indicador (proposta)</summary>
+
+<table class="table table-sm ficha-tabela caption-top table-striped small">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nome do indicador</th>
+<td>Tempo Médio Estimado de Deslocamento por Região mais Ocupada por Cotistas e Impactados pelo Proiniciar</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Objetivo</th>
+<td>Estimar o tempo de deslocamento entre a residência e o campus nas regiões de maior concentração de cotistas e impactados pelo Proiniciar, para subsidiar ações de permanência</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Tipo</th>
+<td>Contexto (diagnóstico)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Meta(s)</th>
+<td><strong>[A DEFINIR]</strong>. Por ser diagnóstico, pode não ter meta numérica.</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">O que mede</th>
+<td>Tempo médio estimado, em transporte público, entre o local de residência e o campus de vínculo do curso, nas regiões que concentram a maior parte dos cotistas e impactados</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Periodicidade</th>
+<td>Anual</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Linha de base</th>
+<td>2024–2026</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Polaridade</th>
+<td>Menor é melhor</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ações vinculadas</th>
+<td>Auxílio transporte, assistência estudantil, alimentação no RU, organização de horários e oferta de atividades do Proiniciar</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Agenda transversal</th>
+<td>Equidade e Inclusão</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Série histórica</th>
+<td>2024–2026</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Memória de cálculo</th>
+<td>TMD<sub>r</sub> = soma do tempo estimado de deslocamento dos estudantes da região r / Nº de estudantes da região r</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fonte de dados</th>
+<td>SAG (endereço/CEP e campus do curso) + registros do Proiniciar + dados abertos de transporte público (GTFS)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Unidade de medida</th>
+<td>Minutos</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Responsável</th>
+<td>COOIACA</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Método de coleta</th>
+<td>Geocodificação dos endereços e cálculo de rotas em transporte público</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Observações</th>
+<td>Permite análise por campus, turno, centro setorial, unidade e curso. O mapa de densidade é produto de apoio e não indicador. O tempo é estimado, não observado</td>
+</tr>
+</tbody>
+</table>
+
+</details>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kpi-linha">
+<div class="kpi neutro">
+<div class="kpi-rotulo">Tempo médio – 2026</div>
+<div class="kpi-valor">57,2 min</div>
+<div class="kpi-detalhe">nas 10 regiões mais ocupadas por cotistas e impactados</div>
+</div>
+<div class="kpi cotas">
+<div class="kpi-rotulo">Cotistas − não cotistas</div>
+<div class="kpi-valor">+2,5 min</div>
+<div class="kpi-detalhe">59,0 × 56,5 min</div>
+</div>
+<div class="kpi imp">
+<div class="kpi-rotulo">Impactados − não impactados</div>
+<div class="kpi-valor">+3,0 min</div>
+<div class="kpi-detalhe">59,9 × 57,0 min</div>
+</div>
+<div class="kpi neutro">
+<div class="kpi-rotulo">Meta</div>
+<div class="kpi-valor">a definir</div>
+<div class="kpi-detalhe">indicador de diagnóstico: pode não ter meta numérica</div>
+</div>
+</div>
+</div>
+</div>
+<section id="regiões-mais-ocupadas" class="level3">
+<h3 class="anchored" data-anchor-id="regiões-mais-ocupadas">Regiões mais ocupadas</h3>
+<p>As regiões (bairros no município do Rio de Janeiro e municípios no restante do estado) foram ordenadas pelo número de cotistas e impactados pelo Proiniciar em 2024; entram as primeiras até somar 50% desses estudantes. A mesma lista é usada em todos os anos da linha de base.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-b1a97d7a7fde89e8f157" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-b1a97d7a7fde89e8f157">{"x":{"visdat":{"f542ac3e28c":["function () ","plotlyVisDat"]},"cur_data":"f542ac3e28c","attrs":{"f542ac3e28c":{"y":["Tijuca (bairro)","Méier (bairro)","Madureira (bairro)","Niterói (município)","Jacarepaguá (bairro)","Duque de Caxias (município)","São Gonçalo (município)","São João de Meriti (município)","Bangu (bairro)","Nova Iguaçu (município)"],"x":[27.70807453416149,35.058997050147489,50.583908045977012,53.689999999999998,58.5,60.249552238805968,62.54448871181939,65.59378596087457,78.976275207591939,87.127288578901485],"orientation":"h","marker":{"color":"#0e3d7e"},"text":["27,7 min","35,1 min","50,6 min","53,7 min","58,5 min","60,2 min","62,5 min","65,6 min","79,0 min","87,1 min"],"textposition":"outside","cliponaxis":false,"textfont":{"color":"#191919"},"hovertemplate":"%{y}: %{x:.1f}<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":10,"l":10,"t":10,"r":10},"separators":",.","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif","size":13,"color":"#191919"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"closest","hoverlabel":{"bgcolor":"white","bordercolor":"#d0d0d0","font":{"color":"#191919"}},"xaxis":{"domain":[0,1],"automargin":true,"title":{"text":"Tempo médio estimado em transporte público (min) – 2026","font":{"color":"#666666","size":12}},"showgrid":true,"zeroline":false,"tickcolor":"#c9c9c9","linecolor":"#c9c9c9","tickfont":{"color":"#666666"},"fixedrange":true,"gridcolor":"#ececec","range":[0,102.81020052310375]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","tickformat":[],"gridcolor":"#ececec","zeroline":false,"tickfont":{"color":"#666666"},"fixedrange":true,"rangemode":[],"type":"category","categoryorder":"array","categoryarray":["Tijuca (bairro)","Méier (bairro)","Madureira (bairro)","Niterói (município)","Jacarepaguá (bairro)","Duque de Caxias (município)","São Gonçalo (município)","São João de Meriti (município)","Bangu (bairro)","Nova Iguaçu (município)"]},"showlegend":false,"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.14999999999999999,"yanchor":"top","title":{"text":""},"traceorder":"normal"},"bargap":0.29999999999999999,"annotations":[{"text":"DADOS SIMULADOS","xref":"paper","yref":"paper","x":0.5,"y":0.5,"showarrow":false,"textangle":-18,"font":{"size":44,"color":"rgba(200, 40, 40, 0.10)"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displaylogo":false,"modeBarButtonsToRemove":["select2d","lasso2d","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d","hoverClosestCartesian","hoverCompareCartesian","toggleSpikelines"]},"data":[{"y":["Tijuca (bairro)","Méier (bairro)","Madureira (bairro)","Niterói (município)","Jacarepaguá (bairro)","Duque de Caxias (município)","São Gonçalo (município)","São João de Meriti (município)","Bangu (bairro)","Nova Iguaçu (município)"],"x":[27.70807453416149,35.058997050147489,50.583908045977012,53.689999999999998,58.5,60.249552238805968,62.54448871181939,65.59378596087457,78.976275207591939,87.127288578901485],"orientation":"h","marker":{"color":"#0e3d7e","line":{"color":"rgba(31,119,180,1)"}},"text":["27,7 min","35,1 min","50,6 min","53,7 min","58,5 min","60,2 min","62,5 min","65,6 min","79,0 min","87,1 min"],"textposition":["outside","outside","outside","outside","outside","outside","outside","outside","outside","outside"],"cliponaxis":false,"textfont":{"color":"#191919"},"hovertemplate":["%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>","%{y}: %{x:.1f}<extra><\/extra>"],"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-ee935e7f1bea6369af44" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-ee935e7f1bea6369af44">{"x":{"filter":"none","vertical":false,"data":[["Tijuca","Duque de Caxias","São Gonçalo","Nova Iguaçu","Méier","Jacarepaguá","Niterói","Bangu","Madureira","São João de Meriti"],["Bairro","Município","Município","Município","Bairro","Bairro","Município","Bairro","Bairro","Município"],[524,514,502,358,338,331,331,296,282,256],[0.0725359911406423,0.143687707641196,0.2131782945736434,0.2627353266888151,0.3095238095238095,0.3553433001107419,0.4011627906976744,0.4421373200442968,0.4811738648947951,0.5166112956810631],[1449,1675,1506,1147,1017,1108,1000,843,870,869],[27.70807453416149,60.24955223880597,62.54448871181939,87.12728857890149,35.05899705014749,58.5,53.69,78.97627520759194,50.58390804597701,65.59378596087457],[1.13188035138441,2.716240338608756,7.70699590295186,0.6978933418635478,1.35362777515352,-0.9398214285714275,2.727790519683282,1.221235264818191,5.826014198456576,5.040654650210115],[-1.183545132975237,4.088576044510489,4.62320038990412,2.810209086215792,-2.689438790488303,-3.911424903722725,8.095807428662525,-3.509942703067068,7.367037892163516,2.424050632911388],["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Região<\/th>\n      <th>Tipo<\/th>\n      <th>Cotistas e impactados em 2024<\/th>\n      <th>% acumulado<\/th>\n      <th>Estudantes em 2026<\/th>\n      <th>Tempo médio (min)<\/th>\n      <th>Cotistas − não cotistas (min)<\/th>\n      <th>Impactados − não impactados (min)<\/th>\n      <th>Situação<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"dom":"tip","scrollX":true,"language":{"info":"_START_ a _END_ de _TOTAL_ linhas","paginate":{"previous":"Anterior","next":"Próxima"},"zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)"},"columnDefs":[{"targets":2,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":5,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"targets":7,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"targets":3,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatPercentage(data, 1, 3, \",\", \",\", null);\n  }"},{"className":"dt-right","targets":[2,3,4,5,6,7]},{"name":"regiao","targets":0},{"name":"tipo_regiao","targets":1},{"name":"n_foco","targets":2},{"name":"acum","targets":3},{"name":"n","targets":4},{"name":"tmd","targets":5},{"name":"dif_cot","targets":6},{"name":"dif_imp","targets":7},{"name":"situacao","targets":8}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,15,25,50,100]}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render","options.columnDefs.4.render","options.columnDefs.5.render"],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="fonte">
+<p>Pontos individuais nunca são publicados; regiões com menos de 10 estudantes no grupo não têm a diferença publicada. O tempo é estimado, não observado.</p>
+</div>
+</section>
+<section id="evolução-20242026" class="level3">
+<h3 class="anchored" data-anchor-id="evolução-20242026">Evolução 2024–2026</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-62e05ef44fcb07b34d30" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-62e05ef44fcb07b34d30">{"x":{"visdat":{"f5429ac30e9":["function () ","plotlyVisDat"]},"cur_data":"f5429ac30e9","attrs":{"f5429ac30e9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[2024,2025,2026],"y":[58.721964782205745,58.474265866750869,59.048850574712645],"type":"scatter","mode":"lines+markers","name":"Cotistas","legendgroup":"Cotistas","line":{"color":"#f47230","width":2.5},"marker":{"color":"#f47230","size":8},"hovertemplate":"Cotistas: %{y:.1f}<extra><\/extra>","inherit":true},"f5429ac30e9.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[2024,2025,2026],"y":[56.623547013465299,56.65858230814294,56.513649425287355],"type":"scatter","mode":"lines+markers","name":"Não cotistas","legendgroup":"Não cotistas","line":{"color":"#257de0","width":2.5},"marker":{"color":"#257de0","size":8},"hovertemplate":"Não cotistas: %{y:.1f}<extra><\/extra>","inherit":true},"f5429ac30e9.2":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[2024,2025,2026],"y":[56.117483811285844,60.599409448818896,59.947150259067357],"type":"scatter","mode":"lines+markers","name":"Impactados pelo Proiniciar","legendgroup":"Impactados pelo Proiniciar","line":{"color":"#00b894","width":2.5},"marker":{"color":"#00b894","size":8},"hovertemplate":"Impactados pelo Proiniciar: %{y:.1f}<extra><\/extra>","inherit":true},"f5429ac30e9.3":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[2024,2025,2026],"y":[57.300322729368375,56.822010106681638,56.953512691320469],"type":"scatter","mode":"lines+markers","name":"Não impactados","legendgroup":"Não impactados","line":{"color":"#8a8a8a","width":2.5},"marker":{"color":"#8a8a8a","size":8},"hovertemplate":"Não impactados: %{y:.1f}<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":10,"l":10,"t":10,"r":10},"separators":",.","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif","size":13,"color":"#191919"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"bgcolor":"white","bordercolor":"#d0d0d0","font":{"color":"#191919"}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"tickcolor":"#c9c9c9","linecolor":"#c9c9c9","tickfont":{"color":"#666666"},"fixedrange":true,"type":"category"},"yaxis":{"domain":[0,1],"automargin":true,"title":{"text":"Tempo médio (min)","font":{"color":"#666666","size":12}},"tickformat":".0f","gridcolor":"#ececec","zeroline":false,"tickfont":{"color":"#666666"},"fixedrange":true,"rangemode":"normal"},"showlegend":true,"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.14999999999999999,"yanchor":"top","title":{"text":""},"traceorder":"normal"},"annotations":[{"text":"DADOS SIMULADOS","xref":"paper","yref":"paper","x":0.5,"y":0.5,"showarrow":false,"textangle":-18,"font":{"size":44,"color":"rgba(200, 40, 40, 0.10)"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displaylogo":false,"modeBarButtonsToRemove":["select2d","lasso2d","zoom2d","pan2d","zoomIn2d","zoomOut2d","autoScale2d","resetScale2d","hoverClosestCartesian","hoverCompareCartesian","toggleSpikelines"]},"data":[{"x":[2024,2025,2026],"y":[58.721964782205745,58.474265866750869,59.048850574712645],"type":"scatter","mode":"lines+markers","name":"Cotistas","legendgroup":"Cotistas","line":{"color":"#f47230","width":2.5},"marker":{"color":"#f47230","size":8,"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["Cotistas: %{y:.1f}<extra><\/extra>","Cotistas: %{y:.1f}<extra><\/extra>","Cotistas: %{y:.1f}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025,2026],"y":[56.623547013465299,56.65858230814294,56.513649425287355],"type":"scatter","mode":"lines+markers","name":"Não cotistas","legendgroup":"Não cotistas","line":{"color":"#257de0","width":2.5},"marker":{"color":"#257de0","size":8,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["Não cotistas: %{y:.1f}<extra><\/extra>","Não cotistas: %{y:.1f}<extra><\/extra>","Não cotistas: %{y:.1f}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025,2026],"y":[56.117483811285844,60.599409448818896,59.947150259067357],"type":"scatter","mode":"lines+markers","name":"Impactados pelo Proiniciar","legendgroup":"Impactados pelo Proiniciar","line":{"color":"#00b894","width":2.5},"marker":{"color":"#00b894","size":8,"line":{"color":"rgba(44,160,44,1)"}},"hovertemplate":["Impactados pelo Proiniciar: %{y:.1f}<extra><\/extra>","Impactados pelo Proiniciar: %{y:.1f}<extra><\/extra>","Impactados pelo Proiniciar: %{y:.1f}<extra><\/extra>"],"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2024,2025,2026],"y":[57.300322729368375,56.822010106681638,56.953512691320469],"type":"scatter","mode":"lines+markers","name":"Não impactados","legendgroup":"Não impactados","line":{"color":"#8a8a8a","width":2.5},"marker":{"color":"#8a8a8a","size":8,"line":{"color":"rgba(214,39,40,1)"}},"hovertemplate":["Não impactados: %{y:.1f}<extra><\/extra>","Não impactados: %{y:.1f}<extra><\/extra>","Não impactados: %{y:.1f}<extra><\/extra>"],"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="por-campus-e-turno" class="level3">
+<h3 class="anchored" data-anchor-id="por-campus-e-turno">Por campus e turno</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-2a19046179441ec1a3fb" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2a19046179441ec1a3fb">{"x":{"filter":"none","vertical":false,"data":[["Duque de Caxias","Duque de Caxias","Maracanã","Maracanã","Nova Friburgo","Nova Friburgo","Resende","Resende","São Gonçalo","São Gonçalo"],["Dia","Noite","Dia","Noite","Dia","Noite","Dia","Noite","Dia","Noite"],[377,113,7352,2426,132,36,84,29,689,246],[47.50132625994695,46.92920353982301,51.28346028291622,51.58821104699093,242.2121212121212,241.3333333333333,287.8452380952381,302.2413793103448,62.25689404934688,61.15447154471545],[53.2258064516129,52.44,57.02369888475837,57.26169590643275,254.5,249.25,280.1666666666667,null,65.97478991596638,77.31428571428572],[45.62676056338028,45.36363636363637,48.90788461538462,49.36050516647531,240.7542372881356,240.34375,288.4358974358975,302.2413793103448,61.48070175438596,58.4739336492891],[7.599045888232624,7.076363636363631,8.11581426937375,7.901190739957435,13.74576271186442,8.90625,-8.269230769230774,null,4.494088161580422,18.84035206499662],["ok","ok","ok","ok","ok","ok","ok","baixa quantidade (n &lt; 30)","ok","ok"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Campus<\/th>\n      <th>Turno<\/th>\n      <th>Estudantes<\/th>\n      <th>Tempo médio<\/th>\n      <th>Cotistas<\/th>\n      <th>Não cotistas<\/th>\n      <th>Cotistas − não cotistas<\/th>\n      <th>Situação<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"dom":"tip","scrollX":true,"language":{"info":"_START_ a _END_ de _TOTAL_ linhas","paginate":{"previous":"Anterior","next":"Próxima"},"zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)"},"columnDefs":[{"targets":2,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 0, 3, \".\", \".\", null);\n  }"},{"targets":3,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"targets":4,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"targets":5,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatRound(data, 1, 3, \".\", \",\", null);\n  }"},{"className":"dt-right","targets":[2,3,4,5,6]},{"name":"campus","targets":0},{"name":"turno","targets":1},{"name":"n","targets":2},{"name":"tmd","targets":3},{"name":"tmd_cot","targets":4},{"name":"tmd_ncot","targets":5},{"name":"dif_cot","targets":6},{"name":"situacao","targets":7}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[10,15,25,50,100]}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.columnDefs.3.render","options.columnDefs.4.render"],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="como-substituir-pelos-dados-reais" class="level3">
+<h3 class="anchored" data-anchor-id="como-substituir-pelos-dados-reais">Como substituir pelos dados reais</h3>
+<p>Salve em <code>dados/geo/deslocamento.csv</code> uma linha por estudante e ano com: <code>matricula</code>, <code>ano</code>, <code>regiao</code> (bairro ou município), <code>tipo_regiao</code> (Bairro/Município), <code>campus</code>, <code>cotista</code>, <code>impactado</code>, <code>turno</code>, <code>centro</code>, <code>unidade</code>, <code>curso_unidade</code> e <code>tempo_min</code> (tempo estimado em transporte público, calculado a partir do CEP geocodificado e do GTFS).</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -598,7 +803,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Dados: Sistema Acadêmico de Graduação (SAG/UERJ).</p>
+<p>DEPAFIRMA · PR4 · UERJ. Dados: SAG/UERJ e setores parceiros; páginas sinalizadas usam dados simulados.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

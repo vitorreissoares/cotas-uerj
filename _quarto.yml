@@ -7,7 +7,7 @@ project:
 lang: pt-BR
 
 website:
-  title: "Cotas na UERJ"
+  title: "Área de indicadores"
   description: "Painel de acompanhamento de ingresso, conclusão e evasão de estudantes cotistas da UERJ."
   page-navigation: false
   navbar:

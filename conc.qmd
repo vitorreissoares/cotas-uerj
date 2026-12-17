@@ -1,118 +1,59 @@
 ---
 title: "Conclusão"
-subtitle: "Concluintes e taxa de conclusão por turma de ingresso"
+subtitle: "Concluintes por turma de ingresso, cotistas e ampla concorrência"
 ---
 
 ```{r}
 #| include: false
 source("R/dados.R")
 source("R/graficos.R")
-library(DT)
 
 trajetoria  <- carregar_trajetoria()
 consolidada <- ultima_coorte_consolidada(trajetoria)
 ano_min     <- min(trajetoria$ano)
 ano_max     <- max(trajetoria$ano)
 
-col_n     <- "concluintes"        # coluna de contagem
-col_taxa  <- "taxa_conclusao"     # coluna de taxa
-nome_taxa <- "Taxa de conclusão"
-relatorio <- "EA00125"
-
 por_ano_grupo <- resumir_taxas(trajetoria, ano, grupo)
-consol_grupo  <- resumir_taxas(filter(trajetoria, ano <= consolidada), grupo)
-tx <- function(g) consol_grupo[[col_taxa]][consol_grupo$grupo == g]
-n_tot <- function(g) consol_grupo[[col_n]][consol_grupo$grupo == g]
 ```
-
-```{r}
-linha_cartoes(
-  cartao(paste(nome_taxa, "— cotistas"), pct(tx("Cotas")),
-         paste0(num(n_tot("Cotas")), " de ", num(consol_grupo$ingressantes[consol_grupo$grupo == "Cotas"]),
-                " ingressantes (", ano_min, "–", consolidada, ")"), "cotas"),
-  cartao(paste(nome_taxa, "— ampla concorrência"), pct(tx("Ampla concorrência")),
-         paste0(num(n_tot("Ampla concorrência")), " de ",
-                num(consol_grupo$ingressantes[consol_grupo$grupo == "Ampla concorrência"]),
-                " ingressantes (", ano_min, "–", consolidada, ")"), "ampla"),
-  cartao("Diferença (cotas − ampla)",
-         paste(format(round((tx("Cotas") - tx("Ampla concorrência")) * 100, 1), decimal.mark = ","), "p.p."),
-         "pontos percentuais, mesmas turmas", "neutro")
-)
-```
-
-## Taxa de conclusão por ano de ingresso
-
-```{r}
-linhas_taxa(por_ano_grupo, as.formula(paste0("~", col_taxa)), consolidada, ano_max,
-            "% da turma de ingresso")
-```
-
-::: {.fonte}
-Taxa de conclusão = concluintes ÷ ingressantes da mesma turma. As turmas na área cinza ainda têm estudantes sem desfecho. `r fonte_sag(paste("EA00122 e", relatorio))`
-:::
 
 ## Concluintes por ano de ingresso
 
 ```{r}
 por_ano_grupo |>
-  mutate(n = .data[[col_n]]) |>
+  mutate(n = concluintes) |>
   barras_grupo(rotulo = "Concluintes") |>
   faixa_andamento(consolidada + 1, ano_max)
 ```
 
 ::: {.fonte}
-Os números estão organizados pelo **ano de ingresso** do estudante, não pelo ano em que concluiu. `r fonte_sag(relatorio)`
+Os números estão organizados pelo **ano de ingresso** do estudante, não pelo ano em que concluiu. As turmas na área cinza ainda têm estudantes sem desfecho. `r fonte_sag("EA00125")`
 :::
 
-## Taxa de conclusão por modalidade de ingresso
+## Taxa de conclusão anual: cotistas e ampla concorrência
 
 ```{r}
-barras_modalidade(trajetoria, consolidada, col_taxa,
-                  paste0("% dos ingressantes de ", ano_min, " a ", consolidada))
+linhas_taxa(por_ano_grupo, ~taxa_conclusao, consolidada, ano_max,
+            "% da turma de ingresso")
 ```
 
 ::: {.fonte}
-Turmas de `r ano_min` a `r consolidada`; modalidades com pelo menos 50 ingressantes. `r fonte_sag(paste("EA00122 e", relatorio))`
+Taxa de conclusão = concluintes ÷ ingressantes da mesma turma. Nas turmas em andamento (área cinza) o valor ainda vai mudar. `r fonte_sag("EA00122 e EA00125")`
 :::
 
 ## Explorar por centro, unidade e curso
 
-::: {.panel-tabset}
-
-### Centro setorial
+Escolha um centro setorial, uma unidade acadêmica ou um curso para ver os concluintes de cada modalidade, por ano de ingresso. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas concluintes**.
 
 ```{r}
-resumir_taxas(trajetoria, ano, centro, grupo) |>
-  explorador_taxa(~centro, "conc_centro", "Centro setorial", "CCS",
-                  as.formula(paste0("~", col_taxa)), consolidada, ano_max, "% da turma")
+explorador(trajetoria, "concluintes", "exp-conclusao",
+           ano_ref = consolidada,
+           texto_ref = paste0("turma de ingresso de ", consolidada,
+                              " (a mais recente já consolidada) comparada às anteriores"),
+           rotulo_y = "Concluintes",
+           rotulo_resumo = "cotistas concluintes",
+           andamento_inicio = consolidada + 1)
 ```
-
-### Unidade acadêmica
-
-```{r}
-resumir_taxas(trajetoria, ano, unidade, grupo) |>
-  explorador_taxa(~unidade, "conc_unidade", "Unidade acadêmica", "DIR",
-                  as.formula(paste0("~", col_taxa)), consolidada, ano_max, "% da turma")
-```
-
-### Curso
-
-```{r}
-resumir_taxas(trajetoria, ano, curso_unidade, grupo) |>
-  explorador_taxa(~curso_unidade, "conc_curso", "Curso (unidade)", "Direito (DIR)",
-                  as.formula(paste0("~", col_taxa)), consolidada, ano_max, "% da turma")
-```
-
-:::
 
 ::: {.fonte}
-Em cursos pequenos, poucas pessoas mudam muito a taxa: passe o mouse para ver o número de ingressantes. `r fonte_sag(paste("EA00122 e", relatorio))`
+Os quadrinhos usam como referência a turma de `r consolidada`, porque nas turmas seguintes muitos estudantes ainda não concluíram, e a comparação ficaria artificialmente baixa. "Total de cotistas" (linha tracejada) soma todas as modalidades de cota. `r fonte_sag("EA00125")`
 :::
-
-## Comparação entre cursos
-
-Turmas de `r ano_min` a `r consolidada`, cursos com pelo menos 30 ingressantes em cada grupo. Clique no cabeçalho para ordenar.
-
-```{r}
-tabela_cursos(trajetoria, consolidada, col_taxa, nome_taxa)
-```

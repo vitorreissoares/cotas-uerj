@@ -14,35 +14,27 @@ h3 { margin-top: 1.6rem; font-weight: 600; }
 
 .subtitulo { color: var(--texto-2); font-size: 1.05rem; margin-top: -0.5rem; }
 
-/* Cartões de indicadores */
-.kpi-linha {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin: 1.2rem 0 1.6rem;
-}
-.kpi {
-  background: #fff;
-  border: 1px solid var(--borda);
-  border-radius: 10px;
-  padding: 1rem 1.1rem;
-  border-top: 4px solid #c9c9c9;
-}
-.kpi.ampla { border-top-color: var(--ampla); }
-.kpi.cotas { border-top-color: var(--cotas); }
-.kpi.neutro { border-top-color: var(--azul-uerj); }
-.kpi-rotulo { font-size: .85rem; color: var(--texto-2); text-transform: uppercase; letter-spacing: .03em; }
-.kpi-valor { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-top: .25rem; }
-.kpi-detalhe { font-size: .85rem; color: var(--texto-2); margin-top: .3rem; }
-
 /* Legenda em texto com marcador de cor */
 .marca { display: inline-block; width: .75em; height: .75em; border-radius: 2px; margin-right: .25em; vertical-align: baseline; }
 .marca.ampla { background: var(--ampla); }
 .marca.cotas { background: var(--cotas); }
 
-/* Filtros do crosstalk */
-.filtro-painel { max-width: 460px; margin-bottom: .5rem; }
-.filtro-painel .control-label { font-size: .85rem; color: var(--texto-2); font-weight: 600; }
+/* Explorador por centro, unidade e curso */
+.explorador { border: 1px solid var(--borda); border-radius: 10px; padding: 1rem 1.1rem 1.2rem; margin: 1rem 0 .5rem; background: #fff; }
+.exp-filtros { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: .75rem; }
+.exp-campo { display: flex; flex-direction: column; min-width: 200px; }
+.exp-campo-largo { flex: 1; max-width: 480px; }
+.exp-campo label { font-size: .85rem; color: var(--texto-2); font-weight: 600; margin-bottom: .25rem; }
+.exp-resumo-titulo { font-size: .95rem; margin: 1rem 0 .6rem; }
+.exp-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .75rem; }
+.resumo-quadro { border: 1px solid var(--borda); border-radius: 8px; padding: .7rem .85rem; border-top: 4px solid #c9c9c9; }
+.resumo-quadro.sobe { border-top-color: var(--azul-uerj); }
+.resumo-quadro.desce { border-top-color: var(--cotas); }
+.resumo-quadro.indisponivel { background: #f7f7f7; }
+.resumo-titulo { font-size: .78rem; color: var(--texto-2); text-transform: uppercase; letter-spacing: .03em; }
+.resumo-valor { font-size: 1.6rem; font-weight: 700; line-height: 1.25; margin-top: .2rem; }
+.resumo-valor .seta { font-size: 1rem; vertical-align: middle; }
+.resumo-detalhe { font-size: .8rem; color: var(--texto-2); margin-top: .2rem; }
 
 /* Notas de fonte */
 .fonte { font-size: .8rem; color: var(--texto-2); margin-top: -.25rem; margin-bottom: 1.5rem; }

@@ -4,7 +4,7 @@
 
 suppressPackageStartupMessages({
   library(plotly)
-  library(crosstalk)
+  library(jsonlite)
   library(htmltools)
   library(scales)
 })
@@ -51,7 +51,7 @@ estilo <- function(fig, y_titulo = NULL, y_formato = ",d", legenda = TRUE, altur
 }
 
 # Faixa sombreada indicando coortes ainda em andamento
-faixa_andamento <- function(fig, inicio, fim, texto = "Coortes em andamento") {
+faixa_andamento <- function(fig, inicio, fim, texto = "Turmas em andamento") {
   fig |>
     layout(
       shapes = list(list(
@@ -66,17 +66,6 @@ faixa_andamento <- function(fig, inicio, fim, texto = "Coortes em andamento") {
       ))
     )
 }
-
-# ------------------------------------------------------------------
-# Cartões de indicadores (KPI)
-# ------------------------------------------------------------------
-cartao <- function(rotulo, valor, detalhe = NULL, destaque = NULL) {
-  div(class = paste("kpi", destaque),
-      div(class = "kpi-rotulo", rotulo),
-      div(class = "kpi-valor", valor),
-      if (!is.null(detalhe)) div(class = "kpi-detalhe", HTML(detalhe)))
-}
-linha_cartoes <- function(...) div(class = "kpi-linha", ...)
 
 # ------------------------------------------------------------------
 # Barras empilhadas Ampla x Cotas por ano
@@ -106,98 +95,68 @@ linhas_taxa <- function(dados, taxa, consolidada, ano_max, rotulo = "Taxa") {
 }
 
 # ------------------------------------------------------------------
-# Filtro com valor inicial (crosstalk + JS em assets/painel.js)
+# Explorador por centro, unidade e curso (desenhado por
+# assets/explorador.js): gráfico com todas as modalidades e
+# quadrinhos com a variação do número de cotistas.
 # ------------------------------------------------------------------
-filtro <- function(id, rotulo, shared, coluna, inicial) {
-  div(class = "filtro-painel", `data-inicial` = inicial,
-      filter_select(id = id, label = rotulo, sharedData = shared,
-                    group = coluna, multiple = FALSE))
-}
+nomes_centros <- c(
+  CBI = "CBI – Centro Biomédico",
+  CCS = "CCS – Centro de Ciências Sociais",
+  CEH = "CEH – Centro de Educação e Humanidades",
+  CTC = "CTC – Centro de Tecnologia e Ciências"
+)
 
-# Explorador: um filtro e um gráfico ligados por crosstalk
-explorador_contagem <- function(dados, coluna, id, rotulo, inicial) {
-  sd <- SharedData$new(dados, group = id)
-  fig <- plot_ly(sd, x = ~ano, y = ~n, color = ~grupo, colors = cores_grupo,
-                 type = "bar",
-                 marker = list(line = list(color = "white", width = 1)),
-                 hovertemplate = "%{fullData.name}: %{y:,.0f}<extra></extra>") |>
-    layout(barmode = "stack", bargap = 0.25) |>
-    estilo(y_titulo = "Estudantes")
-  tagList(filtro(id, rotulo, sd, coluna, inicial), fig)
-}
+explorador <- function(trajetoria, coluna, id, ano_ref, texto_ref,
+                       rotulo_y, rotulo_resumo, andamento_inicio = NA,
+                       inicial = list(nivel = "centro", entidade = "CCS")) {
+  anos <- sort(unique(trajetoria$ano))
+  modalidades <- c("Ampla concorrência", ordem_cotas)
 
-explorador_taxa <- function(dados, coluna, id, rotulo, inicial, taxa,
-                            consolidada, ano_max, rotulo_y) {
-  sd <- SharedData$new(dados, group = id)
-  fig <- plot_ly(sd, x = ~ano, y = taxa, color = ~grupo, colors = cores_grupo,
-                 type = "scatter", mode = "lines+markers",
-                 line = list(width = 2.5), marker = list(size = 7),
-                 customdata = ~ingressantes,
-                 hovertemplate = paste0("%{fullData.name}: %{y:.1%} ",
-                                        "(de %{customdata:,.0f})<extra></extra>")) |>
-    estilo(y_titulo = rotulo_y, y_formato = ".0%") |>
-    layout(yaxis = list(range = c(0, 1.02), tickformat = ".0%")) |>
-    faixa_andamento(consolidada + 1, ano_max)
-  tagList(filtro(id, rotulo, sd, coluna, inicial), fig)
-}
+  serie_nivel <- function(var) {
+    d <- trajetoria |>
+      group_by(entidade = .data[[var]], modalidade, ano) |>
+      summarise(n = sum(.data[[coluna]]), .groups = "drop") |>
+      complete(entidade, modalidade = modalidades, ano = anos, fill = list(n = 0))
+    lapply(split(d, d$entidade), function(e) {
+      m <- lapply(split(e, e$modalidade), function(x) x$n[order(x$ano)])
+      m[vapply(m, function(v) any(v > 0), logical(1))]
+    })
+  }
 
-# ------------------------------------------------------------------
-# Taxa por modalidade (coortes consolidadas), barras horizontais
-# ------------------------------------------------------------------
-barras_modalidade <- function(trajetoria, consolidada, col_taxa, rotulo, minimo = 50) {
-  d <- resumir_taxas(filter(trajetoria, ano <= consolidada), modalidade) |>
-    filter(ingressantes >= minimo) |>
-    mutate(taxa = .data[[col_taxa]],
-           cor = if_else(modalidade == "Ampla concorrência", cor_ampla, cor_cotas)) |>
-    arrange(taxa) |>
-    mutate(modalidade = factor(modalidade, levels = modalidade))
+  cursos <- distinct(trajetoria, curso_unidade)$curso_unidade
 
-  plot_ly(d, y = ~modalidade, x = ~taxa, type = "bar", orientation = "h",
-          marker = list(color = ~cor), customdata = ~ingressantes,
-          text = ~pct(taxa), textposition = "outside", cliponaxis = FALSE,
-          textfont = list(color = "#191919"),
-          hovertemplate = paste0("%{y}: %{x:.1%} (de %{customdata:,.0f} ingressantes)",
-                                 "<extra></extra>")) |>
-    estilo(legenda = FALSE) |>
-    layout(hovermode = "closest",
-           xaxis = list(tickformat = ".0%", range = c(0, max(d$taxa) * 1.18),
-                        showgrid = TRUE, gridcolor = "#ececec",
-                        title = list(text = rotulo, font = list(color = "#666666", size = 12))),
-           yaxis = list(title = "", tickformat = NULL, rangemode = NULL),
-           bargap = 0.35, margin = list(l = 10, r = 40))
-}
+  cfg <- list(
+    anos = anos,
+    ano_ref = ano_ref,
+    texto_ref = texto_ref,
+    rotulo_y = rotulo_y,
+    rotulo_resumo = rotulo_resumo,
+    andamento_inicio = andamento_inicio,
+    modalidades = modalidades,
+    cores = as.list(c("Ampla concorrência" = cor_ampla, "Total de cotistas" = cor_cotas, cores_cotas)),
+    niveis = list(centro = "Centro setorial", unidade = "Unidade acadêmica", curso = "Curso (unidade)"),
+    rotulos = list(centro = as.list(nomes_centros),
+                   unidade = setNames(as.list(sort(unique(trajetoria$unidade))), sort(unique(trajetoria$unidade))),
+                   curso = setNames(as.list(cursos), cursos)),
+    inicial = inicial,
+    dados = list(centro = serie_nivel("centro"),
+                 unidade = serie_nivel("unidade"),
+                 curso = serie_nivel("curso_unidade"))
+  )
 
-# ------------------------------------------------------------------
-# Tabela por curso (coortes consolidadas)
-# ------------------------------------------------------------------
-tabela_cursos <- function(trajetoria, consolidada, col_taxa, nome_taxa, minimo = 30) {
-  d <- resumir_taxas(filter(trajetoria, ano <= consolidada),
-                     centro, unidade, curso, grupo) |>
-    select(centro, unidade, curso, grupo, ingressantes, taxa = all_of(col_taxa)) |>
-    pivot_wider(names_from = grupo, values_from = c(ingressantes, taxa)) |>
-    rename(ing_a = `ingressantes_Ampla concorrência`, ing_c = ingressantes_Cotas,
-           tx_a = `taxa_Ampla concorrência`, tx_c = taxa_Cotas) |>
-    filter(coalesce(ing_a, 0) >= minimo, coalesce(ing_c, 0) >= minimo) |>
-    mutate(dif = (tx_c - tx_a) * 100) |>
-    select(centro, unidade, curso, ing_a, tx_a, ing_c, tx_c, dif) |>
-    arrange(curso)
-
-  datatable(
-    d,
-    rownames = FALSE,
-    colnames = c("Centro", "Unidade", "Curso",
-                 "Ingressantes (ampla)", paste(nome_taxa, "(ampla)"),
-                 "Ingressantes (cotas)", paste(nome_taxa, "(cotas)"),
-                 "Cotas − ampla (p.p.)"),
-    options = list(pageLength = 15, dom = "ftip", scrollX = TRUE,
-                   order = list(list(7, "desc")),
-                   language = list(url = NULL, search = "Buscar:",
-                                   info = "_START_ a _END_ de _TOTAL_ cursos",
-                                   paginate = list(previous = "Anterior", `next` = "Próxima"),
-                                   zeroRecords = "Nenhum curso encontrado"))
-  ) |>
-    formatPercentage(c("tx_a", "tx_c"), 1, dec.mark = ",") |>
-    formatRound(c("ing_a", "ing_c"), 0, mark = ".") |>
-    formatRound("dif", 1, dec.mark = ",") |>
-    formatStyle("dif", fontWeight = "bold")
+  div(
+    class = "explorador", id = id,
+    div(class = "exp-filtros",
+        div(class = "exp-campo",
+            tags$label("Ver por", `for` = paste0(id, "-nivel")),
+            tags$select(class = "form-select exp-nivel", id = paste0(id, "-nivel"))),
+        div(class = "exp-campo exp-campo-largo",
+            tags$label(class = "exp-entidade-rotulo", `for` = paste0(id, "-entidade"), "Centro setorial"),
+            tags$select(class = "form-select exp-entidade", id = paste0(id, "-entidade")))),
+    div(class = "exp-grafico", style = "height: 460px;"),
+    div(class = "exp-resumo-titulo"),
+    div(class = "exp-resumo"),
+    tags$script(type = "application/json",
+                HTML(toJSON(cfg, auto_unbox = TRUE, na = "null")))
+  )
 }

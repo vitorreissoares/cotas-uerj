@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
-    - assets/painel.js
+    - assets/explorador.js
 
 lang: pt-BR
 
@@ -14,7 +14,7 @@ website:
     background: "#0e3d7e"
     left:
       - href: index.qmd
-        text: Visão geral
+        text: Início
       - href: ingresso.qmd
         text: Ingresso
       - href: conc.qmd
@@ -47,7 +47,7 @@ format:
     toc-title: "Nesta página"
     page-layout: full
     include-after-body:
-      text: '<script src="assets/painel.js"></script>'
+      text: '<script src="assets/explorador.js"></script>'
 
 execute:
   echo: false

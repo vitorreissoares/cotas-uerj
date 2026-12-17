@@ -31,16 +31,20 @@ barras_grupo(ing_grupo, rotulo = "Ingressantes")
 `r fonte_sag("EA00122")`
 :::
 
-## Participação de cotistas
+## Participação de cotistas e da ampla concorrência
 
 ```{r}
-plot_ly(ing_total, x = ~ano, y = ~prop_cotas, type = "scatter", mode = "lines+markers",
-        line = list(color = cor_cotas, width = 2.5),
-        marker = list(color = cor_cotas, size = 7),
-        name = "Cotistas", customdata = ~cotas,
-        hovertemplate = "Cotistas: %{y:.1%} (%{customdata:,.0f} estudantes)<extra></extra>") |>
-  estilo(y_titulo = "% dos ingressantes", y_formato = ".0%", legenda = FALSE) |>
-  layout(yaxis = list(range = c(0, max(ing_total$prop_cotas) * 1.15)))
+ing_total |>
+  transmute(ano, `Ampla concorrência` = 1 - prop_cotas, Cotas = prop_cotas,
+            n_ampla = total - cotas, n_cotas = cotas) |>
+  pivot_longer(c(`Ampla concorrência`, Cotas), names_to = "grupo", values_to = "prop") |>
+  mutate(n = if_else(grupo == "Cotas", n_cotas, n_ampla)) |>
+  plot_ly(x = ~ano, y = ~prop, color = ~grupo, colors = cores_grupo,
+          type = "scatter", mode = "lines+markers",
+          line = list(width = 2.5), marker = list(size = 7), customdata = ~n,
+          hovertemplate = "%{fullData.name}: %{y:.1%} (%{customdata:,.0f} estudantes)<extra></extra>") |>
+  estilo(y_titulo = "% dos ingressantes", y_formato = ".0%") |>
+  layout(yaxis = list(range = c(0, 1)))
 ```
 
 ::: {.fonte}
@@ -73,39 +77,16 @@ plot_ly(ing_modalidade, x = ~ano, y = ~n, color = ~modalidade,
 
 ## Explorar por centro, unidade e curso
 
-Escolha uma opção no filtro para ver a série de ingressantes.
-
-::: {.panel-tabset}
-
-### Centro setorial
+Escolha um centro setorial, uma unidade acadêmica ou um curso para ver os ingressantes de cada modalidade. Os quadrinhos abaixo do gráfico resumem a variação do número de **cotistas** ingressantes.
 
 ```{r}
-trajetoria |>
-  group_by(ano, centro, grupo) |>
-  summarise(n = sum(ingressantes), .groups = "drop") |>
-  explorador_contagem(~centro, "ing_centro", "Centro setorial", "CCS")
+explorador(trajetoria, "ingressantes", "exp-ingresso",
+           ano_ref = ano_max,
+           texto_ref = paste0("comparando ", ano_max, " com anos anteriores"),
+           rotulo_y = "Ingressantes",
+           rotulo_resumo = "cotistas ingressantes")
 ```
-
-### Unidade acadêmica
-
-```{r}
-trajetoria |>
-  group_by(ano, unidade, grupo) |>
-  summarise(n = sum(ingressantes), .groups = "drop") |>
-  explorador_contagem(~unidade, "ing_unidade", "Unidade acadêmica", "DIR")
-```
-
-### Curso
-
-```{r}
-trajetoria |>
-  group_by(ano, curso_unidade, grupo) |>
-  summarise(n = sum(ingressantes), .groups = "drop") |>
-  explorador_contagem(~curso_unidade, "ing_curso", "Curso (unidade)", "Direito (DIR)")
-```
-
-:::
 
 ::: {.fonte}
-`r fonte_sag("EA00122")`
+"Total de cotistas" (linha tracejada) soma todas as modalidades de cota. Clique nos itens da legenda para mostrar ou esconder linhas. `r fonte_sag("EA00122")`
 :::

@@ -8,11 +8,12 @@ Site publicado pelo GitHub Pages a partir da pasta `docs/`.
 
 | Arquivo | Conteúdo |
 |---|---|
-| `index.qmd` | Visão geral: indicadores e desfecho de cada turma |
-| `ingresso.qmd`, `conc.qmd`, `evas.qmd` | Ingresso, conclusão e evasão, com filtros por centro, unidade e curso |
+| `index.qmd` | Página inicial |
+| `ingresso.qmd`, `conc.qmd`, `evas.qmd` | Ingresso, conclusão e evasão, com explorador por centro, unidade e curso |
 | `metodologia.qmd` | Fontes e cálculo dos indicadores |
 | `R/dados.R` | Leitura e tratamento das planilhas do SAG |
-| `R/graficos.R` | Gráficos, cartões e tabelas |
+| `R/graficos.R` | Gráficos e dados do explorador |
+| `assets/explorador.js` | Gráfico e quadrinhos de resumo do explorador |
 | `dados/` | Planilhas do SAG (EA00122, EA00124, EA00125) |
 
 ## Atenção: as planilhas do SAG são cumulativas
@@ -22,7 +23,7 @@ A planilha de cada ano traz todos os estudantes com ingresso **a partir** daquel
 ## Como gerar o site
 
 ```r
-install.packages(c("tidyverse", "readxl", "plotly", "crosstalk", "DT", "htmltools", "scales"))
+install.packages(c("tidyverse", "readxl", "plotly", "jsonlite", "DT", "htmltools", "scales"))
 # para a página Localização (opcional): install.packages(c("sf", "geobr", "geocodebr"))
 ```
 

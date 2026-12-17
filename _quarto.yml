@@ -19,13 +19,13 @@ website:
         text: Conclusão
       - href: evas.qmd
         text: Evasão
-      - text: Proiniciar
+      - text: Perfil
         menu:
           - href: perfil.qmd
             text: Perfil dos inscritos
           - href: impacto.qmd
             text: Impacto do Proiniciar (D2)
-      - text: Indicadores
+      - text: Em construção
         menu:
           - href: ipa.qmd
             text: IPA – Participação em projetos (D3)
@@ -35,7 +35,7 @@ website:
             text: Coeficiente de Rendimento (D5)
           - href: geo.qmd
             text: Localização e deslocamento (D6)
-      - text: Em construção
+      - text: Em exploração
         menu:
           - href: cap.qmd
             text: Acompanhamento CAP (D7)

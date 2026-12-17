@@ -1,6 +1,6 @@
 ---
 title: "Coeficiente de Rendimento (CR)"
-subtitle: "Dimensão 5 · Diferença entre o CR médio de não cotistas e de cotistas"
+subtitle: "Dimensão 5 · CR médio de cotistas, impactados pelo Proiniciar e ampla concorrência"
 ---
 
 Ainda é necessário obter acesso às informações do SAG referentes ao Coeficiente de Rendimento (CR), que permitam o cruzamento com as demais bases de dados e a construção de indicadores acadêmicos.
@@ -28,6 +28,17 @@ serie_imp <- cr |> group_by(semestre) |>
 
 ult <- tail(serie, 1); pri <- head(serie, 1)
 ult_imp <- tail(serie_imp, 1)
+
+# CR médio por grupo e semestre (os grupos se sobrepõem: um impactado pode ser cotista)
+medias <- bind_rows(
+  cr |> filter(cotista) |> mutate(grupo = "Cotistas"),
+  cr |> filter(impactado) |> mutate(grupo = "Impactados pelo Proiniciar"),
+  cr |> filter(!cotista) |> mutate(grupo = "Ampla concorrência")
+) |>
+  group_by(semestre, grupo) |>
+  summarise(cr = mean(cr_acumulado), n = n(), .groups = "drop") |>
+  arrange(semestre, match(grupo, c("Cotistas", "Impactados pelo Proiniciar", "Ampla concorrência")))
+m_ult <- filter(medias, semestre == ult$semestre)
 f2 <- function(x) format(round(x, 2), nsmall = 2, decimal.mark = ",")
 sinal <- function(x) paste0(if_else(x > 0, "+", ""), f2(x))
 ```
@@ -35,91 +46,28 @@ sinal <- function(x) paste0(if_else(x > 0, "+", ""), f2(x))
 ```{r}
 aviso_simulado(simulado, "dados/cr/cr.csv", "PR-1 (CR) + COOGBA (cotistas)",
                "O CR acumulado de cada estudante em cada semestre foi sorteado (escala de 0 a 10).")
-ficha_html(fichas$cr)
 ```
 
 ```{r}
 linha_resumo(
   cartao_resumo(paste("Diferença de CR –", ult$semestre), sinal(ult$dif),
-                paste0("IC 95%: ", sinal(ult$li), " a ", sinal(ult$ls), "<br>não cotistas − cotistas"), "neutro"),
+                paste0("IC 95%: ", sinal(ult$li), " a ", sinal(ult$ls), "<br>ampla concorrência − cotistas"), "neutro"),
   cartao_resumo("CR médio dos cotistas", f2(ult$cr_c), paste(num(ult$n_c), "estudantes"), "cotas"),
-  cartao_resumo("CR médio dos não cotistas", f2(ult$cr_nc), paste(num(ult$n_nc), "estudantes"), "ampla"),
+  cartao_resumo("CR médio dos impactados pelo Proiniciar", f2(m_ult$cr[m_ult$grupo == "Impactados pelo Proiniciar"]),
+                paste(num(m_ult$n[m_ult$grupo == "Impactados pelo Proiniciar"]), "estudantes"), "imp"),
+  cartao_resumo("CR médio da ampla concorrência", f2(ult$cr_nc), paste(num(ult$n_nc), "estudantes"), "ampla"),
   cartao_resumo(paste("Variação desde", pri$semestre), sinal(ult$dif - pri$dif),
-                paste0("diferença era ", sinal(pri$dif), "<br>igual é melhor: próximo de zero"), "neutro"),
-  cartao_resumo("Impactados × não impactados", sinal(-ult_imp$dif),
-                "CR médio dos não impactados − impactados", "imp")
+                paste0("diferença era ", sinal(pri$dif), "<br>igual é melhor: próximo de zero"), "neutro")
 )
 ```
-
-## Diferença de CR por semestre
-
-**Igual é melhor**: quanto mais perto de zero, menor a distância de desempenho entre os grupos. Valores positivos indicam CR médio maior entre não cotistas.
-
-```{r}
-linhas_grupos(mutate(serie, grupo = "UERJ"), "semestre", "dif", "grupo",
-              "Diferença de CR (pontos)", y_formato = ".2f", li = "li", ls = "ls",
-              simulado = simulado, hover_fmt = ":.2f") |>
-  layout(showlegend = FALSE,
-         shapes = list(list(type = "line", xref = "paper", yref = "y", x0 = 0, x1 = 1, y0 = 0, y1 = 0,
-                            line = list(color = "#191919", width = 1, dash = "dot"))),
-         yaxis = list(rangemode = "tozero"))
-```
-
-::: {.fonte}
-Área sombreada: intervalo de confiança de 95% (teste *t* de Welch). CR acumulado; população: estudantes a partir do 2º semestre, sem trancamento total.
-:::
 
 ## CR médio por grupo
 
 ```{r}
-serie |>
-  select(semestre, Cotistas = cr_c, `Não cotistas` = cr_nc) |>
-  pivot_longer(-semestre, names_to = "grupo", values_to = "cr") |>
-  linhas_grupos("semestre", "cr", "grupo", "CR médio (0 a 10)", y_formato = ".1f",
-                simulado = simulado, hover_fmt = ":.2f")
+linhas_grupos(medias, "semestre", "cr", "grupo", "CR médio (0 a 10)", y_formato = ".1f",
+              simulado = simulado, hover_fmt = ":.2f")
 ```
 
-## Por centro setorial
-
-```{r}
-pc <- cr |> filter(semestre == ult$semestre) |> group_by(centro) |>
-  group_modify(\(d, k) dif_cr(d)) |> ungroup() |>
-  mutate(rotulo = unname(nomes_centros[centro]))
-pontos_ic(pc, "rotulo", "dif", "li", "ls", paste("Diferença de CR em", ult$semestre, "(não cotistas − cotistas)"),
-          simulado = simulado)
-```
-
-## Por unidade acadêmica e curso
-
-Use os filtros acima de cada coluna. Recortes com menos de 10 estudantes em um dos grupos não são publicados.
-
-```{r}
-rec <- function(...) {
-  cr |> filter(semestre == ult$semestre) |> group_by(...) |>
-    group_modify(\(d, k) dif_cr(d)) |> ungroup() |>
-    mutate(situacao = situacao_n(pmin(n_c, n_nc)),
-           across(c(cr_c, cr_nc, dif, li, ls), \(x) suprimir(x, pmin(n_c, n_nc))))
-}
-tab <- bind_rows(
-  rec(centro, unidade) |> mutate(curso = "(todos os cursos da unidade)"),
-  rec(centro, unidade, curso = curso_unidade)
-) |>
-  mutate(ic = if_else(is.na(li), "—", paste(sinal(li), "a", sinal(ls))),
-         across(c(centro, unidade), factor)) |>
-  select(centro, unidade, curso, n_c, cr_c, n_nc, cr_nc, dif, ic, situacao) |>
-  arrange(centro, unidade, curso)
-tabela(tab, c("Centro", "Unidade", "Curso", "Cotistas", "CR cotistas", "Não cotistas", "CR não cotistas",
-              "Diferença", "IC 95%", "Situação"),
-       inteiros = c(4, 6), dec2 = c(5, 7, 8))
-```
-
-## Como substituir pelos dados reais
-
-A ficha prevê dois níveis de acesso aos dados da PR-1:
-
-| Nível | Dados | Arquivo |
-|---|---|---|
-| A – Microdados | Por estudante: `matricula`, `semestre` (ex.: 2025.1), `centro`, `unidade`, `curso`, `curso_unidade`, `cotista` (TRUE/FALSE), `impactado` (TRUE/FALSE), `cr_acumulado` | `dados/cr/cr.csv` |
-| B – Tabelas agregadas | Por curso × semestre × grupo: número de estudantes, média e desvio-padrão do CR | a combinar |
-
-Com o nível B a diferença e o intervalo de confiança também podem ser calculados: a média de cada grupo é a média dos cursos ponderada pelo número de estudantes, e a variância combina a variância dentro dos cursos com a variação entre as médias dos cursos.
+::: {.fonte}
+CR acumulado médio de cada grupo, por semestre. Os grupos se sobrepõem: um estudante impactado pelo Proiniciar pode ser cotista. `r if (simulado) "Dados simulados." else ""`
+:::

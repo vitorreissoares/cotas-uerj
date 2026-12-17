@@ -96,35 +96,6 @@ plot_ly(pc, x = ~centro, y = ~excesso, color = ~grupo,
   marca_simulado(simulado)
 ```
 
-## Por unidade acadêmica e curso
-
-Use os filtros acima de cada coluna. Recortes com menos de 10 concluintes no grupo não são publicados.
-
-```{r}
-rec <- function(...) {
-  tempo(filter(conc, ano_conclusao == ano_ref), ..., grupo) |>
-    select(-excesso, -dp, -li, -ls) |>
-    pivot_wider(names_from = grupo, values_from = c(n, media))
-}
-tab <- bind_rows(
-  rec(centro, unidade) |> mutate(curso = "(todos os cursos da unidade)"),
-  rec(centro, unidade, curso = curso_unidade)
-) |>
-  mutate(
-    across(starts_with("n_"), \(x) coalesce(x, 0L)),
-    media_Cotistas = suprimir(media_Cotistas, n_Cotistas),
-    `media_Não cotistas` = suprimir(`media_Não cotistas`, `n_Não cotistas`),
-    dif = media_Cotistas - `media_Não cotistas`,
-    situacao = situacao_n(pmin(n_Cotistas, `n_Não cotistas`)),
-    across(c(centro, unidade), factor)
-  ) |>
-  select(centro, unidade, curso, n_Cotistas, media_Cotistas, `n_Não cotistas`, `media_Não cotistas`, dif, situacao) |>
-  arrange(centro, unidade, curso)
-tabela(tab, c("Centro", "Unidade", "Curso", "Concluintes cotistas", "Tempo médio cotistas",
-              "Concluintes não cotistas", "Tempo médio não cotistas", "Diferença (sem.)", "Situação"),
-       inteiros = c(4, 6), dec2 = c(5, 7, 8))
-```
-
 ## Curva de integralização
 
 Parcela acumulada de cada grupo que concluiu o curso até cada semestre desde o ingresso, para os concluintes de `r ano_ref`.

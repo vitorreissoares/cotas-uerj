@@ -267,49 +267,9 @@ barras_h(por_regiao, "rotulo", "tmd", paste("Tempo médio estimado em transporte
          simulado, formato = ":.1f", cor = "#0e3d7e", texto = "texto")
 ```
 
-```{r}
-#| eval: true
-tab <- ranking |> filter(selecionada) |>
-  select(regiao, tipo_regiao, n_foco, acum) |>
-  left_join(tmd(filter(sel, ano == ano_ref), regiao) |> select(regiao, n, tmd, dif_cot, dif_imp, n_cot, n_imp),
-            by = "regiao") |>
-  mutate(dif_cot = suprimir(dif_cot, n_cot), dif_imp = suprimir(dif_imp, n_imp),
-         situacao = situacao_n(pmin(n_cot, n_imp)), tipo_regiao = factor(tipo_regiao)) |>
-  select(regiao, tipo_regiao, n_foco, acum, n, tmd, dif_cot, dif_imp, situacao)
-tabela(tab, c("Região", "Tipo", paste("Cotistas e impactados em", ano_ini), "% acumulado",
-              paste("Estudantes em", ano_ref), "Tempo médio (min)", "Cotistas − não cotistas (min)",
-              "Impactados − não impactados (min)", "Situação"),
-       inteiros = c(3, 5), pct = 4, dec1 = 6:8, filtro = "none")
-```
-
 ::: {.fonte}
-Pontos individuais nunca são publicados; regiões com menos de 10 estudantes no grupo não têm a diferença publicada. O tempo é estimado, não observado.
+Pontos individuais nunca são publicados; regiões com menos de 10 estudantes não têm o tempo publicado. O tempo é estimado, não observado.
 :::
-
-### Evolução 2024–2026
-
-```{r}
-#| eval: true
-ev <- sel |> group_by(ano) |>
-  summarise(Cotistas = mean(tempo_min[cotista]), `Não cotistas` = mean(tempo_min[!cotista]),
-            `Impactados pelo Proiniciar` = mean(tempo_min[impactado]),
-            `Não impactados` = mean(tempo_min[!impactado])) |>
-  pivot_longer(-ano, names_to = "grupo", values_to = "tmd")
-linhas_grupos(ev, "ano", "tmd", "grupo", "Tempo médio (min)", y_formato = ".0f", simulado = simulado,
-              hover_fmt = ":.1f")
-```
-
-### Por campus e turno
-
-```{r}
-#| eval: true
-pt <- tmd(filter(sel, ano == ano_ref), campus, turno) |>
-  mutate(situacao = situacao_n(n), across(c(campus, turno), factor)) |>
-  select(campus, turno, n, tmd, tmd_cot, tmd_ncot, dif_cot, situacao)
-tabela(pt, c("Campus", "Turno", "Estudantes", "Tempo médio", "Cotistas", "Não cotistas",
-             "Cotistas − não cotistas", "Situação"),
-       inteiros = 3, dec1 = 4:7, filtro = "none")
-```
 
 ### Como substituir pelos dados reais
 

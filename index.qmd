@@ -25,7 +25,7 @@ dims <- tibble::tribble(
     "ipa.qmd", oficial("dados/estudantes/estudantes.csv", "dados/ipa/bolsistas.csv"), FALSE,
   "Dimensão 4", "Integralização", "Tempo médio para conclusão, curvas de integralização e previsões do modelo do DEP.",
     "inte.qmd", oficial("dados/integralizacao/concluintes.csv"), FALSE,
-  "Dimensão 5", "Coeficiente de Rendimento", "Diferença entre o CR médio de não cotistas e de cotistas, por semestre.",
+  "Dimensão 5", "Coeficiente de Rendimento", "CR médio de cotistas, impactados pelo Proiniciar e ampla concorrência, por semestre.",
     "cr.qmd", oficial("dados/cr/cr.csv"), FALSE,
   "Dimensão 6", "Georreferenciamento", "Mapas dos inscritos e tempo médio de deslocamento nas regiões mais ocupadas por cotistas e impactados.",
     "geo.qmd", oficial("dados/geo/deslocamento.csv"), FALSE,
@@ -36,9 +36,6 @@ dims <- tibble::tribble(
 )
 ```
 
-Este painel reúne os indicadores do **Manual de Indicadores – Proiniciar**, elaborado pelo Departamento de Permanência e Acompanhamento das Ações Afirmativas Estudantis (DEPAFIRMA) da Pró-reitoria de Políticas e Assistência Estudantis (PR4). Cada dimensão de monitoramento traz a sua ficha, o cálculo do indicador para a UERJ e os recortes por centro setorial, unidade acadêmica e curso.
-
-Algumas dimensões ainda não têm dados oficiais. Nelas, o painel usa **dados simulados**, sinalizados em vermelho, para que a metodologia já funcione. Assim que os dados reais forem salvos na pasta `dados/`, a simulação é substituída automaticamente.
 
 ```{r}
 htmltools::div(class = "dimensoes", lapply(seq_len(nrow(dims)), function(i) {

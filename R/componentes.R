@@ -143,6 +143,7 @@ cores_fichas <- c(
   "Impactados pelo Proiniciar" = "#00b894", "Não impactados" = "#8a8a8a",
   "Participantes (tratamento)" = "#00b894", "Não participantes (controle)" = "#6a4ce2",
   "Cotistas ou vulneráveis" = "#f47230", "Demais" = "#257de0",
+  "Ampla concorrência" = "#257de0",
   "Mestrado" = "#0e3d7e", "Doutorado" = "#6a4ce2",
   "UERJ" = "#0e3d7e"
 )
